@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\caption{Accepted Gym sessions, with all accuracies in percent. Coach is the cumulative number of correctly labelled adversarial examples added to the 3,769 original fitting images. Robust scores average the four budgets $\{0.5,1,2,4\}/255$ on fixed full cohorts. Session 0 is the baseline; test scores do not determine acceptance or model selection.}
+\label{tab:gym-sessions}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Defender & Session & Coach & \shortstack{Fitting\\accuracy} & \shortstack{Fitting\\BA} & \shortstack{Validation\\robust BA} & \shortstack{Test\\robust BA}\\
+\midrule
+CNN & 0 & 0 & 96.84 & 97.60 & 49.15 & 36.67 \\
+CNN & 1 & 394 & 96.74 & 97.16 & 59.27 & 45.68 \\
+CNN & 2 & 824 & 96.37 & 96.74 & 65.14 & 50.06 \\
+\midrule
+ResNet-18 & 0 & 0 & 100.00 & 100.00 & 42.66 & 33.39 \\
+\bottomrule
+\end{tabular}
+\end{table}

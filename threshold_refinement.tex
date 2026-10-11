@@ -1,0 +1,32 @@
+\subsection{Refining the 80\% Crossing}
+\label{sec:gym-refinement}
+We refined the observed attack-strength crossing on the two existing, frozen PneumoniaMNIST128 classifiers. The target is $80\%$ \emph{class-balanced attack success} on their fixed common clean-correct cohort: 534 images comprising 149 normal and 385 pneumonia cases. This is not an $80\%$ decrease in accuracy over the entire test set.
+
+First, we reproduced the original budgets $255\epsilon\in\{0,0.5,1,2\}$ with the original seed convention, recovering all prior predictions and balanced-ASR values. Every nonzero query attacked all 624 official test images with 20-step PGD, zero and uniform-random starts, step size $\epsilon/4$, and best-iterate selection. The models remained frozen. Five additional adaptive midpoint queries per model refined the observed crossing between $1/255$ and $2/255$. Feasible smaller-budget candidates were retained, and later candidates were checked against all larger-budget archives without additional gradients; none triggered an additional replacement. Query-time and final archive measurements are stored separately.
+
+\begin{table}[t]
+\centering
+\caption{Retrospective refinement of the $80\%$ balanced-ASR target. Budget values are $255\epsilon$; each row reports adjacent sampled nonpassing and passing policies, not certified bounds on the optimal attack.}
+\label{tab:gym-refinement}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Defender & Below budget & BASR (\%) & Passing budget & BASR (\%)\\
+\midrule
+Compact CNN & 1.53125 & 79.63 & 1.56250 & 81.08\\
+ResNet-18 & 1.93750 & 79.67 & 1.96875 & 80.92\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{refined_attack_thresholds.png}
+\caption{Measured budget queries on the fixed common cohort of 534 clean-correct images. Rings identify the smallest sampled passing policies; shaded bands span the nearest sampled point below the target and the passing point. Values reflect retained feasible candidates in the final archives. The bands are sampled intervals, not confidence intervals or certified minimum-budget bounds; no unevaluated interpolation is claimed.}
+\label{fig:gym-refinement}
+\end{figure}
+
+The smallest observed passing budgets are therefore $1.5625/255$ for the CNN and $1.96875/255$ for ResNet-18 (Table~\ref{tab:gym-refinement}). Their normal/pneumonia success counts are $141/149$ and $260/385$, and $132/149$ and $282/385$, respectively. Both sampled crossing intervals have width $1/(32\cdot255)$ in raw floating-point intensity units. The ten new midpoint queries required 249,600 gradient-image evaluations; reproducing the earlier grid required another 149,760. No classifier training was repeated.
+
+These are retrospective test-sweep illustrations of a possible Gym stress-selection rule. The test cohort was reused to select the budget, so these results are neither training-control feedback nor a held-out Gym evaluation. A failed query does not certify that weaker attacks cannot reach the target. The proposed Gym must select its stress level on a development cohort and evaluate the frozen choice separately; this earlier threshold experiment did not execute a Gym learning or co-evolutionary loop. The iterative pilot is reported separately in Section~\ref{sec:gym-sessions}.

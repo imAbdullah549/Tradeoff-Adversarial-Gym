@@ -1,0 +1,30 @@
+[
+  {
+    "epsilon_255": 0.0,
+    "common_balanced_asr": 0.0,
+    "original_common_balanced_asr": 0.0,
+    "max_attacked_logit_error": 0.0,
+    "predictions_equal": true
+  },
+  {
+    "epsilon_255": 0.5,
+    "common_balanced_asr": 0.22525930445393533,
+    "original_common_balanced_asr": 0.22525930445393533,
+    "max_attacked_logit_error": 0.0,
+    "predictions_equal": true
+  },
+  {
+    "epsilon_255": 1.0,
+    "common_balanced_asr": 0.4941253377494988,
+    "original_common_balanced_asr": 0.4941253377494988,
+    "max_attacked_logit_error": 0.0,
+    "predictions_equal": true
+  },
+  {
+    "epsilon_255": 2.0,
+    "common_balanced_asr": 0.9654754641331822,
+    "original_common_balanced_asr": 0.9654754641331822,
+    "max_attacked_logit_error": 0.0,
+    "predictions_equal": true
+  }
+]

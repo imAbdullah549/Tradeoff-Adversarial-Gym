@@ -1,0 +1,9 @@
+{
+  "completed_protocol_run_gradient_image_evaluations": 399360,
+  "earlier_aborted_wrapper_validation_run_gradient_image_evaluations": 199680,
+  "observed_total_gradient_image_evaluations_including_aborted_run": 599040,
+  "aborted_run_note": "An unsigned-label arithmetic issue in the new candidate-archive wrapper was caught by the monotonic-margin assertion after the first CNN refinement. Labels were cast to int64 and the full run restarted. No aborted-run results enter final summaries or selected tensors. Original study files were untouched. The abort log is retained for execution provenance.",
+  "successful_run_log": "run.log",
+  "aborted_run_log": "initial_dtype_validation_failure.log",
+  "formal_query_cost_note": "costs.json reports the completed protocol experiment; engineering rerun overhead is recorded separately here."
+}

@@ -1,0 +1,61 @@
+{
+  "study": "executed single-seed Adversarial Gym pilot",
+  "models": [
+    "compact_cnn",
+    "resnet18"
+  ],
+  "seed": 42,
+  "baseline_epochs": 10,
+  "baseline_optimizer": "AdamW lr1e-3 weight_decay1e-4 cosine; batch64; BCE pos_weight Tnegative/Tpositive; noaugmentation; VBA/AUROC checkpoint selection",
+  "normalization": "fit T only",
+  "control_panel_n": 256,
+  "control_target_balanced_asr": 0.8,
+  "coarse_control_budgets_255": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "control_midpoints": 3,
+  "feedback": "Every new PGD attack starts from the immutable original clean T[source_index], never a replay/attacked image.512 current clean-correct T examples chosen by fixed per-class random priorities; only actual flips qualify; y_feedback equals original ground-truth T label (automatic stand-in for human correction under the label-preserving bounded-perturbation assumption). No P/V/test example used for optimizer steps.",
+  "gym_sessions_target": 5,
+  "max_update_attempts_per_model": 10,
+  "gym_optimizer": "new AdamW lr1e-4 weight_decay1e-4, state persists across sessions;40steps/session",
+  "gym_batch": "64:32clean+16current+16history; each component classbalanced, replacement sampling; emptyhistory changes current to32; unweighted BCE",
+  "history": "Original fitting T plus ALL successful feedback from accepted sessions; no original T image or accepted coach example removed. At most5*512=2560 coach examples, sampled class-balanced. Repeated source indices from different sessions allowed. Rejected feedback is not appended; retry reuses same current examples and appends once if accepted.",
+  "guard": "baseline fitting-T BA drop<=0.01 AND clean validation BA drop<=0.02; original clean baselines fixed across sessions",
+  "retry": "rollback deep copies of model parameters+buffers and optimizer; same feedback;20steps at5e-5; fresh deterministic seed42000+1000*modelindex+10*session+attempt; if retry fails rollback and stop; next session initial LR returns1e-4",
+  "validation_attack_grid_255": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "selection": "max mean full-validation robust BA over nonzero Vgrid, ties clean VBA then earlier, includes D0",
+  "test_attack_grid_255": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "test_policy": "Both model trajectories and selected checkpoints fixed before final test curves; no test feedback or selection",
+  "attack": "PGD20 zero+uniformrandom starts, alpha eps/4, best negative true-label margin over every iterate and clean/feasible lower-budget archives; frozen eval-mode models",
+  "attack_precision": "float32; no TF32 or mixed precision; raw[0,1] clipping and Linf projection; fixed clean eligibility per control session",
+  "guards_do_not_guarantee": "P or test accuracy preservation, robustness certification, patient-level independence or generalization across training seeds",
+  "versions": {
+    "python": "3.12.14",
+    "torch": "2.5.1+cu121",
+    "numpy": "1.26.4",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  },
+  "input_hashes": {
+    "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+    "original_model_and_pgd_script_sha256": "cf769550b6dda72cf3bd592830b0da629a531e96831e56c80672427dbb8d837c",
+    "gym_script_sha256": "d0517cee627fa3127fede32ffada98d49875cb3f97499bd0021478792dcf8c6c"
+  }
+}

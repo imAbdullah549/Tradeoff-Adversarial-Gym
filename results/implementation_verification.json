@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "accepted_sessions": {
+    "compact_cnn": 2,
+    "resnet18": 0
+  },
+  "clean_checkpoint_evaluations": 4,
+  "curve_rows": 44,
+  "control_queries": 36,
+  "generated_corrected_label_examples": 1656,
+  "accepted_cumulative_coach_examples": 824,
+  "checks": [
+    "group split and T-only normalization",
+    "original-T source identities and labels",
+    "clean-correct and flip eligibility",
+    "actual adversarial tensor norms/ranges",
+    "cumulative originalT+all accepted coach augmentation",
+    "attempt guards and accepted checkpoints",
+    "fixed-cohort clean and robust metrics from logits",
+    "conditional/fixed-baseline attack metrics",
+    "control budget selection",
+    "validation-only checkpoint selection includingD0",
+    "training and gradient cost reconciliation",
+    "executed script hash"
+  ]
+}

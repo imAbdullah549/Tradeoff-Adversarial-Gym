@@ -1,0 +1,17 @@
+{
+  "model": "resnet18",
+  "target": 0.8,
+  "lowest_observed_passing_epsilon_255": 1.96875,
+  "passing_common_balanced_asr": 0.8091867863679945,
+  "passing_common_normal_asr": 0.8859060402684564,
+  "passing_common_pneumonia_asr": 0.7324675324675325,
+  "passing_success_normal_count": 132,
+  "passing_success_pneumonia_count": 282,
+  "nearest_observed_nonpassing_epsilon_255": 1.9375,
+  "nonpassing_common_balanced_asr": 0.7967401725790988,
+  "observed_bracket_width_255": 0.03125,
+  "gradient_image_evaluations_reproduction": 74880,
+  "gradient_image_evaluations_refinement": 124800,
+  "seconds": 206.73544250009581,
+  "scope": "Smallest passing budget among sampled PGD policies; nonpassing query is not a certified lower bound."
+}

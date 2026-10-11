@@ -1,0 +1,7 @@
+{
+  "reproduction_gradient_image_evaluations": 149760,
+  "new_refinement_gradient_image_evaluations": 249600,
+  "total_gradient_image_evaluations": 399360,
+  "total_gradient_batch_calls": 12800,
+  "note": "No additional gradient evaluations for retaining or propagating archive candidates; no training occurred."
+}

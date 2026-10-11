@@ -1,0 +1,73 @@
+\section{Iterated Adversarial Gym: Pneumonia Pilot}\label{sec:gym-sessions}
+\subsection{The Adversary as a Coach}
+The defender's training pool is augmented with successful adversarial examples carrying the \emph{true source labels}. Let $T=\{(x_i,y_i)\}$ denote the unchanged original fitting data. In session $t$, the current defender is attacked on original images $x_i$, producing $x'_{i,t}$. A new feedback example is eligible only when
+\begin{equation}
+\hat y_t(x_i)=y_i,\qquad \hat y_t(x'_{i,t})\ne y_i.
+\end{equation}
+The coach supplies $(x'_{i,t},y_i)$ to the defender: its wrong prediction is never used as a training label. Each generated image retains its original dataset index and ground-truth label. Automatic inheritance of the source label stands in for human review under the bounded, label-preserving perturbation assumption.
+
+Every new attack is projected around the original image, $\|x'_{i,t}-x_i\|_\infty\le\epsilon_t$. Historical adversarial images can be replayed during training but are never the source of a new attack. In particular, perturbations do not accumulate by attacking earlier fooling images.
+
+For accepted sessions, the augmented training pool is
+\begin{equation}\label{eq:augmented-pool}
+T_t^{\mathrm{aug}}=T\uplus\mathcal B_0\uplus\cdots\uplus\mathcal B_{t-1},
+\end{equation}
+where $\mathcal B_s$ contains correctly labelled feedback generated against $D_s$ and accepted into $D_{s+1}$, and $\uplus$ denotes retaining distinct generated examples. Session 1 therefore uses $\mathcal B_0$ to update the baseline $D_0$. The same original image may yield different examples in different sessions; their provenance distinguishes them. All accepted feedback is retained in this finite pilot. Clean/current/historical sampling weights control exposure without removing the original data or deleting earlier feedback. A rejected update does not commit new examples, and a retry reuses its feedback without inserting duplicates.
+
+Clean-task deterioration is always measured on the unchanged original $T$, not on $T_t^{\mathrm{aug}}$. Thus training on a growing pool cannot hide forgetting by changing the reference data. The full official training split, including the control partition, is also evaluated as a separate clean diagnostic; its control images do not enter fitting or replay.
+
+\subsection{Pilot Protocol and Fixed Reference Cohorts}
+The pilot uses one seed (42) and newly fitted compact CNN and ResNet-18 defenders. Exact-duplicate image groups in the official training split were assigned to fitting and control partitions before training, with class-stratified group allocation. The resulting fitting set contains 3,769 images (971 normal, 2,798 pneumonia); the control partition contains 939 (243 normal, 696 pneumonia). A fixed balanced panel of 256 control images, 128 per class, determines coaching budgets. Pixel normalization is computed on the fitting set alone. The previously deduplicated validation set contains 516 images; the official test set contains 624. These new defenders differ from the earlier full-training-set classifiers in Section~\ref{sec:evidence}; their curves must not be spliced together.
+
+Baseline fitting uses ten epochs of AdamW with initial learning rate $10^{-3}$, weight decay $10^{-4}$, cosine decay, and batches of 64. Binary cross-entropy is weighted by the fitting-set class ratio. The baseline checkpoint maximizes clean validation balanced accuracy, with AUROC and then earlier epoch breaking ties.
+
+At each session, the controller evaluates raw-pixel budgets of 0, 0.5, 1, 2, 4 and 8 in units of $1/255$. Three additional midpoint queries refine the observed 80\% balanced-ASR crossing. Its clean-correct eligible cohort is fixed within that session. All searches use 20-step PGD with clean and uniform-random starts, step size $\epsilon/4$, and best-margin selection over all iterates and feasible smaller-budget candidates. This produces a sampled operating point, not a certificate of minimum attack strength.
+
+Feedback generation uses 256 currently clean-correct fitting images per class, selected using a fixed random priority within each class. Every session attacks these original images against the current defender. Only actual class flips become feedback. The update uses 40 optimizer steps at learning rate $10^{-4}$, with a batch of 32 original clean examples, 16 current feedback examples, and 16 historical examples. When history is empty, the current component receives 32 examples. Each component is class-balanced and sampled with replacement; its loss is unweighted binary cross-entropy, avoiding a second class-balancing weight. These are sampled updates on the augmented pool, not complete epochs over every retained example.
+
+The pilot aims for five accepted sessions per model, with at most ten update attempts. The original fitting and validation clean-BA limits are one and two percentage points below their respective baseline values. A rejected update restores model parameters, buffers, and optimizer state. Its single retry uses the same labelled feedback, 20 steps, and learning rate $5\times10^{-5}$; both guards are evaluated again. Failure of the retry stops the run without accepting that session. The finite five-session pilot does not use the optional plateau rule described earlier.
+
+After every attempt, fresh validation attacks use the fixed reporting grid $\{0.5,1,2,4\}/255$. Checkpoint selection maximizes mean full-validation robust balanced accuracy over these four budgets, with clean validation BA and then earlier session breaking ties; the baseline is eligible. All trajectories and chosen checkpoints are fixed before final test evaluation. Test curves use $\{0,0.5,1,2,4,8\}/255$; the reported test robustness mean uses the same four nonzero budgets as validation, so the summary does not change with the grid. All test images are retained in the denominators, including clean mistakes. The already explored official test benchmark is not an independent external validation cohort.
+
+\subsection{Session Outcomes and the Robustness--Preservation Trade-off}
+\input{gym_session_table}
+
+The compact CNN accepts two sessions, each after the smaller retry. Their controller budgets are $2.25/255$ and $3.25/255$, with control balanced ASR of 81.27\% and 84.96\%. They add 394 and 430 correctly labelled fooling images. The cumulative pool therefore contains 4,593 examples: all 3,769 originals plus 824 accepted variants from 434 distinct source images. The next session selects $3.75/255$ and generates 408 further examples, but both update attempts fail the guards; these examples are not committed to the training pool. The run restores session 2, which also has the highest admissible validation robustness score.
+
+On fresh test attacks, mean robust BA increases from 36.67\% at baseline to 45.68\% and 50.06\% after sessions 1 and 2 (Table~\ref{tab:gym-sessions}). The net gain is 13.40 percentage points. Original fitting BA falls from 97.60\% to 96.74\% (0.86 points), while ordinary fitting accuracy falls from 96.84\% to 96.37\% (0.48 points). Clean test BA changes from 87.52\% to 86.84\% (0.68 points). On the full official training split, the separate diagnostic BA changes from 97.46\% to 96.61\%. Figures~\ref{fig:gym-curves}--\ref{fig:gym-preservation} show the attack curves and the robustness gained for this clean-performance cost.
+
+At the fixed $2/255$ test budget, robust BA rises from 15.60\% to 38.50\% and 47.56\%. Conditional balanced ASR falls from 82.42\% to 56.50\% and 46.24\%, although its clean-correct cohorts change from 562 to 556 and 558 images. The fixed full-cohort robust score avoids attributing changes in eligibility to improved resistance. The selected CNN remains vulnerable: robust BA is only 3.80\% at $4/255$ and zero at $8/255$.
+
+Class-specific clean recalls show where performance is lost. For normal and pneumonia images respectively, CNN fitting recall changes from $(99.18,96.03)\%$ at baseline to $(97.53,95.96)\%$ at session 2. Validation recall changes from $(99.26,95.28)\%$ to $(96.30,95.28)\%$ and test recall from $(77.35,97.69)\%$ to $(76.50,97.18)\%$. Thus the small average clean loss is concentrated more strongly in the normal class.
+
+ResNet-18 accepts no session. Its first $1.875/255$ coaching batch contains 424 successful examples. The 40-step candidate raises validation mean robust BA from 42.66\% to 81.05\%, but lowers original fitting BA from 100\% to 98.26\%. The smaller retry reaches 69.29\% validation robustness and 98.84\% fitting BA; its 1.16-point fitting loss still exceeds the one-point limit, despite improved clean validation BA. Both candidates are rejected and the baseline is retained, with test mean robust BA 33.39\% and clean test BA 83.16\%. Figure~\ref{fig:gym-guards} makes these rejected trade-offs explicit. A strict baseline-referenced guard can prevent adaptation in a model with perfect fitting accuracy; changing that guard is a new experiment, not an acceptance decision made after seeing the outcome.
+
+Across both models there are eight update attempts and 1,656 generated feedback images, of which 824 are accepted. The supplement records every source index, inherited true label, original and attacked prediction, norm, budget and acceptance decision. An independent CPU artifact reconciliation passes 1,599 checks, including all feedback labels, cumulative retention, metric recomputation from stored logits and guards. This is not an independent rerun of model inference or optimization. The study has one seed and one PGD protocol, and exact-pixel separation does not establish patient-disjointness. It demonstrates a measured feedback trajectory, without yet isolating the benefit of the 80\% controller from extra training or alternative adversarial-training methods.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{gym_attack_curves.png}
+\caption{Fresh test attacks against the baseline and accepted Gym sessions. Top: class-balanced class-change success among each defender's own clean-correct test images; those eligible counts can change between sessions. Bottom: robust balanced accuracy on the same full test cohort of 624 images, including clean mistakes, which provides the primary comparison across sessions. Every curve uses newly optimized attacks against that checkpoint. Lines connect measured budgets as visual guides, not estimates of an unmeasured threshold.}
+\label{fig:gym-curves}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{gym_learning_trajectories.png}
+\caption{Clean task performance and robustness after each accepted session; session 0 is the new baseline. Top: clean balanced accuracy on unchanged fitting, validation and test cohorts; dotted lines mark the fitting and validation acceptance floors. Bottom: mean robust balanced accuracy using the same four budgets $\{0.5,1,2,4\}/255$ for validation and test. This is an equally weighted mean of measured budgets, not an integral under a continuous curve. Test outcomes did not control session acceptance or checkpoint selection.}
+\label{fig:gym-trajectories}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{gym_robustness_preservation.png}
+\caption{The requested trade-off across accepted Gym sessions: original fitting-set clean-BA drop against the gain in mean test robust BA, both in percentage points relative to session 0. Labels identify sessions. Moving upward improves robustness; moving right sacrifices more original-task performance. The dashed vertical line is the one-point fitting-BA limit; the additional validation guard is applied separately. Connected trajectories are observed outcomes, not a globally optimal frontier over possible training schedules.}
+\label{fig:gym-preservation}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{gym_guard_decisions.png}
+\caption{Accepted and rejected update attempts on validation data. Labels are session.attempt; attempt 2 is the smaller retry after rollback. The horizontal variable is original fitting-BA loss and the vertical variable is mean validation robust-BA gain. Crosses fail at least one clean-data guard; the dashed line shows only the fitting guard. Rejected candidates are excluded from the accepted trajectory and are not assigned test-selection scores. This exposes the cost of further robustness gains instead of hiding failed sessions.}
+\label{fig:gym-guards}
+\end{figure}

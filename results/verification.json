@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-10-11T05:06:32.333996+00:00",
+  "execution_complete": true,
+  "audited_models": [
+    "compact_cnn",
+    "resnet18"
+  ],
+  "accepted_sessions": {
+    "compact_cnn": 2,
+    "resnet18": 0
+  },
+  "failure_count": 0,
+  "failures": [],
+  "checks_total": 1599,
+  "checks_passed": 1599,
+  "coverage_counts": {
+    "clean_logit_artifacts": 10,
+    "validation_budget_rows": 50,
+    "accepted_defenders_including_D0": 4,
+    "update_attempts": 8,
+    "accepted_feedback_examples": 824,
+    "generated_feedback_examples": 1656,
+    "feedback_artifacts": 4,
+    "control_budget_rows": 36,
+    "test_budget_rows": 24,
+    "completed_model_trajectories": 2
+  },
+  "tolerances": {
+    "metric_absolute": 1e-10,
+    "cross_artifact_logit_absolute": 0.0001,
+    "retained_margin_absolute": 1e-05,
+    "raw_norm_in_255_units": 2e-05,
+    "guard_comparison_absolute": 1e-12,
+    "pixel_range": "exact [0,1] on saved tensors"
+  },
+  "coverage": [
+    "Input/script hashes; grouped fitting/control partition; validation deduplication; T-only normalization",
+    "Clean T/P/original-train/V accuracy, balanced accuracy and AUROC recomputed from saved logits",
+    "Original source identities and byte pixels; true labels; correct-clean/incorrect-attacked feedback eligibility",
+    "Feedback tensor normalization and raw norms independently recomputed against original source images",
+    "All accepted source/session history entries retained exactly once, original T preserved, no retry duplication",
+    "Rejected and accepted update guards against the fixed D0 baseline; update/retry steps and costs",
+    "Full-cohort curve BA, conditional ASR, fixed-baseline failure, eligibility, bounds and retained-margin monotonicity",
+    "Class-balanced 80% controller from final per-image archives and weakest observed passing budget",
+    "Four-point validation checkpoint means and selection tie-breaking including D0",
+    "Final test trajectories, frozen selection and complete cost reconciliation when execution is complete"
+  ],
+  "limitations": [
+    "Data-only verification: no checkpoint forwards, gradient recomputation, training replay or GPU operations.",
+    "Prediction checks reconcile saved logits; they do not independently reproduce model inference.",
+    "Only feedback attack tensors are stored: validation/test/control norms are checked from saved norm arrays.",
+    "Protocol source review supports absence of P/V/test optimizer feedback; artifacts alone do not prove execution history.",
+    "Exact-pixel separation is not patient-disjointness verification; no certified robustness or minimum attack claim."
+  ],
+  "verifier_sha256": "6bb85f50262779ec71c62a1542fb6213c5bfae0d519324283d2841c1b3136bff",
+  "lightweight_provenance": {
+    "file": "feedback_provenance.csv",
+    "written": true,
+    "generated_rows": 1656,
+    "accepted_rows": 824,
+    "sha256": "2499548f8e1efcacc2034bdffd4d3c62c79f5d8664fc84118a3c9a83abb51125",
+    "note": "Class 0 = normal, class 1 = pneumonia. Accepted rows entered cumulative training history; rejected-session rows did not. Norms are recomputed from saved tensors against original source pixels."
+  }
+}

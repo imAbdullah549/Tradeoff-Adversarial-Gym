@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "per_image_query_rows": 11232,
+  "model_budget_queries": 18,
+  "max_float32_linf_excess_in_255_units": 7.569789886474609e-06,
+  "selected_tensor_forward_checks": [
+    {
+      "model": "compact_cnn",
+      "device": "cpu",
+      "max_attacked_logit_error": 1.9073486328125e-06,
+      "all_selected_predictions_equal": true
+    },
+    {
+      "model": "resnet18",
+      "device": "cpu",
+      "max_attacked_logit_error": 4.76837158203125e-06,
+      "all_selected_predictions_equal": true
+    }
+  ],
+  "checks": [
+    "complete unique test IDs",
+    "fixed common cohort class counts",
+    "query and final archive balanced ASR from raw logits",
+    "archive margin monotonicity",
+    "raw norm feasibility",
+    "selected tensor shapes/ranges/norms/ASR",
+    "smallest passing sampled budget derived independently from query metrics",
+    "NPZ rows and logits matched to selected CSV rows",
+    "observed 80% crossing at1/32 budget spacing",
+    "prior grid prediction and BASR reproduction"
+  ]
+}

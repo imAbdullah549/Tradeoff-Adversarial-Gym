@@ -1,0 +1,34 @@
+compact_cnn baseline epoch 1 VBA 0.9265
+compact_cnn baseline epoch 2 VBA 0.9551
+compact_cnn baseline epoch 3 VBA 0.9594
+compact_cnn baseline epoch 4 VBA 0.9694
+compact_cnn baseline epoch 5 VBA 0.9635
+compact_cnn baseline epoch 6 VBA 0.9612
+compact_cnn baseline epoch 7 VBA 0.9727
+compact_cnn baseline epoch 8 VBA 0.9663
+compact_cnn baseline epoch 9 VBA 0.9681
+compact_cnn baseline epoch 10 VBA 0.9694
+compact_cnn BASELINE {"TBA": 0.9760449386754847, "PBA": 0.9686834823329076, "VBA": 0.9726742490522018, "Rmean": 0.4915135608048994}
+compact_cnn SESSION 1 attempt 1 eps 2.25 TBA 0.9609 VBA 0.9476 Rmean 0.6958 guards False
+compact_cnn SESSION 1 attempt 2 eps 2.25 TBA 0.9716 VBA 0.9616 Rmean 0.5927 guards True
+compact_cnn SESSION 2 attempt 1 eps 3.25 TBA 0.9557 VBA 0.9426 Rmean 0.7184 guards False
+compact_cnn SESSION 2 attempt 2 eps 3.25 TBA 0.9674 VBA 0.9579 Rmean 0.6514 guards True
+compact_cnn SESSION 3 attempt 1 eps 3.75 TBA 0.9526 VBA 0.9373 Rmean 0.7424 guards False
+compact_cnn SESSION 3 attempt 2 eps 3.75 TBA 0.9625 VBA 0.9465 Rmean 0.6895 guards False
+resnet18 baseline epoch 1 VBA 0.9546
+resnet18 baseline epoch 2 VBA 0.9625
+resnet18 baseline epoch 3 VBA 0.9392
+resnet18 baseline epoch 4 VBA 0.9697
+resnet18 baseline epoch 5 VBA 0.9714
+resnet18 baseline epoch 6 VBA 0.954
+resnet18 baseline epoch 7 VBA 0.966
+resnet18 baseline epoch 8 VBA 0.9612
+resnet18 baseline epoch 9 VBA 0.9723
+resnet18 baseline epoch 10 VBA 0.9747
+resnet18 BASELINE {"TBA": 1.0, "PBA": 0.9726656733361714, "VBA": 0.9746864975211431, "Rmean": 0.42658938466025076}
+resnet18 SESSION 1 attempt 1 eps 1.875 TBA 0.9826 VBA 0.9655 Rmean 0.8105 guards False
+resnet18 SESSION 1 attempt 2 eps 1.875 TBA 0.9884 VBA 0.9777 Rmean 0.6929 guards False
+compact_cnn TEST D 0 Rmean all nonzero 0.2933
+compact_cnn TEST D 1 Rmean all nonzero 0.3655
+compact_cnn TEST D 2 Rmean all nonzero 0.4005
+resnet18 TEST D 0 Rmean all nonzero 0.2671

@@ -1,0 +1,91 @@
+# Reproducing the Adversarial Gym paper
+
+Run the commands below from `EVOLEARN-Adversarial-Gym/`. They use portable relative paths. `.reproduction/` is ignored by Git and holds downloads, checkpoints, raw tensors and reruns; it is not part of the shallow committed directory layout. Use a new output directory for each scientific rerun. No training command is needed to inspect the committed evidence or build the existing manuscript.
+
+## 1. Environment and compact evidence
+
+The recorded experiment used Python 3.12.14, PyTorch 2.5.1+cu121, torchvision 0.20.1+cu121, NumPy 1.26.4, and an NVIDIA RTX3060 Laptop GPU with 6GB memory. The requirement files pin the measured numerical/plotting stack. Python's standard library handles downloads. Install into a virtual environment of your choice:
+
+```sh
+python -m venv .venv
+```
+
+Activate it with `.venv\Scripts\Activate.ps1` in PowerShell, or `source .venv/bin/activate` in a POSIX shell. Then:
+
+```sh
+python -m pip install -r requirements-evidence.txt
+python code/verify_evidence.py
+python code/summarize_results.py --out results --destination .reproduction/summary
+```
+
+`verify_evidence.py` reconciles committed clean/attack logits, full-cohort balanced accuracy, conditional attack success and denominators, accepted/rejected guards, validation-only checkpoint selection, corrected-label source provenance, and historical refinement scores. Once present, `MANIFEST.json` also checks actual file bytes. It requires neither images nor weights. It cannot independently inspect excluded attack tensors, repeat optimizer updates, or prove patient independence. The `results/verification.json` and `results/implementation_verification.json` files record **earlier checks of the full local artifacts**, not fresh verification of this reduced package. The summaries command above writes a separate derived copy, preserving measured evidence.
+
+## 2. Download the official dataset
+
+```sh
+python code/download_data.py --out .reproduction/data/pneumoniamnist_128.npz
+```
+
+The downloader uses the [official Zenodo MedMNIST+ release](https://zenodo.org/records/10519652), checks MD5 `05b46931834c231683c68f40c47b2971`, and verifies an existing archive before reuse. Data ownership/licensing remains with its source. Dataset metadata and the label mapping are recorded in `results/dataset_provenance.json`; class 0 is normal and class 1 pneumonia.
+
+## 3. Regenerate the actual Gym run
+
+Install the measured CUDA12.1 PyTorch wheels alongside the other pins:
+
+```sh
+python -m pip install -r requirements-gpu.txt --extra-index-url https://download.pytorch.org/whl/cu121
+python code/run_gym.py --original-study ../EVOLEARN-Explaining-Adversarial-Attacks/code --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/gym --scratch .reproduction/gym-scratch
+python code/verify_gym.py --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/gym
+python code/verify_gym_outputs.py --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/gym
+python code/summarize_results.py --out .reproduction/gym
+```
+
+The runner imports `BinaryModel`, PGD and data helpers from the sibling paper, trains **new** baselines, and regenerates all omitted Gym checkpoints and feedback tensors. The full verifiers are intended for this complete rerun directory, not the compact `results/` directory. Default source-script arguments point to the packaged runner and sibling model implementation. The independent verifier permits an exact LF/CRLF-only source normalization when comparing a historical recorded source hash; algorithm changes are not silently accepted.
+
+The protocol is written before training. Official training images are split by exact pixel-hash groups into fitting T=3,769 and held-out P=939, with a fixed balanced 256-image control panel inside P. Normalization uses T only. Eight validation duplicates of the official training set are excluded, leaving 516 validation images. The official 624 test instances, including three exact duplicate instances, are retained.
+
+Each baseline has ten epochs, seed42, AdamW, cosine learning-rate schedule and class-weighted BCE, selected by clean validation balanced accuracy. Coaching uses PGD20 with zero/random starts and retained feasible candidates, a coarse budget grid plus three midpoints, and a balanced pool of 512 currently clean-correct **original T images**. Only actual flips are added, with their immutable original labels. All accepted feedback remains in the augmented pool. Gym batches mix balanced clean/current/history examples and use unweighted BCE. Forty update steps are proposed; a rejected update is rolled back with optimizer state and retried for twenty steps at half learning rate. Fixed guards allow at most a one-point T BA loss and two-point validation BA loss relative to D0. If the retry fails, that model stops. The five-session target is not permission to relax a guard.
+
+Both trajectories and validation-based checkpoint choices are frozen before final test sweeps. Primary robust BA uses complete fixed cohorts; conditional ASR also records its eligible counts. The reported robust mean uses `{0.5,1,2,4}/255`; the additional test point `8/255` is not included in that mean. The measured run took approximately17minutes. GPU/runtime differences can change floating-point results; identical numbers across arbitrary hardware are not guaranteed. Training and attack costs are reported separately.
+
+## 4. Regenerate figures
+
+The following CPU commands read compact measured evidence and write figures to a disposable directory:
+
+```sh
+python code/plot_gym.py --study results --out .reproduction/figures
+python code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out .reproduction/figures
+```
+
+To regenerate figures from a new Gym run, replace `--study results` with `--study .reproduction/gym`. The plotting script writes its derived `analysis_summary.csv` to the output directory along with the figures. Input evidence is unchanged. The paper-root PNG/SVG files are the publication copies. To intentionally update them, rerun with `--out .` after reviewing the scientific changes.
+
+`pneumonia_regional_shap.png` is reused with provenance from the **earlier frozen-defender study**, not a cross-round Gym explanation. Its medical training, attacks, exact-region SHAP and plotting commands are provided in the companion paper's [reproduction instructions](../EVOLEARN-Explaining-Adversarial-Attacks/REPRODUCIBILITY.md). Regenerate that study there before replacing the borrowed figure. This pilot does not claim new cross-round SHAP computation.
+
+## 5. Optional: reproduce the earlier threshold illustration
+
+This is a separate historical experiment, using the earlier models trained on all official training images. It is a retrospective adaptive test sweep, not the Gym control policy and not a certified minimum. First regenerate the companion medical study, then the five midpoint queries:
+
+```sh
+python ../EVOLEARN-Explaining-Adversarial-Attacks/code/run_study.py --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/frozen-medical --phase all --epochs 10 --seed 42 --steps 20
+python code/refine_threshold.py --study-dir .reproduction/frozen-medical --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/refinement
+python code/verify_refinement.py --study-dir .reproduction/frozen-medical --out .reproduction/refinement
+python code/plot_refinement.py --data .reproduction/refinement --coarse .reproduction/frozen-medical/pareto_fronts.csv --out .reproduction/refinement-figures
+```
+
+The refinement script expects the recorded 534-case common clean-correct cohort (149 normal,385 pneumonia), reproduces the original grid, and explicitly fails if this fixed protocol is not reproduced. Changed training outcomes need a separately declared experiment, not relabelling as reproduction. Full verification uses regenerated selected attack tensors and optional CPU checkpoint forwards. The committed compact verifier instead recomputes historical scores from the included 11,232 per-image query rows. `execution_audit.json` separately records the earlier debugging overhead; the private traceback and raw selected tensors are excluded.
+
+## 6. Build the manuscript
+
+Use a LaTeX distribution with `latexmk`, BibTeX, the Springer LNCS class `llncs.cls` and bibliography style `splncs04.bst`. The source also uses `algorithm`, `algpseudocode`, TikZ, `placeins`, `xurl`, `microtype`, `booktabs` and `tabularx`. Install these with your TeX distribution, or use an Overleaf LNCS project. From the paper root:
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
+
+This produces `main.pdf`. The checked publication snapshot is supplied as `Adversarial-Gym.pdf`; keep it until a newly compiled version is reviewed. All included `.tex`, bibliography and figure references are local to the paper root. Springer class/style files are external build dependencies rather than copied unlicensed assets. The packaged manuscript's scientific text is preserved; LF normalization only changes text line endings.
+
+## Provenance and package scope
+
+`MANIFEST.json` hashes the normalized committed copies and explicitly separates them from historical execution hashes in protocol/audit JSON files. Full old manifests referring to excluded artifacts are not used as the committed-folder manifest. Saved historical audit hashes, including provenance CSV hashes, may differ from Git-normalized text bytes; they describe the original execution snapshot. The current manifest describes this package.
+
+Data images, checkpoints, raw coach tensors, old selected-refinement tensors, environments and caches are excluded because they are large or reproducible inputs/intermediates. All required computation code is supplied; no private absolute paths are required. All committed directories stay at most three levels below the repository root. Full reruns belong in the ignored directory or another user-chosen location, not in the compact evidence tree.

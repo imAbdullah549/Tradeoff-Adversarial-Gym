@@ -1,0 +1,59 @@
+{
+  "dataset": "PneumoniaMNIST+ 128x128",
+  "md5": "05b46931834c231683c68f40c47b2971",
+  "source": "https://zenodo.org/records/10519652/files/pneumoniamnist_128.npz?download=1",
+  "metadata": "https://github.com/MedMNIST/MedMNIST/blob/main/medmnist/info.py",
+  "label_mapping": {
+    "0": "normal",
+    "1": "pneumonia"
+  },
+  "official_splits": {
+    "train": {
+      "n": 4708,
+      "class_counts": [
+        1214,
+        3494
+      ]
+    },
+    "val": {
+      "n": 524,
+      "class_counts": [
+        135,
+        389
+      ]
+    },
+    "test": {
+      "n": 624,
+      "class_counts": [
+        234,
+        390
+      ]
+    }
+  },
+  "patient_provenance": "NPZ contains only image and label arrays; patient IDs and source filenames are absent. Patient-disjointness cannot be independently verified from this release. Exact resized-pixel duplicate check is not a patient-level audit.",
+  "exact_pixel_hash_overlap": {
+    "train_val": 8,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "within_split_duplicate_counts": {
+    "train": 18,
+    "val": 0,
+    "test": 3
+  },
+  "validation_excluded_official_indices": [
+    61,
+    105,
+    172,
+    236,
+    244,
+    253,
+    302,
+    473
+  ],
+  "gym_normalization": {
+    "mean": 0.5716892751689037,
+    "std": 0.17613943012368238
+  },
+  "note": "Dataset-only provenance from the preceding audit of the same checksum-verified archive. The Gym fitting/control split and T-only normalization are new. The official test keeps all624 supplied instances, including3 exact duplicate instances."
+}

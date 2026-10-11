@@ -1,0 +1,154 @@
+{
+  "accepted_sessions": {
+    "compact_cnn": 2,
+    "resnet18": 0
+  },
+  "model_selections": {
+    "compact_cnn": {
+      "accepted_sessions": 2,
+      "attempts": 6,
+      "stop_reason": "clean-performance guard failed both initial update and prescribed retry",
+      "selected_session": 2,
+      "selection": "maximum mean full-validation robust balanced accuracy over0.5,1,2,4/255; ties clean validation BA, then earlier; D0 included",
+      "baseline_metrics": {
+        "T": {
+          "accuracy": 0.9684266383656143,
+          "balanced_accuracy": 0.9760449386754847,
+          "auroc": 0.9976215172084814,
+          "confusion_matrix": [
+            [
+              963,
+              8
+            ],
+            [
+              111,
+              2687
+            ]
+          ],
+          "n": 3769
+        },
+        "P": {
+          "accuracy": 0.9595314164004259,
+          "balanced_accuracy": 0.9686834823329076,
+          "auroc": 0.9969845324251454,
+          "confusion_matrix": [
+            [
+              240,
+              3
+            ],
+            [
+              35,
+              661
+            ]
+          ],
+          "n": 939
+        },
+        "original_train": {
+          "accuracy": 0.9666525063721325,
+          "balanced_accuracy": 0.9745765628816263,
+          "auroc": 0.9974939387738359,
+          "confusion_matrix": [
+            [
+              1203,
+              11
+            ],
+            [
+              146,
+              3348
+            ]
+          ],
+          "n": 4708
+        },
+        "V": {
+          "accuracy": 0.9631782945736435,
+          "balanced_accuracy": 0.9726742490522018,
+          "auroc": 0.9963643433459706,
+          "confusion_matrix": [
+            [
+              134,
+              1
+            ],
+            [
+              18,
+              363
+            ]
+          ],
+          "n": 516
+        }
+      }
+    },
+    "resnet18": {
+      "accepted_sessions": 0,
+      "attempts": 2,
+      "stop_reason": "clean-performance guard failed both initial update and prescribed retry",
+      "selected_session": 0,
+      "selection": "maximum mean full-validation robust balanced accuracy over0.5,1,2,4/255; ties clean validation BA, then earlier; D0 included",
+      "baseline_metrics": {
+        "T": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "auroc": 1.0,
+          "confusion_matrix": [
+            [
+              971,
+              0
+            ],
+            [
+              0,
+              2798
+            ]
+          ],
+          "n": 3769
+        },
+        "P": {
+          "accuracy": 0.9733759318423855,
+          "balanced_accuracy": 0.9726656733361714,
+          "auroc": 0.9963932642732132,
+          "confusion_matrix": [
+            [
+              236,
+              7
+            ],
+            [
+              18,
+              678
+            ]
+          ],
+          "n": 939
+        },
+        "original_train": {
+          "accuracy": 0.9946898895497026,
+          "balanced_accuracy": 0.9945411243939952,
+          "auroc": 0.9995636200066198,
+          "confusion_matrix": [
+            [
+              1207,
+              7
+            ],
+            [
+              18,
+              3476
+            ]
+          ],
+          "n": 4708
+        },
+        "V": {
+          "accuracy": 0.9767441860465116,
+          "balanced_accuracy": 0.9746864975211431,
+          "auroc": 0.9972392339846409,
+          "confusion_matrix": [
+            [
+              131,
+              4
+            ],
+            [
+              8,
+              373
+            ]
+          ],
+          "n": 516
+        }
+      }
+    }
+  }
+}

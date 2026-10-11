@@ -1,0 +1,20 @@
+compact_cnn reproduction 0 eps255 0.0 common BASR 0.0 seconds 0.1
+compact_cnn reproduction 1 eps255 0.5 common BASR 0.225259 seconds 6.9
+compact_cnn reproduction 2 eps255 1.0 common BASR 0.494125 seconds 13.4
+compact_cnn reproduction 3 eps255 2.0 common BASR 0.965475 seconds 19.9
+compact_cnn midpoint 1 eps255 1.5 common BASR 0.783866 seconds 26.5
+compact_cnn midpoint 2 eps255 1.75 common BASR 0.889715 seconds 33.1
+compact_cnn midpoint 3 eps255 1.625 common BASR 0.845882 seconds 39.6
+compact_cnn midpoint 4 eps255 1.5625 common BASR 0.810817 seconds 46.2
+compact_cnn midpoint 5 eps255 1.53125 common BASR 0.796313 seconds 52.7
+COMPLETE compact_cnn {"model": "compact_cnn", "target": 0.8, "lowest_observed_passing_epsilon_255": 1.5625, "passing_common_balanced_asr": 0.810816700078445, "passing_common_normal_asr": 0.9463087248322147, "passing_common_pneumonia_asr": 0.6753246753246753, "passing_success_normal_count": 141, "passing_success_pneumonia_count": 260, "nearest_observed_nonpassing_epsilon_255": 1.53125, "nonpassing_common_balanced_asr": 0.796313082890264, "observed_bracket_width_255": 0.03125, "gradient_image_evaluations_reproduction": 74880, "gradient_image_evaluations_refinement": 124800, "seconds": 52.953634599689394, "scope": "Smallest passing budget among sampled PGD policies; nonpassing query is not a certified lower bound."}
+resnet18 reproduction 0 eps255 0.0 common BASR 0.0 seconds 0.3
+resnet18 reproduction 1 eps255 0.5 common BASR 0.145376 seconds 25.7
+resnet18 reproduction 2 eps255 1.0 common BASR 0.310015 seconds 51.0
+resnet18 reproduction 3 eps255 2.0 common BASR 0.816979 seconds 76.3
+resnet18 midpoint 1 eps255 1.5 common BASR 0.535466 seconds 101.9
+resnet18 midpoint 2 eps255 1.75 common BASR 0.688399 seconds 127.8
+resnet18 midpoint 3 eps255 1.875 common BASR 0.758642 seconds 153.8
+resnet18 midpoint 4 eps255 1.9375 common BASR 0.79674 seconds 180.0
+resnet18 midpoint 5 eps255 1.96875 common BASR 0.809187 seconds 206.5
+COMPLETE resnet18 {"model": "resnet18", "target": 0.8, "lowest_observed_passing_epsilon_255": 1.96875, "passing_common_balanced_asr": 0.8091867863679945, "passing_common_normal_asr": 0.8859060402684564, "passing_common_pneumonia_asr": 0.7324675324675325, "passing_success_normal_count": 132, "passing_success_pneumonia_count": 282, "nearest_observed_nonpassing_epsilon_255": 1.9375, "nonpassing_common_balanced_asr": 0.7967401725790988, "observed_bracket_width_255": 0.03125, "gradient_image_evaluations_reproduction": 74880, "gradient_image_evaluations_refinement": 124800, "seconds": 206.73544250009581, "scope": "Smallest passing budget among sampled PGD policies; nonpassing query is not a certified lower bound."}
