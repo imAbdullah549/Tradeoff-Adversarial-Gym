@@ -21,6 +21,7 @@ This is a single-seed PGD pilot. It does not establish superiority over other ad
 
 ## Contents
 
+- [SKILL.md](SKILL.md): project-specific agent workflow and scientific invariants.
 - `main.tex`, included `.tex` files, `references.bib`, and publication figures: manuscript source.
 - `code/`: training, attack refinement, verification, summary, download and plotting scripts.
 - `results/`: measured CSV/JSON evidence and compact logit arrays. Nested directories contain only one further level.
