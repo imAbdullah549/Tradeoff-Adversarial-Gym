@@ -60,8 +60,8 @@
     },
     {
       "path": "Adversarial-Gym.pdf",
-      "bytes": 1223999,
-      "sha256": "c2118fc81e54d51ddcd5278493c8beec6d2665695ddc203c3c6ce2d62df0dcb9"
+      "bytes": 936775,
+      "sha256": "d444182268849703ecd83b2d7abd9dfa80aaca061005f49d7eb2b66579c637d1"
     },
     {
       "path": "code/download_data.py",
@@ -180,8 +180,8 @@
     },
     {
       "path": "main.tex",
-      "bytes": 26648,
-      "sha256": "f71a20aec49855e879e396ff7f3f85bafbf1b1f564cf35fa75bc49fe9fabbe71"
+      "bytes": 26504,
+      "sha256": "fd319b4fc8cb994913a158cb0a7c3a5991e5817f916ad5b0a61e93f6a9586529"
     },
     {
       "path": "pneumonia_regional_shap.png",
@@ -190,8 +190,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3952,
-      "sha256": "2ef5e65a827e6e37794628bac55453ed32e182040f9d2b9c4f6ac7be8423e566"
+      "bytes": 4063,
+      "sha256": "f7f0cd71523d50fac13173f9bfcee24e5bfb9543ad9f1ea01cfb6e109647aa28"
     },
     {
       "path": "references.bib",
@@ -214,9 +214,14 @@
       "sha256": "70bfa3b23c4ba8e715f54d6f7a71ffbc5e1564934db567955e8b10f531f30608"
     },
     {
+      "path": "report_style.tex",
+      "bytes": 2666,
+      "sha256": "01cfe43d4edb87440cf5dae09a9852e545f11fec0dff94b3f386783406470742"
+    },
+    {
       "path": "REPRODUCIBILITY.md",
-      "bytes": 10059,
-      "sha256": "b51c37332b7acf6556cb551fce89e06581b4c23699b2ee022709a5e589668ec8"
+      "bytes": 10504,
+      "sha256": "c472452e7e6db1dbb08d9c9210fb3b0b26b4c95218e55ae6701c37fa0422daf0"
     },
     {
       "path": "requirements-evidence.txt",
@@ -580,8 +585,8 @@
     },
     {
       "path": "SKILL.md",
-      "bytes": 6858,
-      "sha256": "be6d5342d845dd4fe41b02d1732e1b9c17585613525db0d038921574ed3ba2c9"
+      "bytes": 7325,
+      "sha256": "d5c4d1d9f0aae3cb4c0827c42b33689837b0c1c9eeee80e80485e7095cc080a5"
     },
     {
       "path": "threshold_refinement.tex",

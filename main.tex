@@ -1,12 +1,13 @@
 % Adversarial Gym research report, 11 October 2026.
 % Measured frozen-model threshold analysis and an executed one-seed Gym pilot.
-\documentclass[runningheads]{llncs}
+\documentclass[a4paper,12pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,xcolor}
 \usepackage{algorithm,algpseudocode,tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage{placeins,xurl,microtype}
 \usepackage[hidelinks]{hyperref}
+\input{report_style}
 \setlength{\emergencystretch}{1.2em}
 \raggedbottom
 \newcommand{\ind}{\mathbf{1}}
@@ -15,16 +16,14 @@
 \newcommand{\clip}{\operatorname{clip}}
 \newcommand{\E}{\mathbb{E}}
 \begin{document}
-\title{\texorpdfstring{Trade-off Controlled Adversarial Gym\\for Binary Image Classification}{Trade-off Controlled Adversarial Gym for Binary Image Classification}}
-\titlerunning{Trade-off Controlled Adversarial Gym}
-\author{Abdullah Wasim \and Bekir Afsar \and Michael Emmerich}
-\authorrunning{A. Wasim, B. Afsar, and M. Emmerich}
-\institute{Affiliations and corresponding-author details to be confirmed}
-\maketitle
+\reportfrontmatter
+  {Trade-off Controlled Adversarial Gym\\for Binary Image Classification}
+  {Trade-off Controlled Adversarial Gym}
+  {Abdullah Wasim\\Bekir Afsar\\Michael Emmerich}
 \begin{abstract}
 An adversary can act as a coach by supplying fooling images with their original true labels. We implement Trade-off Controlled Adversarial Gym: each session attacks original fitting images, augments the defender's training pool with correctly labelled successful attacks, updates the defender, and evaluates fresh attacks. A controller selects the weakest evaluated budget attaining 80\% class-balanced attack success on a separate control panel. Clean-performance guards constrain loss relative to the original defender on unchanged fitting and validation data. All accepted feedback is retained. In a one-seed PneumoniaMNIST+ pilot, the compact CNN completes two accepted sessions, adding 824 adversarial examples. Mean test robust balanced accuracy over four fixed perturbation budgets rises from 36.67\% to 50.06\%, while original fitting balanced accuracy drops by 0.86 percentage points and clean test balanced accuracy by 0.68 points. A third session is rejected after rollback and a smaller retry. ResNet-18 improves validation robustness during attempted updates but fails the one-point fitting-performance limit, so its baseline is retained. The results expose both the benefit and the cost of coaching under this PGD protocol. They do not establish superiority over other adversarial-training methods or robustness certification. The report provides the feedback algorithm, original-label provenance, session trajectories, attack trade-off curves, rejected updates, and extensions toward cross-round explanations and population co-evolution.
-\keywords{Adversarial training \and Multiobjective optimization \and Feedback control \and Binary image classification \and SHAP.}
 \end{abstract}
+\paragraph*{Keywords.} Adversarial training; Multiobjective optimization; Feedback control; Binary image classification; SHAP.
 
 \section{Direction and Research Questions}
 A successful adversarial example is both a failure case and a possible training example. Adversarial Gym repeatedly turns such failures into supervised feedback: attack a defender, retain the original labels, update the defender, then generate new attacks against the updated model. The central design question is how much attack strength to apply at each round without sacrificing the classifier's original task.
@@ -228,6 +227,9 @@ Adversarial Gym separates two decisions: how much adversarial challenge to provi
 The iterative pilot demonstrates a measured robustness--preservation trade-off for the CNN: two accepted sessions improve fresh test robustness while retaining original fitting BA within the declared limit. Rejected CNN and ResNet updates show why a larger robustness gain alone is insufficient. These one-seed observations support feasibility under the stated PGD protocol; comparisons with continued clean training, fixed-budget adversarial training, MMA and friendly training remain necessary to establish the contribution of the controller. At large budgets the CNN remains highly vulnerable. The broader AICCO programme can build on this controlled feedback experiment while testing persistent strategy populations and cross-round explanations separately.
 
 \paragraph{Author-review note.} This report, source code and analyses were prepared with AI assistance. Affiliation details, scientific interpretation, implementation and final disclosure require author review. Preliminary evidence and proposed experiments are identified separately throughout.
-\bibliographystyle{splncs04}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainurl}
 \bibliography{references}
 \end{document}

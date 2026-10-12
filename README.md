@@ -2,7 +2,7 @@
 
 **Abdullah Wasim, Bekir Afsar, Michael Emmerich**
 
-This folder contains the [paper draft](Adversarial-Gym.pdf), its LaTeX source, portable experiment scripts, and compact measured evidence. It complements [Explaining Adversarial Attacks in Binary Image Classification](../EVOLEARN-Explaining-Adversarial-Attacks). Author details and the scientific draft remain subject to author review.
+This folder contains the [Technical Report (Draft)](Adversarial-Gym.pdf) in A4, 12-point article format, its LaTeX source, portable experiment scripts, and compact measured evidence. It complements [Explaining Adversarial Attacks in Binary Image Classification](../EVOLEARN-Explaining-Adversarial-Attacks). Author details and the scientific draft remain subject to author review.
 
 The adversary acts as a coach. Each session attacks **original clean fitting images**, retains examples that actually fool the current classifier, assigns their **original ground-truth labels**, and augments the defender's training collection. Previous attacks may be replayed during training, but are never the source of a new attack. A held-out control panel selects the weakest evaluated perturbation budget reaching 80% class-balanced attack success. Fixed clean-performance guards can reject an update and stop the run.
 
@@ -22,7 +22,7 @@ This is a single-seed PGD pilot. It does not establish superiority over other ad
 ## Contents
 
 - [SKILL.md](SKILL.md): project-specific agent workflow and scientific invariants.
-- `main.tex`, included `.tex` files, `references.bib`, and publication figures: manuscript source.
+- `main.tex`, `report_style.tex`, included `.tex` files, `references.bib`, and publication figures: manuscript source, with a draft title page and table of contents.
 - `code/`: training, attack refinement, verification, summary, download and plotting scripts.
 - `results/`: measured CSV/JSON evidence and compact logit arrays. Nested directories contain only one further level.
 - `MANIFEST.json`: hashes of the actual committed files, historical source provenance, and explicitly excluded regeneratable artifacts.

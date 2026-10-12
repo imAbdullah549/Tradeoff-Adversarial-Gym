@@ -1,0 +1,73 @@
+% Shared visual conventions for the two standalone AICCO technical reports.
+% Each project keeps a local copy so its manuscript builds independently.
+\usepackage[a4paper,left=22mm,right=22mm,top=25mm,bottom=24mm,includeheadfoot]{geometry}
+\usepackage{lmodern,fancyhdr,setspace,caption,titlesec}
+\setstretch{1.08}
+\setlength{\headheight}{15pt}
+\setlength{\headsep}{8mm}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.25em}
+\setcounter{tocdepth}{2}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.75em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus 1ex minus .2ex}{1.0ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .5ex minus .2ex}{0.8ex plus .2ex}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.65}
+\setlength{\textfloatsep}{18pt plus 2pt minus 2pt}
+\newcommand{\reportshorttitle}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\reportshorttitle}
+\fancyhead[R]{\small Technical Report (Draft)}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\reportshorttitle}%
+  \fancyhead[R]{\small Technical Report (Draft)}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.3pt}%
+}
+\renewenvironment{abstract}{%
+  \section*{Abstract}\addcontentsline{toc}{section}{Abstract}\noindent
+}{\par\medskip}
+\newcommand{\reportfrontmatter}[3]{%
+  \renewcommand{\reportshorttitle}{#2}%
+  \hypersetup{pdftitle={#2},pdfauthor={Abdullah Wasim, Bekir Afsar, Michael Emmerich},
+    pdfsubject={AICCO / EVOLEARN Technical Report (Draft)}}%
+  \hypersetup{pageanchor=false}%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \vspace*{13mm}
+    {\large\sffamily AICCO / EVOLEARN\par}
+    \vspace{9mm}
+    {\Large\bfseries Technical Report (Draft)\par}
+    \vspace{19mm}
+    {\LARGE\bfseries #1\par}
+    \vspace{17mm}
+    {\large #3\par}
+    \vspace{8mm}
+    {\small Affiliations and corresponding-author details to be confirmed\par}
+    \vspace{13mm}
+    {12 October 2026\par}
+    \vfill
+    \begin{minipage}{0.84\textwidth}
+      \centering
+      \textbf{Working draft for coauthor review.}\par\smallskip
+      Methods, code, results and interpretation require further review and
+      development before submission.
+    \end{minipage}
+    \vspace*{13mm}
+  \end{titlepage}
+  \pagenumbering{roman}
+  \hypersetup{pageanchor=true}%
+  \tableofcontents
+  \clearpage
+  \pagenumbering{arabic}
+}

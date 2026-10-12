@@ -76,13 +76,13 @@ The refinement script expects the recorded 534-case common clean-correct cohort 
 
 ## 6. Build the manuscript
 
-Use a LaTeX distribution with `latexmk`, BibTeX, the Springer LNCS class `llncs.cls` and bibliography style `splncs04.bst`. The source also uses `algorithm`, `algpseudocode`, TikZ, `placeins`, `xurl`, `microtype`, `booktabs` and `tabularx`. Install these with your TeX distribution, or use an Overleaf LNCS project. From the paper root:
+The manuscript is an **A4, 12-point Technical Report (Draft)** using the standard LaTeX `article` class and the `plainurl` BibTeX bibliography style, which preserves linked DOI and URL fields. The local `report_style.tex` provides the draft title page, table of contents and report typography, using `geometry`, `fancyhdr`, `setspace`, `caption`, `titlesec` and `lmodern`. Use a LaTeX distribution with `latexmk`, BibTeX and `plainurl.bst`, plus those packages and `amsmath`, `amssymb`, `graphicx`, `xcolor`, `algorithm`, `algpseudocode`, TikZ, `placeins`, `xurl`, `microtype`, `booktabs`, `tabularx` and `hyperref`. These are standard TeX distribution packages; Springer LNCS class/style files are no longer dependencies. From the paper root:
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-This produces `main.pdf`. The checked publication snapshot is supplied as `Adversarial-Gym.pdf`; keep it until a newly compiled version is reviewed. All included `.tex`, bibliography and figure references are local to the paper root. Springer class/style files are external build dependencies rather than copied unlicensed assets. The packaged manuscript's scientific text is preserved; LF normalization only changes text line endings.
+This produces `main.pdf`. Inspect its A4 pages, 12-point body text, title page, table of contents, figures and tables before replacing the reviewed `Adversarial-Gym.pdf` snapshot. For Overleaf, upload the root `.tex`, `.bib` and figure files, including `report_style.tex`, and select `main.tex` as the main document. All included manuscript assets are local to the paper root. The technical-report conversion preserves the scientific prose, measured data and figure assets.
 
 ## Provenance and package scope
 

@@ -1,6 +1,6 @@
 ---
 name: evolearn-adversarial-gym
-description: Maintain, reproduce, or extend the AICCO EVOLEARN Trade-off Controlled Adversarial Gym paper. Use for true-label adversarial coaching, repeated defender updates, attack-strength control, clean-performance guards, session curves, and the Gym manuscript. Frozen-defender SHAP belongs to the companion explanation project.
+description: Maintain, reproduce, or extend the AICCO EVOLEARN Trade-off Controlled Adversarial Gym Technical Report (Draft). Use for true-label adversarial coaching, repeated defender updates, attack-strength control, clean-performance guards, session curves, and the Gym manuscript. Frozen-defender SHAP belongs to the companion explanation project.
 ---
 
 # EVOLEARN: Trade-off Controlled Adversarial Gym
@@ -11,7 +11,7 @@ Work relative to the directory containing this file. This is a repository-local 
 
 Start with [README.md](README.md) and the relevant section of [REPRODUCIBILITY.md](REPRODUCIBILITY.md). For protocol reproduction, consult [results/protocol.json](results/protocol.json) and [results/split.json](results/split.json). Use [results/sessions.csv](results/sessions.csv), [results/attempts.csv](results/attempts.csv), and [results/feedback_provenance.csv](results/feedback_provenance.csv) for session claims, including failures.
 
-The manuscript starts at [main.tex](main.tex); [gym_sessions.tex](gym_sessions.tex) contains the executed pilot. Preserve the established title and author order, Abdullah Wasim, Bekir Afsar, Michael Emmerich, unless the user changes them. [Adversarial-Gym.pdf](Adversarial-Gym.pdf) is the reviewed snapshot; a local build produces `main.pdf`.
+The manuscript starts at [main.tex](main.tex); [gym_sessions.tex](gym_sessions.tex) contains the executed pilot. Use the A4, 12-point `article` Technical Report (Draft) format and the shared [report_style.tex](report_style.tex) title-page, contents and typography commands. Preserve the established title and author order, Abdullah Wasim, Bekir Afsar, Michael Emmerich, unless the user changes them. [Adversarial-Gym.pdf](Adversarial-Gym.pdf) is the reviewed snapshot; a local build produces `main.pdf`.
 
 ## Keep coaching labels and source images correct
 
@@ -53,7 +53,7 @@ Keep [results/refinement](results/refinement) separate: it is a retrospective te
 
 ## Finish a change
 
-- Validate the changed computation or manuscript. Compile and visually inspect changed LaTeX before replacing the reviewed PDF. Report actual execution and distinguish saved-data checks from independent training or inference.
+- Validate the changed computation or manuscript. Compile with the documented standard `article`/`plainurl` BibTeX setup and the report-style packages `geometry`, `fancyhdr`, `setspace`, `caption`, `titlesec` and `lmodern`. Preserve linked DOI/URL references and their table-of-contents entry. Inspect A4 pages, 12-point body text, the draft title page, contents and float layout before replacing the reviewed PDF. Report actual execution and distinguish saved-data checks from independent training or inference.
 - Keep manuscript assets at the root and committed paths at most three directories below the repository root. Write generated runs to ignored `.reproduction/` or an external directory; preserve the recorded `results/` snapshot.
 - After reviewing intentional package changes, run `python code/make_manifest.py`, then `python code/verify_evidence.py`. The manifest helper normalizes text to LF. Inspect its file list so local data cannot accidentally enter the package.
 - Historical execution hashes and full-artifact audits describe the original run. If scientific code changes, revise the helper's hard-coded provenance claims that the implementation is unchanged or only newline-normalized; preserve the historical identities. Current [MANIFEST.json](MANIFEST.json) describes the actual packaged files.
