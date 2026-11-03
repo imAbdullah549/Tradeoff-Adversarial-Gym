@@ -31,7 +31,7 @@ All arms share the clean-accuracy guards (fitting BA drop ≤ 1 point, validatio
 
 ## Equivalence with the archived scripts
 
-At seed 42 every random stream of `gym.py` equals the archived scripts'. [`../tests/equivalence.py`](../tests/equivalence.py) runs an archived script and `gym.py` side by side on CPU, on a synthetic dataset with the real data's shapes, and compares every recorded number, logit array and checkpoint tensor. Results are in [`../tests/README.md`](../tests/README.md).
+At seed 42 every random stream of `gym.py` equals the archived scripts'. [`../tests/equivalence.py`](../tests/equivalence.py) runs an archived script and `gym.py` side by side on CPU, on a synthetic dataset with the real data's shapes, and compares every recorded number, logit array and checkpoint tensor. Results are in [`../tests/README.md`](../tests/README.md). On the Roihu GH200 with the real data, the runner at seed 42 reproduced archived runs E01 (711 values) and E06 (2,527 values) with zero differences.
 
 ## Running on CSC Roihu
 

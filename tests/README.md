@@ -24,6 +24,17 @@ Both cases exercised baseline training and checkpoint selection, the controller'
 
 The archived scripts require a GPU; the test runs them on CPU by answering their single start-up GPU check and moving their device to CPU. The original script also always trains both models and up to five sessions, so the test restricts it to the Compact CNN and one session (`range(1, 6)` → `range(1, 2)`) and skips its final test, which the runner never runs. These adjustments are test-only and touch no computation.
 
+## Real-data reproduction on CSC Roihu
+
+[`check_reproduction.py`](check_reproduction.py) compares a new runner run with an archived run: every shared CSV value, NPZ array, checkpoint tensor and the selection record. Run on the Roihu GH200 (PyTorch 2.13.0+cu130) at seed 42, with the real dataset, on 2026-11-03:
+
+| Archived run | Runner arm | Result |
+|---|---|---|
+| E01 Original Gym, Compact CNN (1 accepted session, D1) | `original_gym` | **reproduced exactly**: 711 values, 0 differences |
+| E06 Guard-Aware Smart Gym, ResNet-18 (5 accepted sessions, retries from session 1, D4 selected) | `classaware_guard` | **reproduced exactly**: 2,527 values, 0 differences |
+
+These close the gap left by the CPU test: the accepted-session path, the class-aware APGD controller over five sessions and the four-attempt retry chain all match the archived runs bit for bit on the original platform.
+
 ## Smoke: the whole pipeline end to end
 
 ```sh
