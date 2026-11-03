@@ -1,6 +1,6 @@
 # Experiments run on CSC Roihu
 
-This folder holds every experiment run on the CSC Roihu supercomputer for the Adversarial Gym paper. It contains the professor's unchanged Original Gym, re-run on new hardware, and two experimental extensions by Abdullah Wasim:
+This folder holds every experiment run on the CSC Roihu supercomputer for the Adversarial Gym paper. It contains the unchanged Original Gym (Emmerich), re-run on new hardware, and two experimental extensions by Abdullah Wasim:
 
 | Method | What changes | Code | Status in this paper |
 |---|---|---|---|
@@ -103,13 +103,15 @@ Re-run training. These are the exact arguments used on Roihu (taken from the [se
 | E05 | as E04 with `--max-sessions 5` |
 | E06 | `python smart_gym/code/run_gym_guard_aware_resnet_session1.py --original-study code --data $D --out .reproduction/E06 --scratch .reproduction/E06-scratch --models resnet18 --max-sessions 5 --guard-aware-retries --apgd-steps 40 --later-feedback-steps 40 --skip-final-test` |
 
+Downloading the Release into a fresh clone and running `python smart_gym/verify_experiments.py --artifacts` has been tested: all 1,168 checks pass.
+
 The final step of [`smart_gym/reproduce_common_eval.py`](../smart_gym/reproduce_common_eval.py) (launching the GPU attacks) has not yet been executed outside Roihu; its input resolution and checkpoint-hash checks are tested.
 
 ## Reproducibility across platforms
 
 On the same platform the pipeline is deterministic: every run's D0 is bit-identical (CNN `de8747ee…`, ResNet-18 `d64cc1e3…`), Smart D1 is bit-identical across E02, E04 and E05, and the common evaluator reproduces its own numbers exactly.
 
-Across platforms it is **not** bit-reproducible. The professor's original run (RTX 3060 laptop, x86, PyTorch 2.5.1, NumPy 1.26.4; [`../results`](../results)) and E01 run identical code (`d0517cee`) on the same data and split. The normalisation constant computed from the split differs in the 16th decimal place, and the resulting baseline differs slightly (fitting BA 97.60% vs 97.75%). That moved the fixed guard floor, and session 2's retry passed on the RTX 3060 (96.74% ≥ 96.60%) but failed on the GH200 (96.68% < 96.75%, by 0.07 points). The original run therefore reached D2, and E01 reached D1. Accepted-session counts are sensitive to numerical noise near the guard floor, so method comparisons require multiple seeds.
+Across platforms it is **not** bit-reproducible. The original pilot run (RTX 3060 laptop, x86, PyTorch 2.5.1, NumPy 1.26.4; [`../results`](../results)) and E01 run identical code (`d0517cee`) on the same data and split. The normalisation constant computed from the split differs in the 16th decimal place, and the resulting baseline differs slightly (fitting BA 97.60% vs 97.75%). That moved the fixed guard floor, and session 2's retry passed on the RTX 3060 (96.74% ≥ 96.60%) but failed on the GH200 (96.68% < 96.75%, by 0.07 points). The original run therefore reached D2, and E01 reached D1. Accepted-session counts are sensitive to numerical noise near the guard floor, so method comparisons require multiple seeds.
 
 ## Provenance notes
 
@@ -121,8 +123,13 @@ Across platforms it is **not** bit-reproducible. The professor's original run (R
 - **AutoAttack**: the copy vendored on Roihu is the unmodified upstream commit `a39220048b3c` (checked file by file); it is pinned in [`smart_gym/requirements-roihu.txt`](../smart_gym/requirements-roihu.txt) instead of being committed.
 - **Not recorded by the scripts.** Training `protocol.json` files record the main script hash but not those of `smart_attack.py`, `smart_controller.py` or AutoAttack. Evaluators record checkpoint and dataset hashes but not their own script hash. Those files are unchanged on Roihu, so provenance is reconstructable, but future runs should record them.
 - **Common-test per-image results** were not saved, only summary CSVs. Paired per-image statistics require re-running T02/T03, which is deterministic.
+- **Runs that cannot be re-executed from this repository alone.**
+  - T01's evaluator (`compare_independent_apgd_fixed.py`) expects the original CSC folder layout. Its numbers for Original D1 and Smart D1 are reproduced exactly by T02, which can be re-run here.
+  - C01 needs the development baseline `baseline_seed42`, which was not exported.
+  - Both remain fully checkable from their committed outputs.
+- **Copied metadata in `protocol.json`.** The `study` field of every Smart and Guard-Aware run reads "executed single-seed Adversarial Gym pilot", text inherited from the Original Gym runner. These runs are not Original Gym runs; the `attack`, `retry`, `guard_aware_retries` and script-hash fields identify the method correctly. Evidence files are never edited, so the label is corrected only here.
 - **Not exported**: `baseline_seed42`, `apgd_smoke_seed42` and `smart_gym_pilot_seed42` (development runs that feed no reported result). `smart_configs/experiment.json` is a stale planning file and is omitted. T01 and C01 come from the first evidence export; they were not part of the second export.
-- **The professor's RTX 3060 checkpoints do not exist**, so the archived original D2 cannot be re-evaluated under the common test. Comparisons use E01.
+- **The original pilot's RTX 3060 checkpoints do not exist**, so the archived original D2 cannot be re-evaluated under the common test. Comparisons use E01.
 
 ## Limitations
 
@@ -137,4 +144,4 @@ Across platforms it is **not** bit-reproducible. The professor's original run (R
 
 ## Folder contents
 
-Each training run contains `protocol.json` (settings, script and data hashes, environment), `split.json`, `sessions.csv` (accepted checkpoints), `attempts.csv` (every update attempt and guard decision), `control_queries.csv` and, for Smart runs, `smart_control/` (controller traces), `feedback_sessions.csv` and `feedback/*_history_D*.json` (source index and true label of every feedback example), `validation_curves.csv`, `clean_logits/` and `validation_logits/` (NPZ logits for every attempt), `*_selection.json`, `costs.json` and `COMPLETE.json`. [`logs/`](logs) holds console logs and [`provenance/`](provenance) holds the Roihu session notebook, package list and export inventory. Checkpoints (`checkpoints/*.pt`) and feedback image tensors (`feedback/*_session*.npz`) are in the GitHub Release and listed with SHA-256 checksums in [`ARTIFACTS_SHA256.txt`](ARTIFACTS_SHA256.txt).
+Each training run contains `protocol.json` (settings, script and data hashes, environment), `split.json`, `sessions.csv` (accepted checkpoints), `attempts.csv` (every update attempt and guard decision), `control_queries.csv` and, for Smart runs, `smart_control/` (controller traces), `feedback_sessions.csv` and `feedback/*_history_D*.json` (source index and true label of every feedback example), `validation_curves.csv`, `clean_logits/` and `validation_logits/` (NPZ logits for every attempt), `*_selection.json`, `costs.json` and `COMPLETE.json`. [`logs/`](logs) holds console logs and [`provenance/`](provenance) holds the Roihu session notebook, package list and export inventory. Checkpoints (`checkpoints/*.pt`) and feedback image tensors (`feedback/*_session*.npz`) are in the GitHub Release [`roihu-seed42-artifacts-v1`](https://github.com/imAbdullah549/EVOLEARN-Adversarial-Gym/releases/tag/roihu-seed42-artifacts-v1) and listed with SHA-256 checksums in [`ARTIFACTS_SHA256.txt`](ARTIFACTS_SHA256.txt).
