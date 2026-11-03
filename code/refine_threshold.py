@@ -18,7 +18,7 @@ def csv_out(path,rows):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--study-dir",type=Path,required=True)
-    ap.add_argument("--source-script",type=Path,default=Path(__file__).resolve().parents[2]/"EVOLEARN-Explaining-Adversarial-Attacks/code/run_study.py")
+    ap.add_argument("--source-script",type=Path,default=Path(__file__).resolve().parent/"run_study.py")
     ap.add_argument("--data",type=Path,required=True)
     ap.add_argument("--out",type=Path,default=Path(__file__).resolve().parent)
     ap.add_argument("--batch-size",type=int,default=32)

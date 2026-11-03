@@ -6,7 +6,7 @@ import numpy as np
 
 ap=argparse.ArgumentParser(description=__doc__); ap.add_argument("--study-dir",type=Path)
 ap.add_argument("--out",type=Path,required=True)
-ap.add_argument("--source-script",type=Path,default=Path(__file__).resolve().parents[2]/"EVOLEARN-Explaining-Adversarial-Attacks/code/run_study.py")
+ap.add_argument("--source-script",type=Path,default=Path(__file__).resolve().parent/"run_study.py")
 args=ap.parse_args(); out=args.out
 with (out/"per_query_image_results.csv").open() as f: rows=list(csv.DictReader(f))
 with (out/"query_metrics.csv").open() as f: queries=list(csv.DictReader(f))

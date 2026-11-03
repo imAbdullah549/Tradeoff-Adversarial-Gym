@@ -34,13 +34,13 @@ Install the measured CUDA12.1 PyTorch wheels alongside the other pins:
 
 ```sh
 python -m pip install -r requirements-gpu.txt --extra-index-url https://download.pytorch.org/whl/cu121
-python code/run_gym.py --original-study ../EVOLEARN-Explaining-Adversarial-Attacks/code --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/gym --scratch .reproduction/gym-scratch
+python code/run_gym.py --original-study code --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/gym --scratch .reproduction/gym-scratch
 python code/verify_gym.py --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/gym
 python code/verify_gym_outputs.py --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/gym
 python code/summarize_results.py --out .reproduction/gym
 ```
 
-The runner imports `BinaryModel`, PGD and data helpers from the sibling paper, trains **new** baselines, and regenerates all omitted Gym checkpoints and feedback tensors. The full verifiers are intended for this complete rerun directory, not the compact `results/` directory. Default source-script arguments point to the packaged runner and sibling model implementation. The independent verifier permits an exact LF/CRLF-only source normalization when comparing a historical recorded source hash; algorithm changes are not silently accepted.
+The runner imports `BinaryModel`, PGD and data helpers from the bundled `code/run_study.py` (shared with the companion paper), trains **new** baselines, and regenerates all omitted Gym checkpoints and feedback tensors. The full verifiers are intended for this complete rerun directory, not the compact `results/` directory. Default source-script arguments point to the packaged runner and sibling model implementation. The independent verifier permits an exact LF/CRLF-only source normalization when comparing a historical recorded source hash; algorithm changes are not silently accepted.
 
 The protocol is written before training. Official training images are split by exact pixel-hash groups into fitting T=3,769 and held-out P=939, with a fixed balanced 256-image control panel inside P. Normalization uses T only. Eight validation duplicates of the official training set are excluded, leaving 516 validation images. The official 624 test instances, including three exact duplicate instances, are retained.
 
@@ -59,14 +59,14 @@ python code/plot_refinement.py --data results/refinement --coarse results/refine
 
 To regenerate figures from a new Gym run, replace `--study results` with `--study .reproduction/gym`. The plotting script writes its derived `analysis_summary.csv` to the output directory along with the figures. Input evidence is unchanged. The paper-root PNG/SVG files are the publication copies. To intentionally update them, rerun with `--out .` after reviewing the scientific changes.
 
-`pneumonia_regional_shap.png` is reused with provenance from the **earlier frozen-defender study**, not a cross-round Gym explanation. Its medical training, attacks, exact-region SHAP and plotting commands are provided in the companion paper's [reproduction instructions](../EVOLEARN-Explaining-Adversarial-Attacks/REPRODUCIBILITY.md). Regenerate that study there before replacing the borrowed figure. This pilot does not claim new cross-round SHAP computation.
+`pneumonia_regional_shap.png` is reused with provenance from the **earlier frozen-defender study**, not a cross-round Gym explanation. Its medical training, attacks, exact-region SHAP and plotting commands are provided in the companion paper's [reproduction instructions](https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks/REPRODUCIBILITY.md). Regenerate that study there before replacing the borrowed figure. This pilot does not claim new cross-round SHAP computation.
 
 ## 5. Optional: reproduce the earlier threshold illustration
 
-This is a separate historical experiment, using the earlier models trained on all official training images. It is a retrospective adaptive test sweep, not the Gym control policy and not a certified minimum. First regenerate the companion medical study, then the five midpoint queries:
+This is a separate historical experiment, using the earlier models trained on all official training images. It is a retrospective adaptive test sweep, not the Gym control policy and not a certified minimum. First regenerate the frozen medical study with the bundled `code/run_study.py`, then the five midpoint queries:
 
 ```sh
-python ../EVOLEARN-Explaining-Adversarial-Attacks/code/run_study.py --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/frozen-medical --phase all --epochs 10 --seed 42 --steps 20
+python code/run_study.py --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/frozen-medical --phase all --epochs 10 --seed 42 --steps 20
 python code/refine_threshold.py --study-dir .reproduction/frozen-medical --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/refinement
 python code/verify_refinement.py --study-dir .reproduction/frozen-medical --out .reproduction/refinement
 python code/plot_refinement.py --data .reproduction/refinement --coarse .reproduction/frozen-medical/pareto_fronts.csv --out .reproduction/refinement-figures

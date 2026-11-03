@@ -265,7 +265,7 @@ class Runner:
             del model;torch.cuda.empty_cache()
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--original-study",type=Path,required=True);ap.add_argument("--data",type=Path,required=True)
+    ap=argparse.ArgumentParser();ap.add_argument("--original-study",type=Path,default=Path(__file__).resolve().parent);ap.add_argument("--data",type=Path,required=True)
     ap.add_argument("--out",type=Path,default=Path(__file__).resolve().parent);ap.add_argument("--scratch",type=Path,required=True);args=ap.parse_args()
     args.out.mkdir(parents=True,exist_ok=True);args.scratch.mkdir(parents=True,exist_ok=True)
     for d in ["checkpoints","clean_logits","validation_logits","control_logits","test_logits","feedback"]:(args.out/d).mkdir(exist_ok=True)

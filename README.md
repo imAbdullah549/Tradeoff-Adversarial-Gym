@@ -2,7 +2,7 @@
 
 **Abdullah Wasim, Bekir Afsar, Michael Emmerich**
 
-This folder contains the [Technical Report (Draft)](Adversarial-Gym.pdf) in A4, 12-point article format, its LaTeX source, portable experiment scripts, and compact measured evidence. It complements [Explaining Adversarial Attacks in Binary Image Classification](../EVOLEARN-Explaining-Adversarial-Attacks). Author details and the scientific draft remain subject to author review.
+This repository contains the [Technical Report (Draft)](Adversarial-Gym.pdf) in A4, 12-point article format, its LaTeX source, portable experiment scripts, and compact measured evidence. It complements [Explaining Adversarial Attacks in Binary Image Classification](https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks), part of the [AICCO project](https://github.com/emmerichmtm/AICCO/tree/main). Author details and the scientific draft remain subject to author review.
 
 The adversary acts as a coach. Each session attacks **original clean fitting images**, retains examples that actually fool the current classifier, assigns their **original ground-truth labels**, and augments the defender's training collection. Previous attacks may be replayed during training, but are never the source of a new attack. A held-out control panel selects the weakest evaluated perturbation budget reaching 80% class-balanced attack success. Fixed clean-performance guards can reject an update and stop the run.
 
@@ -39,4 +39,4 @@ python -m pip install -r requirements-evidence.txt
 python code/verify_evidence.py
 ```
 
-This checks the committed scores, logit-derived metrics, guards, source-label provenance, historical threshold results, and file hashes without downloading images or using a GPU. The companion paper supplies the unchanged model/PGD implementation at `../EVOLEARN-Explaining-Adversarial-Attacks/code/run_study.py`; only its line endings are normalized for Git.
+This checks the committed scores, logit-derived metrics, guards, source-label provenance, historical threshold results, and file hashes without downloading images or using a GPU. The shared model/PGD implementation is included as `code/run_study.py`. It is a byte-identical copy of the companion paper's script (line endings normalized for Git), so this repository runs on its own.

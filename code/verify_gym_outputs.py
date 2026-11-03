@@ -105,7 +105,7 @@ def main():
     p.add_argument("--out", type=Path, default=Path(__file__).resolve().parent)
     p.add_argument("--allow-partial", action="store_true")
     p.add_argument("--gym-script", type=Path, default=Path(__file__).resolve().parent / "run_gym.py")
-    p.add_argument("--model-script", type=Path, default=Path(__file__).resolve().parents[2] / "EVOLEARN-Explaining-Adversarial-Attacks/code/run_study.py")
+    p.add_argument("--model-script", type=Path, default=Path(__file__).resolve().parent / "run_study.py")
     args = p.parse_args()
     out = args.out
     complete_path = out / "COMPLETE.json"

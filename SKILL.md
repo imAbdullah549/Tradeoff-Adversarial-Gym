@@ -47,7 +47,7 @@ python code/plot_gym.py --study results --out .reproduction/figures
 python code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out .reproduction/figures
 ```
 
-For full runs, follow the exact download, dependency, runner and full-verifier commands in the reproducibility guide. Always pass fresh output and scratch directories. The shared model/PGD implementation is [run_study.py](../EVOLEARN-Explaining-Adversarial-Attacks/code/run_study.py); preserve cross-paper API compatibility when editing it. Full verifiers require regenerated checkpoints and raw feedback tensors absent from the compact package.
+For full runs, follow the exact download, dependency, runner and full-verifier commands in the reproducibility guide. Always pass fresh output and scratch directories. The shared model/PGD implementation is [code/run_study.py](code/run_study.py), a byte-identical copy of the companion project's script (https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks); preserve cross-paper API compatibility when editing it. Full verifiers require regenerated checkpoints and raw feedback tensors absent from the compact package.
 
 Keep [results/refinement](results/refinement) separate: it is a retrospective test sweep against older frozen defenders trained on a different partition. The borrowed medical SHAP figure is also pre-Gym evidence. Cross-round SHAP, repeated-seed method comparisons and full population co-evolution remain extensions, not measured outcomes of this pilot. The medical results do not establish clinical validity, patient independence or certified robustness.
 
