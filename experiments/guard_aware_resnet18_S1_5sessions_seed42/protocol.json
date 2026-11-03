@@ -1,0 +1,77 @@
+{
+  "study": "executed single-seed Adversarial Gym pilot",
+  "models": [
+    "resnet18"
+  ],
+  "seed": 42,
+  "baseline_epochs": 10,
+  "baseline_optimizer": "AdamW lr1e-3 weight_decay1e-4 cosine; batch64; BCE pos_weight Tnegative/Tpositive; noaugmentation; VBA/AUROC checkpoint selection",
+  "normalization": "fit T only",
+  "control_panel_n": 256,
+  "control_target_balanced_asr": 0.8,
+  "control_min_class_asr": 0.75,
+  "coarse_control_budgets_255": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "control_midpoints": 3,
+  "control_retry_policy": "class-aware selective APGD-CE with one extra 20-step attempt",
+  "feedback": "Every new APGD-CE attack starts from the immutable original clean T[source_index], never a replay/attacked image.512 current clean-correct T examples chosen by fixed per-class random priorities; only actual flips qualify; y_feedback equals original ground-truth T label (automatic stand-in for human correction under the label-preserving bounded-perturbation assumption). No P/V/test example used for optimizer steps.",
+  "gym_sessions_target": 5,
+  "max_update_attempts_per_model": 20,
+  "guard_aware_retries": true,
+  "additional_update_attempts_session_1_onward": [
+    [
+      10,
+      2.5e-05
+    ],
+    [
+      5,
+      1e-05
+    ]
+  ],
+  "feedback_apgd_steps_session1": 40,
+  "feedback_apgd_steps_session2_onward": 40,
+  "gym_optimizer": "AdamW weight_decay1e-4, original 40 steps/1e-4 initial and 20 steps/5e-5 rollback retry; optional cautious retries",
+  "gym_batch": "64:32clean+16current+16history; each component classbalanced, replacement sampling; emptyhistory changes current to32; unweighted BCE",
+  "history": "Original fitting T plus ALL successful feedback from accepted sessions; no original T image or accepted coach example removed. At most5*512=2560 coach examples, sampled class-balanced. Repeated source indices from different sessions allowed. Rejected feedback is not appended; retry reuses same current examples and appends once if accepted.",
+  "guard": "baseline fitting-T BA drop<=0.01 AND clean validation BA drop<=0.02; original clean baselines fixed across sessions",
+  "retry": "Every rejected attempt is rolled back to pre-session model and optimizer; original retry 20steps/5e-5; optional Session >=1 additional retries 10steps/2.5e-5 and 5steps/1e-5; seed42000+1000*modelindex+10*session+attempt; guards unmodified",
+  "validation_attack_grid_255": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "selection": "max mean full-validation robust BA over nonzero Vgrid, ties clean VBA then earlier, includes D0",
+  "test_attack_grid_255": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "test_policy": "Both model trajectories and selected checkpoints fixed before final test curves; no test feedback or selection",
+  "attack": "APGD-CE, fresh independent APGD for feedback and fixed --apgd-steps for validation/test; class-aware 20-step plus selective 20-step restarts for control; no cross-epsilon warm starts",
+  "attack_precision": "float32; raw[0,1] clipping and Linf projection; fixed clean eligibility per control session",
+  "attack_compute_accounting": "steps multiplied by images is a proxy, not exact APGD gradient count",
+  "guards_do_not_guarantee": "P or test accuracy preservation, robustness certification, patient-level independence or generalization across training seeds",
+  "experimental_variant_warning": "New defender update schedule is a distinct experimental ablation and must not be described as unchanged professor Gym. No guarantee of two accepted sessions.",
+  "versions": {
+    "python": "3.12.14",
+    "torch": "2.13.0+cu130",
+    "numpy": "2.5.2",
+    "gpu": "NVIDIA GH200 120GB"
+  },
+  "input_hashes": {
+    "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+    "original_model_and_pgd_script_sha256": "2cd5598ece27b7a3ffbede2ce7f681e68e46d092ff1c29a4252fc3922bcb40bf",
+    "gym_script_sha256": "a91ab3e23ccea1c3e2fbc2819449ddbdaa9a270eacc136e8d54b1e19373e6a62"
+  }
+}

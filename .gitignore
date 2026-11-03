@@ -18,3 +18,7 @@ main.pdf
 main.log
 !results/run.log
 !results/refinement/run.log
+
+# Large experiment artifacts live in the GitHub Release (see experiments/ARTIFACTS_SHA256.txt)
+experiments/**/checkpoints/
+experiments/**/feedback/*.npz

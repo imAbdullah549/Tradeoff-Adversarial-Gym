@@ -58,3 +58,11 @@ Keep [results/refinement](../results/refinement) separate: it is a retrospective
 - After reviewing intentional package changes, run `python code/make_manifest.py`, then `python code/verify_evidence.py`. The manifest helper normalizes text to LF. Inspect its file list so local data cannot accidentally enter the package.
 - Historical execution hashes and full-artifact audits describe the original run. If scientific code changes, revise the helper's hard-coded provenance claims that the implementation is unchanged or only newline-normalized; preserve the historical identities. Current [MANIFEST.json](../MANIFEST.json) describes the actual packaged files.
 - Editing this checkout does not automatically synchronize Overleaf. Keep any requested GitHub or Overleaf update scoped to the current task.
+
+## CSC Roihu extensions (`smart_gym/`, `experiments/`)
+
+- `smart_gym/code/` holds the scripts exactly as executed; each run's `protocol.json` hash must keep matching them. Do not edit these files. Put any change in a new, separately named script and record its hash in the new run's protocol.
+- `experiments/<run>/` is recorded evidence, kept byte-for-byte (`.gitattributes` disables line-ending conversion). Never overwrite it. A new experiment gets a new folder and a new registry row in `experiments/README.md`.
+- Large artifacts (checkpoints, feedback tensors) go in the GitHub Release, with SHA-256 checksums in `experiments/ARTIFACTS_SHA256.txt`.
+- Keep the method labels separate: Original Gym (unchanged reference), Smart Gym, Guard-Aware Smart Gym. Validation robustness is measured with different attacks across these methods, so compare them only on a common test.
+- After changes, run `python smart_gym/verify_experiments.py`, `python code/make_manifest.py` and `python code/verify_evidence.py`.

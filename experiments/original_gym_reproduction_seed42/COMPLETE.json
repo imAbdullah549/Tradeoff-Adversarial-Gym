@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "accepted_sessions": {
+    "compact_cnn": 1,
+    "resnet18": 0
+  },
+  "seconds": 205.99965824792162
+}

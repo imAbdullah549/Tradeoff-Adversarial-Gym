@@ -1,0 +1,16 @@
+# Packages used by the Smart / Guard-Aware Gym experiments, pinned to the versions
+# recorded on CSC Roihu (NVIDIA GH200, aarch64, Python 3.12.14, CUDA 13.0).
+# Full environment listing: experiments/provenance/roihu_environment_packages.txt
+#
+# PyTorch for CUDA 13.0 on aarch64 must come from the PyTorch wheel index, e.g.
+#   python -m pip install -r smart_gym/requirements-roihu.txt --extra-index-url https://download.pytorch.org/whl/cu130
+# Other GPUs / CUDA versions run the same code, but results are only bit-identical on the
+# recorded platform (see experiments/README.md, "Reproducibility across platforms").
+torch==2.13.0
+torchvision==0.28.0
+numpy==2.5.2
+scipy==1.18.1
+scikit-learn==1.9.0
+# AutoAttack has no PyPI release; this is the exact upstream commit vendored on Roihu
+# (verified file-by-file to be unmodified).
+autoattack @ git+https://github.com/fra31/auto-attack.git@a39220048b3c9f2cca9a4d3a54604793c68eca7e

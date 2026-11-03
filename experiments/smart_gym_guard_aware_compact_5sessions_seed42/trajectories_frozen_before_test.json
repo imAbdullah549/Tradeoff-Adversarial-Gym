@@ -1,0 +1,80 @@
+{
+  "accepted_sessions": {
+    "compact_cnn": 5
+  },
+  "model_selections": {
+    "compact_cnn": {
+      "accepted_sessions": 5,
+      "attempts": 15,
+      "stop_reason": "5 requested coaching sessions processed",
+      "selected_session": 5,
+      "selection": "maximum mean full-validation robust balanced accuracy over0.5,1,2,4/255; ties clean validation BA, then earlier; D0 included",
+      "baseline_metrics": {
+        "T": {
+          "accuracy": 0.9700185725656673,
+          "balanced_accuracy": 0.9774533670880112,
+          "auroc": 0.9976255660030815,
+          "confusion_matrix": [
+            [
+              964,
+              7
+            ],
+            [
+              106,
+              2692
+            ]
+          ],
+          "n": 3769
+        },
+        "P": {
+          "accuracy": 0.9584664536741214,
+          "balanced_accuracy": 0.9679650915283099,
+          "auroc": 0.9969549690175489,
+          "confusion_matrix": [
+            [
+              240,
+              3
+            ],
+            [
+              36,
+              660
+            ]
+          ],
+          "n": 939
+        },
+        "original_train": {
+          "accuracy": 0.967714528462192,
+          "balanced_accuracy": 0.9755608343415731,
+          "auroc": 0.9974892237009738,
+          "confusion_matrix": [
+            [
+              1204,
+              10
+            ],
+            [
+              142,
+              3352
+            ]
+          ],
+          "n": 4708
+        },
+        "V": {
+          "accuracy": 0.9631782945736435,
+          "balanced_accuracy": 0.9726742490522018,
+          "auroc": 0.9964032273743559,
+          "confusion_matrix": [
+            [
+              134,
+              1
+            ],
+            [
+              18,
+              363
+            ]
+          ],
+          "n": 516
+        }
+      }
+    }
+  }
+}
