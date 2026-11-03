@@ -74,8 +74,8 @@ From the repository root:
 # 1. Check every recorded number from committed files (CPU, seconds, NumPy only)
 python smart_gym/verify_experiments.py
 
-# 2. Optional: download checkpoints.zip and feedback_tensors.zip from the GitHub Release,
-#    unzip both at the repository root (files land in experiments/*/), then
+# 2. Optional: download checkpoints.zip, feedback_tensors_compact_cnn.zip and feedback_tensors_resnet18.zip from the GitHub Release,
+#    unzip all three at the repository root (files land in experiments/*/), then
 python smart_gym/verify_experiments.py --artifacts
 
 # 3. Dataset (checksum-verified)

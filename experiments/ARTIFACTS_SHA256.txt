@@ -1,5 +1,5 @@
 # SHA-256 checksums of large artifacts that are NOT stored in git.
-# Download them from the GitHub Release (checkpoints.zip, feedback_tensors.zip),
+# Download them from the GitHub Release (checkpoints.zip, feedback_tensors_compact_cnn.zip, feedback_tensors_resnet18.zip),
 # unzip at the repository root, then verify with:  python smart_gym/verify_experiments.py --artifacts
 # Format: sha256  size_bytes  path (relative to repository root)
 d64cc1e321ca2a6799ef7369f341930d5d097fee0e1dd18d6a74e3f30e3fcc8b  44764495  experiments/guard_aware_resnet18_S1_5sessions_seed42/checkpoints/resnet18_D0.pt

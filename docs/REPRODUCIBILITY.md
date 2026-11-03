@@ -96,7 +96,7 @@ The Smart and Guard-Aware Gym experiments have their own registry, exact command
 
 ```sh
 python smart_gym/verify_experiments.py              # recompute every recorded result (CPU, NumPy only)
-python smart_gym/verify_experiments.py --artifacts  # after unzipping the Release's checkpoints.zip and feedback_tensors.zip
+python smart_gym/verify_experiments.py --artifacts  # after unzipping the Release's checkpoints.zip, feedback_tensors_compact_cnn.zip and feedback_tensors_resnet18.zip
 python smart_gym/reproduce_common_eval.py compare_guardD5_common_apgd --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/T02
 ```
 
