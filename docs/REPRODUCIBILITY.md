@@ -88,9 +88,19 @@ This produces `paper/main.pdf`. Inspect its A4 pages, 12-point body text, title 
 
 `MANIFEST.json` hashes the normalized committed copies and explicitly separates them from historical execution hashes in protocol/audit JSON files. Full old manifests referring to excluded artifacts are not used as the committed-folder manifest. Saved historical audit hashes, including provenance CSV hashes, may differ from Git-normalized text bytes; they describe the original execution snapshot. The current manifest describes this package.
 
-Data images, checkpoints, raw coach tensors, old selected-refinement tensors, environments and caches are excluded because they are large or reproducible inputs/intermediates. All required computation code is supplied; no private absolute paths are required. All committed directories stay at most three levels below the repository root. Full reruns belong in the ignored directory or another user-chosen location, not in the compact evidence tree.
+Data images, checkpoints, raw coach tensors, old selected-refinement tensors, environments and caches are excluded because they are large or reproducible inputs/intermediates. All required computation code is supplied. The original pilot (`code/`, `results/`, `paper/`) needs no private absolute paths, and its committed files stay at most three directory levels below the repository root. The CSC Roihu extension evidence in `experiments/` keeps the exact folder structure the runs produced (up to four levels), and the scripts in `smart_gym/code/` keep the absolute CSC paths they were executed with; [`smart_gym/reproduce_common_eval.py`](../smart_gym/reproduce_common_eval.py) redirects those paths without editing the scripts. Full reruns belong in the ignored directory or another user-chosen location, not in the compact evidence tree.
 
 ## 7. CSC Roihu extension experiments
+
+Two GPU environments are recorded, one per platform. Use the one matching the experiment you re-run:
+
+| Experiments | Platform recorded | Requirements file |
+|---|---|---|
+| Original pilot (`results/`) | RTX 3060 laptop, x86, CUDA 12.1 | [`requirements-gpu.txt`](../requirements-gpu.txt) (PyTorch 2.5.1) |
+| Roihu runs (`experiments/`) | NVIDIA GH200, aarch64, CUDA 13.0 | [`smart_gym/requirements-roihu.txt`](../smart_gym/requirements-roihu.txt) (PyTorch 2.13.0, AutoAttack pinned) |
+| Checks and figures only (no GPU) | any | [`requirements-evidence.txt`](../requirements-evidence.txt) |
+
+Results are bit-identical only on the recorded platform; on other hardware expect small numerical differences, which can change guard decisions near their thresholds.
 
 The Smart and Guard-Aware Gym experiments have their own registry, exact commands, platform notes and limitations in [`experiments/README.md`](../experiments/README.md). In brief:
 
