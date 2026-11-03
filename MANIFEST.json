@@ -2062,6 +2062,11 @@
       "sha256": "55349d4858442356509d440ce78b6a1d3d83d9fa139a82b28ffb69ea0969cc74"
     },
     {
+      "path": "tests/check_reproduction.py",
+      "bytes": 3747,
+      "sha256": "f21d35d20ecce9ef2d571d17e423d2940686830a9a41f08c81508adf7e931571"
+    },
+    {
       "path": "tests/equivalence.py",
       "bytes": 8055,
       "sha256": "a2356c52def783f2a528b2cd983822b1dd44b95d8911af83e42f9a7b49825089"
