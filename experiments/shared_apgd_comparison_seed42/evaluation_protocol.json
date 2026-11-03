@@ -1,0 +1,30 @@
+{
+  "eval_protocol": "Independent shared APGD-CE, same test images/grid/steps/seeds for original and smart; no training",
+  "warning": "Official test split was used in earlier project exploration; these data are not pristine external validation. Do not tune on test results.",
+  "models": [
+    "compact_cnn",
+    "resnet18"
+  ],
+  "epsilons_255": [
+    0.0,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "steps": 40,
+  "restarts": 1,
+  "batch_size": 32,
+  "seed": 20261028,
+  "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+  "checkpoint_sha256": {
+    "original_compact_cnn_D1": "3060da3684bc188171c01518624429f8ed8dab98675b8e41b226cc298b18777e",
+    "smart_compact_cnn_D1": "9fe5affc3ca6d8cc0a529ce6f9762288d6b461f33e874ad72b04a2e1b6ae7f02",
+    "original_resnet18_D0": "d64cc1e321ca2a6799ef7369f341930d5d097fee0e1dd18d6a74e3f30e3fcc8b",
+    "smart_resnet18_D0": "d64cc1e321ca2a6799ef7369f341930d5d097fee0e1dd18d6a74e3f30e3fcc8b"
+  },
+  "total_elapsed_seconds": 49.64891978993546,
+  "versions": {
+    "torch": "2.13.0+cu130",
+    "numpy": "2.5.2"
+  }
+}

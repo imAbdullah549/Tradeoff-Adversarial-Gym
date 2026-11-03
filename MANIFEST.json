@@ -20,7 +20,8 @@
     "full verifiers accept explicit source paths; independent verifier permits only LF/CRLF-equivalent historical hashes",
     "new compact verifier checks supplied evidence and explicitly omits excluded raw-image/model checks",
     "standalone repository: shared run_study.py copied byte-identical into code/ from the companion EVOLEARN-Explaining-Adversarial-Attacks project; default script paths point to it; no computation changed",
-    "repository reorganized into paper/ (sections/, figures/), docs/ and code/; plot scripts default to paper/figures; figures regenerate pixel-identically from results/"
+    "repository reorganized into paper/ (sections/, figures/), docs/ and code/; plot scripts default to paper/figures; figures regenerate pixel-identically from results/",
+    "added smart_gym/ (Smart and Guard-Aware Gym code byte-identical to the CSC Roihu runs) and experiments/ (Roihu evidence, bytes preserved); release artifacts excluded and checksummed in experiments/ARTIFACTS_SHA256.txt"
   ],
   "excluded_regeneratable_artifacts": [
     {
@@ -52,18 +53,18 @@
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 58,
-      "sha256": "3d3ab261d7d567cfbb3c6f102764fc46fe95a0ab3ac6e2aa86e02cec6a41b1f3"
+      "bytes": 198,
+      "sha256": "69e6f09048a60fcf67315542dd7d5002a0d11b124558500c3413b3bf8d15394d"
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 1818,
-      "sha256": "0cab288c25fea00563560b760d8ee82313b2f5fc63d35522c856a20cc67b0400"
+      "bytes": 2264,
+      "sha256": "3081a582ca1f612acaeec299884641d97c241639e324347f2193cc47934b8dc4"
     },
     {
       "path": ".gitignore",
-      "bytes": 197,
-      "sha256": "74d49acc631427d4ec7332cf681c630c578e588146283cb68bae2d279b6c42bb"
+      "bytes": 351,
+      "sha256": "0d3f114180103e64852aa2b5cb11ea932fe461372f0dfab8d356a10daa02f252"
     },
     {
       "path": "CITATION.cff",
@@ -77,13 +78,13 @@
     },
     {
       "path": "Makefile",
-      "bytes": 1235,
-      "sha256": "3e4eb0120ac4466a44b44a1d3b447330206519391af9662b5b64d21e6e50634d"
+      "bytes": 1419,
+      "sha256": "a474fe67084509aa8c9e1db172d56bd438e7827a6466618b6861bacb06201e1d"
     },
     {
       "path": "README.md",
-      "bytes": 6819,
-      "sha256": "66c290f76f535f3e07e15f640b51777b565972bce1424c314cc2dbe867b13c76"
+      "bytes": 8780,
+      "sha256": "2dcf31d84feca4481ce3809989cdec20ed0d4715526d285ae1b966bd003e8c51"
     },
     {
       "path": "code/download_data.py",
@@ -92,8 +93,8 @@
     },
     {
       "path": "code/make_manifest.py",
-      "bytes": 4160,
-      "sha256": "1a13c52c0de84661dc3c531ee609bc50845f719f7ec19421fc3766dbd5e2241f"
+      "bytes": 4879,
+      "sha256": "7f8ca25f89aac49a87f0d1a4a18eb768bc53b3111c7fad8f9aaa3b95e12ab96c"
     },
     {
       "path": "code/plot_gym.py",
@@ -147,13 +148,1338 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 11070,
-      "sha256": "605f3a1a783e0f6c56d65cd6b404aff7266c00dc41969e6f8e256612d58288c8"
+      "bytes": 11876,
+      "sha256": "8c11e1c0d6be35e70d4d2485878362c7f012d59b0194c60fdaa28b791db25886"
     },
     {
       "path": "docs/SKILL.md",
-      "bytes": 7665,
-      "sha256": "31dcbe34bbda0f51aeebe6923fbab964844bcb8c0be861c96b38aaed43f166b4"
+      "bytes": 8674,
+      "sha256": "e07a4c59bfdff9195820e27d57b2ae9926eb02cff45219fc75a94ef8aae0afab"
+    },
+    {
+      "path": "experiments/ARTIFACTS_SHA256.txt",
+      "bytes": 6763,
+      "sha256": "19e3e149f9a9d2cfa3b24b807de143f11a626ba5af8cb40e377fdc6547a142ca"
+    },
+    {
+      "path": "experiments/README.md",
+      "bytes": 14467,
+      "sha256": "bd3cbb25bbfd9b653ec31b7da372fd0f0be522ff4b74053c741df67e4d7263e6"
+    },
+    {
+      "path": "experiments/common_apgd_original_smart_guardD5_seed42/evaluation_protocol.json",
+      "bytes": 878,
+      "sha256": "d128933d3b257c15157fa78095e507e24d192950c819e9147d7b55b9adf28172"
+    },
+    {
+      "path": "experiments/common_apgd_original_smart_guardD5_seed42/shared_apgd_test_curves.csv",
+      "bytes": 2435,
+      "sha256": "d7c234840439d2b11c438d4f2a1ae7b11bc728ccdfceb1207ee383768935e301"
+    },
+    {
+      "path": "experiments/common_apgd_resnet_originalD0_guardD4_seed42/evaluation_protocol.json",
+      "bytes": 805,
+      "sha256": "3d0017728cbeab360ca7b57ab4834733f715476e27cd676a7de446241ab65dcb"
+    },
+    {
+      "path": "experiments/common_apgd_resnet_originalD0_guardD4_seed42/shared_apgd_test_curves.csv",
+      "bytes": 1722,
+      "sha256": "72f987dba30a04a1278f4a91f5358206c3a57d5844c75a83fe9e613bde1a1154"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/COMPLETE.json",
+      "bytes": 112,
+      "sha256": "95e1da9b6cefb3eea28709ad85e7805938d06cc4817b4a0a2a4e6a815f527854"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/attempts.csv",
+      "bytes": 2898,
+      "sha256": "2c60494e153a779b46bd50fe23310ebb797386fa95c309014cc4d852c407d3ea"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_D0.npz",
+      "bytes": 29929,
+      "sha256": "911b6e01980fc77e374d61cfa5d6b36100af7e2befe4bfdd77d7e44f04466d0f"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session1_attempt1.npz",
+      "bytes": 30139,
+      "sha256": "50991124f4a990c0436cdd4bab0e24b97c6ffb652d3a69d600f2ace1ab411dc9"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session1_attempt2.npz",
+      "bytes": 29945,
+      "sha256": "016adc44496f9ef9b46d06839cda8f1ab9500c25d4cf031ab193782781433688"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session1_attempt3.npz",
+      "bytes": 29832,
+      "sha256": "c45adbd06b6d6ffd6ce53e7ed8f2296f8dadd23e3572bad1cb92275dcc0ab9f4"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session2_attempt1.npz",
+      "bytes": 30166,
+      "sha256": "139182cc305156f68b4aefd72cf386caa0121915d0a4f4511548a2c17c01f5d1"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session2_attempt2.npz",
+      "bytes": 29956,
+      "sha256": "039d9950b4d8b23ff653653ea569379b7ccbb363c257cd991d7c73e28877a31e"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session2_attempt3.npz",
+      "bytes": 29831,
+      "sha256": "e8b28597389175b245e6f46ad92ab78519c0ce2638badd404878e64a07dd4bb5"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session3_attempt1.npz",
+      "bytes": 30247,
+      "sha256": "fd169171a1f1be9e2777909f77a3f1ad797bedad7fbff758c12e8ca99117c102"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session3_attempt2.npz",
+      "bytes": 29999,
+      "sha256": "74eae0762a8ddf693db5cff010d50e7edfd36254519026239a693735271ed9de"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session3_attempt3.npz",
+      "bytes": 29858,
+      "sha256": "3b1e727037641302004c3c3a8bc3004b792fe25cec1bf3f467ec1de3a60cafc2"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session4_attempt1.npz",
+      "bytes": 30299,
+      "sha256": "91dd225d9c8b1a33cebcea99799dbd5a7a3d4af6299bc44862ad851952717562"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session4_attempt2.npz",
+      "bytes": 30053,
+      "sha256": "4c7738d188b752fe1c027b33d136d4a4ee82ec5a94be258c323c2ba040845ccc"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session4_attempt3.npz",
+      "bytes": 29928,
+      "sha256": "d1e6d0e8a99fa169fd2f674a2a935e8f05409cc77ca16df52a5c3f5ff6e76214"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session5_attempt1.npz",
+      "bytes": 30364,
+      "sha256": "c72e0ffa889cac129e82efc0ce5f1028ca2b71fa2c47419fbdce9714855f249d"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session5_attempt2.npz",
+      "bytes": 30155,
+      "sha256": "e0ad4a2ece6baa2541160ad7f86bfc6038c2f9717f4a2322d33b5ad9e945e3cd"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session5_attempt3.npz",
+      "bytes": 29956,
+      "sha256": "669fa284217e3aaf6cb6f7bbd6435fbcaa0fdf3213a65752230bd2bd8261f717"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/clean_logits/resnet18_session5_attempt4.npz",
+      "bytes": 29946,
+      "sha256": "d10a452d6e31a49204129c5ae3adca006559016937456e7cd54487db8ffb17c9"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/control_queries.csv",
+      "bytes": 4272,
+      "sha256": "ac1001113334ed1b82a95c5ff2350cbd2c8f58e9fca429db5684f8f411408819"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/costs.json",
+      "bytes": 369,
+      "sha256": "2d275b5dea06d4c35878b84c88c652b8a387d7cc25a485276f8041234eb8dfa7"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/feedback/resnet18_history_D1.json",
+      "bytes": 10356,
+      "sha256": "de1d44c3982ca3a5268daa0e5173dc1d9ccc07d086f271a6625fa7293901e9f4"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/feedback/resnet18_history_D2.json",
+      "bytes": 21140,
+      "sha256": "f2e545647800a9f21b055dc2e8e47d0252365f0ba7977ca999150b353f2e80d5"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/feedback/resnet18_history_D3.json",
+      "bytes": 32495,
+      "sha256": "29b48b628ea3466f8718f568db8e3f4f2b0356be9b83efcb8a3103840e642e39"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/feedback/resnet18_history_D4.json",
+      "bytes": 44065,
+      "sha256": "726d8318959df15f8a8bf41ebcd1932587ceb8183ba2fcc4f3f12eab52fe4f4f"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/feedback/resnet18_history_D5.json",
+      "bytes": 55351,
+      "sha256": "67409790d2f2ba4684d5949363a1d1bfa06e67dc4f28efbaf3cb1a94708ca4c2"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/feedback_sessions.csv",
+      "bytes": 832,
+      "sha256": "68e5b795a00d298086c616c59826b497f200f5c902eeb2c89a61271cbbd2898d"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/protocol.json",
+      "bytes": 4032,
+      "sha256": "d6eb460a97111f6a9381b72a3bd11e2658a247d7c2ad1ab5a56bdca3523b329a"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/resnet18_baseline_training.csv",
+      "bytes": 676,
+      "sha256": "946a67538c1d3ae2f93bbb57763441958630e82a09285dd2670bba031475eaa3"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/resnet18_selection.json",
+      "bytes": 1415,
+      "sha256": "4231d9d9251003e78cc3d09af1b047bae752b805c626c1b70e0593a4a62940a1"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/sessions.csv",
+      "bytes": 1803,
+      "sha256": "114a378ba15d6b30cd7db54d93f5c49474a4fa4b5e1f2526c5ae60f2b66a2cec"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session1/controller_attempts.csv",
+      "bytes": 1034,
+      "sha256": "9b7d91509a94286b191b51e451330ce98307bf3ba4289836ac475c9a56d867ee"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session1/controller_summary.json",
+      "bytes": 8189,
+      "sha256": "417df272370ca048f57e5c7c2d8450c7e430791a3f23bc09789776b76db74812"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session2/controller_attempts.csv",
+      "bytes": 1160,
+      "sha256": "eb40fb26725eba308873811c4ea99a8b51cc497ce77114e01a1d8591f3c5be32"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session2/controller_summary.json",
+      "bytes": 8171,
+      "sha256": "d41a85d800af04006de1ae7db94a3878d21219eecf8edc2f8dd88d56506cf7c9"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session3/controller_attempts.csv",
+      "bytes": 1250,
+      "sha256": "fff4eef7c98a5c4d8213deffb89c4fc23af1cc0e810adb451c50bc40e107613e"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session3/controller_summary.json",
+      "bytes": 8572,
+      "sha256": "a0f4e2c33ddc5fb735b37d07467292897cadab607545d2441741a155323eb082"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session4/controller_attempts.csv",
+      "bytes": 1157,
+      "sha256": "51b098eef6f6f2552f4efe4726456821f47fb42131aa7c4870fa8a5a8821e3f5"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session4/controller_summary.json",
+      "bytes": 8168,
+      "sha256": "57c78adb6d4520cac47f249c9abcad155938790c9e7662c83228424d05a5a270"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session5/controller_attempts.csv",
+      "bytes": 1179,
+      "sha256": "1886221dba7b9cdd9a4fed64cce3df8816924d22ac78e155d965cd44176a89cb"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/smart_control/resnet18_session5/controller_summary.json",
+      "bytes": 8205,
+      "sha256": "806934d463f10bac6525c98c35f928dc40af51543825ab0dace59f408651e40b"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/split.json",
+      "bytes": 98469,
+      "sha256": "b5a7e725ec0c4104c70dc5c1757303ce5cc37c55b85ceef5e1637cbd5674074b"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/trajectories_frozen_before_test.json",
+      "bytes": 1799,
+      "sha256": "36fad33b2f5bf424927a5f193dc3503768544325345274e42618d4be3804ca8a"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_curves.csv",
+      "bytes": 4863,
+      "sha256": "931f2cb709a0d2ac07a5c797a7fc5fe884d93498bf12c22ac3345d2fcf5c0682"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_D0.npz",
+      "bytes": 10462,
+      "sha256": "558041df0d00e1ac6008d4f985a9b0eb4a9843563a9bc66e22b7706a526cd4b1"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session1_attempt1.npz",
+      "bytes": 7896,
+      "sha256": "a07b9b1ed92b7d999667a06eb4eca127d6db1c7d8b3931756a385400812da227"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session1_attempt2.npz",
+      "bytes": 8874,
+      "sha256": "4749ee7c10f1996c088ee1abaf4dfe14cb314df2fd23138a43ac3466da58b827"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session1_attempt3.npz",
+      "bytes": 9620,
+      "sha256": "6430a9130b1c05bb6c4ea04c48de84300cba3f2305d3a489fc69ac89832aea75"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session2_attempt1.npz",
+      "bytes": 7759,
+      "sha256": "fecc85d0c6787973895ee94e86a69dc007d689127d72428ef586d756c8c084b6"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session2_attempt2.npz",
+      "bytes": 8339,
+      "sha256": "933a6fef33655f0d3a34a7b278ceeae742638872b6b2da3d20f13e16a3accfa0"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session2_attempt3.npz",
+      "bytes": 9104,
+      "sha256": "d4118b64572776178d73ed59db6100a035a0665c53882cddf121d3263f1ae1d0"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session3_attempt1.npz",
+      "bytes": 7937,
+      "sha256": "379ea8fbab6251aa2d3c3a2792e366b9811687204a0af13d98e4f7757c9de683"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session3_attempt2.npz",
+      "bytes": 7917,
+      "sha256": "306d9bf194d43b9dfd1cad7371e4eb1ae601ef1aef81fc7025ffe49861d58e49"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session3_attempt3.npz",
+      "bytes": 8654,
+      "sha256": "358b4793d402a375e5648a3c68b2e37e2c8b900a0c3ceaceafce28a706a83865"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session4_attempt1.npz",
+      "bytes": 7819,
+      "sha256": "64f072c7571672c2c0e687b8ce67222a656964fa326daa5e81c3be8dcc61b87b"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session4_attempt2.npz",
+      "bytes": 7614,
+      "sha256": "09e95f005747cec7bb0c264186ef4c6e7c4203eda9bc55a0d13d50b4c357a946"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session4_attempt3.npz",
+      "bytes": 8234,
+      "sha256": "9c1bf1890e63e8b1d4bc99fc63b80082537f18503f24f9e01f43a9489eccc522"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session5_attempt1.npz",
+      "bytes": 7652,
+      "sha256": "4189cc3ce9944fea1c29cbf84f718e42532615e36a76b38a1ee0e4ef475a4e8d"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session5_attempt2.npz",
+      "bytes": 7385,
+      "sha256": "55f6fab74032a85e1b50020eb5f2a97e6796a81c8d20f9a6496b889ac28c10b7"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session5_attempt3.npz",
+      "bytes": 7905,
+      "sha256": "4ca1bd95db9362d5c5e09bd767e3169f1ab7ca67c87283a1667eb10482fc8d42"
+    },
+    {
+      "path": "experiments/guard_aware_resnet18_S1_5sessions_seed42/validation_logits/resnet18_session5_attempt4.npz",
+      "bytes": 8046,
+      "sha256": "290ac42b8904e7cced7360fee2eedbe7b4e4d98e3b47deffcd28841aecdc1f5b"
+    },
+    {
+      "path": "experiments/logs/baseline_seed42.log",
+      "bytes": 791,
+      "sha256": "36677ad3fa5ee4636b9de18b1c0e8d282868e25332fd38bc4db57e8e27bf33b1"
+    },
+    {
+      "path": "experiments/logs/guard_aware_resnet18_S1_5sessions_seed42.log",
+      "bytes": 4564,
+      "sha256": "8de1ccbc657ec2ebc79ae12a5df811dd41b0db46ce58616b486ce2c2f9fdb6bb"
+    },
+    {
+      "path": "experiments/logs/original_gym_reproduction_seed42.log",
+      "bytes": 1679,
+      "sha256": "2123431f3af9eb7e634b1685bcd5110ceeead3e2ca2d3385102e6bef8b53483a"
+    },
+    {
+      "path": "experiments/logs/shared_apgd_comparison_seed42.log",
+      "bytes": 1857,
+      "sha256": "557f8175e0e5e240a04ca5746d218140dd3b5e964b0a1a2f024b0769fb0d2c33"
+    },
+    {
+      "path": "experiments/logs/smart_gym_compact_seed42_full.log",
+      "bytes": 1983,
+      "sha256": "0538268b2d5b78c6bcb9b340ed7dad5fd5daded6fbaaeb46fee29c5018faa62c"
+    },
+    {
+      "path": "experiments/logs/smart_gym_guard_aware_compact_5sessions_seed42.log",
+      "bytes": 4586,
+      "sha256": "4f9ad90eaf23548d4eb1ccda09342aac122d54fa62ee9c123f9e54ef62ca9eff"
+    },
+    {
+      "path": "experiments/logs/smart_gym_guard_aware_compact_seed42.log",
+      "bytes": 2878,
+      "sha256": "80ab17a2477458536e2fb3ad7f45f2103a80de70f3f1420db554949e7dbd05fa"
+    },
+    {
+      "path": "experiments/logs/smart_gym_resnet18_seed42_full.log",
+      "bytes": 1205,
+      "sha256": "83eca9f1fdcb3164932630037828eb81316efa5be3a40af1133a16562c4fe6e3"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/COMPLETE.json",
+      "bytes": 129,
+      "sha256": "5d6c00b56727dbe21305ceb748de21a8a69b0d72655bd525f4202af3c1e2508b"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/attempts.csv",
+      "bytes": 1166,
+      "sha256": "4c6e6cc5b3d1c0d8b8b7af9761eff824e987ce73613d0a806e15aa6ca2103299"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/clean_logits/compact_cnn_D0.npz",
+      "bytes": 30207,
+      "sha256": "045fe3474cc06db5a594706c456fef397713cdd9fd58379e971b3f99b4579669"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/clean_logits/compact_cnn_session1_attempt1.npz",
+      "bytes": 30284,
+      "sha256": "10241aa219fda4fce38dab5ddfc724a09fe446ad2060bc6c13e933ad78e5ddff"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/clean_logits/compact_cnn_session1_attempt2.npz",
+      "bytes": 30285,
+      "sha256": "93af6c863d2e9b957742271986990f6acc9da619da03c3a8adab8f551963f672"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/clean_logits/compact_cnn_session2_attempt1.npz",
+      "bytes": 30335,
+      "sha256": "945e3f8fba3cb1cf6faa8f1f060e8d73474145340d0a443a284566f89d8c5957"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/clean_logits/compact_cnn_session2_attempt2.npz",
+      "bytes": 30260,
+      "sha256": "51c62ff5fe5134335980c9dd83528bd9f702f16a1cd787e5146bb0ac7d71ddb7"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/clean_logits/resnet18_D0.npz",
+      "bytes": 29929,
+      "sha256": "911b6e01980fc77e374d61cfa5d6b36100af7e2befe4bfdd77d7e44f04466d0f"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/clean_logits/resnet18_session1_attempt1.npz",
+      "bytes": 30174,
+      "sha256": "4d8333cc788c593226cf8e1d95909b8d28239728a53cb58ca1d943f63d5c9972"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/clean_logits/resnet18_session1_attempt2.npz",
+      "bytes": 29974,
+      "sha256": "7143a20a0265c23acefea3cf296405d1315dc3f4bc43edf001ee882928a4cab9"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/compact_cnn_baseline_training.csv",
+      "bytes": 666,
+      "sha256": "38ffca1d34b61a6e4a5bef32aa61933190c7932e39448f4a6159d3b2f92a88e5"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/compact_cnn_selection.json",
+      "bytes": 1497,
+      "sha256": "b33eeb049ed9247dd4c2ac4e63566f4e848bee3ffb3eb3d30c00650953ffca4f"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/control_logits/compact_cnn_session1.npz",
+      "bytes": 10908,
+      "sha256": "10c2dbb78e841d02cb8ae4f52806db36d24ca488faf6877514b1453d4865c5ec"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/control_logits/compact_cnn_session2.npz",
+      "bytes": 10906,
+      "sha256": "86bb008cae0dd4d713b0dd709108762f96994813ffb8623da3717d165129b0ba"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/control_logits/resnet18_session1.npz",
+      "bytes": 10916,
+      "sha256": "82ab65ef446fb7aaf4849288023d3bc4b1b5dd0fde427d3ca5fa7d8bc0e99d29"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/control_queries.csv",
+      "bytes": 2727,
+      "sha256": "70095b9dfa712e3e424c3aa9f784a8f4938c8fa6be32c7278721140f096a3243"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/costs.json",
+      "bytes": 374,
+      "sha256": "2abd94966c3faa2933e8ea72c5da62822dc85a1a5c961d17de83880a323c99e1"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/feedback/compact_cnn_history_D1.json",
+      "bytes": 9621,
+      "sha256": "4dbac311260ee82e11bb1f9ae5edf4af0b2eaf95761146ac5af203971d1323ba"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/feedback_sessions.csv",
+      "bytes": 599,
+      "sha256": "14bd1d0ed0533ff03a5bb603503e0e19dc41a9dbd05bf9190fb977a8e34b5513"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/protocol.json",
+      "bytes": 3352,
+      "sha256": "450563e4fdd2e5c385b772db52e72a85ddbea91c0676124ba423a4f8d5966ac6"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/resnet18_baseline_training.csv",
+      "bytes": 676,
+      "sha256": "946a67538c1d3ae2f93bbb57763441958630e82a09285dd2670bba031475eaa3"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/resnet18_selection.json",
+      "bytes": 1446,
+      "sha256": "daf123672234f1dff0c0d757ad5a2c67e3795345bdf7789263d4d897ac8b174a"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/sessions.csv",
+      "bytes": 1033,
+      "sha256": "23d9650be4643a82915a0769d7d8531a8bef9cccb6dae83cbe19c82d71242545"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/split.json",
+      "bytes": 98469,
+      "sha256": "b5a7e725ec0c4104c70dc5c1757303ce5cc37c55b85ceef5e1637cbd5674074b"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/test_curves.csv",
+      "bytes": 2745,
+      "sha256": "2a6f47f04c28adb9fa292576ef264b4e427753523ef300668114b130d78c81c4"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/test_logits/compact_cnn_D0.npz",
+      "bytes": 18160,
+      "sha256": "df04c5848d0e54b102fdbd940756a4a9b0964464a4e5b43f0bd4b84122001a5f"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/test_logits/compact_cnn_D1.npz",
+      "bytes": 18183,
+      "sha256": "404aa9c07542f08ac1430e9b4cea45c7dff26893269ceff33ad4cdc78540f817"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/test_logits/resnet18_D0.npz",
+      "bytes": 18134,
+      "sha256": "0741c9289b8b04aaf189a242c971d63c27d470b24345e36b63d6a7d064698f15"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/trajectories_frozen_before_test.json",
+      "bytes": 3658,
+      "sha256": "6d332130edc7895dadbb2856c8d04f3ec8e4c5f81499a57c2de6662e71a8e000"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_curves.csv",
+      "bytes": 2475,
+      "sha256": "8e417a097c232a1b4d7958387fa5486a7301bad38074018171627d728c8cf627"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_logits/compact_cnn_D0.npz",
+      "bytes": 13314,
+      "sha256": "b0b84bf38be0bdd3affab787c025cd09c05bb8f9a120e322e85c1a3361e5ebf3"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_logits/compact_cnn_session1_attempt1.npz",
+      "bytes": 13326,
+      "sha256": "a9cfc0c96157aec6e178bcb5128d7c40d00dce9534d32891aa0b756b4e0fd8bc"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_logits/compact_cnn_session1_attempt2.npz",
+      "bytes": 13316,
+      "sha256": "f9612a23091226ace1087e3ce73ea467412f1969e0fc6a411e19af080db7a566"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_logits/compact_cnn_session2_attempt1.npz",
+      "bytes": 13360,
+      "sha256": "c8d8ccbe3d5981fd7550e8dc4b4ab46402e9e1f0f285bf3f69e0a49e1c8d65c2"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_logits/compact_cnn_session2_attempt2.npz",
+      "bytes": 13320,
+      "sha256": "18b00de98f35faff4c56f072c8637116366f46b966a4522cf3191ed8d9b1ecb3"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_logits/resnet18_D0.npz",
+      "bytes": 13313,
+      "sha256": "a73ca5539964835623e3e57446d223942bb99b10a4cf6dd4d8ca20b3b189509b"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_logits/resnet18_session1_attempt1.npz",
+      "bytes": 13284,
+      "sha256": "5aba3121631f9013a625468aaa0a564d154c2be7e7c35d83e8104ebeb2a3d1c0"
+    },
+    {
+      "path": "experiments/original_gym_reproduction_seed42/validation_logits/resnet18_session1_attempt2.npz",
+      "bytes": 13279,
+      "sha256": "7da728cdcd38d9a2e6e981ba722ba2ea45cd6741454529862f9e34a03b785d9b"
+    },
+    {
+      "path": "experiments/provenance/roihu_environment_packages.txt",
+      "bytes": 9398,
+      "sha256": "071918d3f1d3c5373740c9cbbb7fd86d438776c8a9fb3d3d189a8c9843a99e7e"
+    },
+    {
+      "path": "experiments/provenance/roihu_export_inventory.txt",
+      "bytes": 48212,
+      "sha256": "8191707026c744c5e8879e40641ce553c75c01e5ee6ca420c4504f23b78a1bbd"
+    },
+    {
+      "path": "experiments/provenance/roihu_session_notebook.ipynb",
+      "bytes": 650046,
+      "sha256": "38dd7d8f172c8ccf4daf189f2de0c8cdbf12840a530d5e00451db99777fb9f5a"
+    },
+    {
+      "path": "experiments/shared_apgd_comparison_seed42/evaluation_protocol.json",
+      "bytes": 1080,
+      "sha256": "1f983423a05f968471a99a34b3142ce2293bb3dd32d7d4a89916be6136d0de6b"
+    },
+    {
+      "path": "experiments/shared_apgd_comparison_seed42/shared_apgd_test_curves.csv",
+      "bytes": 3093,
+      "sha256": "93a6b8ed9107e883f87a1978e96ca69b4a5b6e46a482d954517a587ad0adf583"
+    },
+    {
+      "path": "experiments/smart_controller_seed42/controller_attempts.csv",
+      "bytes": 1000,
+      "sha256": "8f74587c13bc521d2e01c679f32980b11bfdbf2a438d41ef656a3e0a60c495cc"
+    },
+    {
+      "path": "experiments/smart_controller_seed42/controller_summary.json",
+      "bytes": 8010,
+      "sha256": "4757ffdb67263e572ea0bde18399198ae60067cc1a6220df48892259ff02b602"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/COMPLETE.json",
+      "bytes": 115,
+      "sha256": "f715384f193b918d377d5fd7cc9c915db5df7ef5e08b8223f699c8d545232021"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/attempts.csv",
+      "bytes": 836,
+      "sha256": "18aac9bdf3bdc7a079397c6c0a5dc8841ac4ac8096b5e622b0f008f7a8bfc38f"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/clean_logits/compact_cnn_D0.npz",
+      "bytes": 30207,
+      "sha256": "045fe3474cc06db5a594706c456fef397713cdd9fd58379e971b3f99b4579669"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/clean_logits/compact_cnn_session1_attempt1.npz",
+      "bytes": 30296,
+      "sha256": "182582bbb53febb41f2ba19d4b3b0dd80130396abe02744a22e217078ec50bcb"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/clean_logits/compact_cnn_session1_attempt2.npz",
+      "bytes": 30250,
+      "sha256": "9a3f20a83b2687ea4647bf3d776f940573289ca05cd5a78cd740da85dc75091d"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/clean_logits/compact_cnn_session2_attempt1.npz",
+      "bytes": 30357,
+      "sha256": "3b58b015c1a24d563c74e7b12187b1e7bdd718d134d0be807db7c6c524db2f22"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/clean_logits/compact_cnn_session2_attempt2.npz",
+      "bytes": 30275,
+      "sha256": "a20637ab18f65590117375ae6efa79596b327c69a53360989886b840655624b4"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/compact_cnn_baseline_training.csv",
+      "bytes": 666,
+      "sha256": "38ffca1d34b61a6e4a5bef32aa61933190c7932e39448f4a6159d3b2f92a88e5"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/compact_cnn_selection.json",
+      "bytes": 1497,
+      "sha256": "b33eeb049ed9247dd4c2ac4e63566f4e848bee3ffb3eb3d30c00650953ffca4f"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/control_queries.csv",
+      "bytes": 1845,
+      "sha256": "ee2a7459a547ce7a2210403e46a42dc46b52fe84a04adf0d0d6c9666a89b11b9"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/costs.json",
+      "bytes": 366,
+      "sha256": "2e4b2dff864789e324daa975c98dcf1f0119ad99d3c732f1e03737c306da7020"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/feedback/compact_cnn_history_D1.json",
+      "bytes": 11094,
+      "sha256": "8567522bf0b8f4a3d62b1ea54705238acc4d5efd8471c4a0e77b352de0773d20"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/feedback_sessions.csv",
+      "bytes": 501,
+      "sha256": "40c62de91c1267dabb8001186122ba75a3279dbc79301e25d1a0e2cd0aecd436"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/protocol.json",
+      "bytes": 3577,
+      "sha256": "7c23cedde35f95d60c69df838e3428ffb4e952c7e6e33d715103f2eaca637c62"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/sessions.csv",
+      "bytes": 815,
+      "sha256": "a22845532ec54a06bf93eff96fe72c61b534f7d7d38a4eb436541065497b88c1"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/smart_control/compact_cnn_session1/controller_attempts.csv",
+      "bytes": 1016,
+      "sha256": "609b26570686afb8e3d22aa9c6985efbb97130a8add97744ab514cab4639989b"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/smart_control/compact_cnn_session1/controller_summary.json",
+      "bytes": 7656,
+      "sha256": "b8ce018a932a997b2f226f70691a7434e12b626aa167ff768c31e501c034ea2f"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/smart_control/compact_cnn_session2/controller_attempts.csv",
+      "bytes": 1154,
+      "sha256": "06060dca42cc114beb24a89a17ed854665fa26f792bde775ddb1d6dd914f475f"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/smart_control/compact_cnn_session2/controller_summary.json",
+      "bytes": 8164,
+      "sha256": "8ad0d4ed5f84c6098bd5f38ad370a6d6c9e4f13c7448f3170781c40c20d914e6"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/split.json",
+      "bytes": 98469,
+      "sha256": "b5a7e725ec0c4104c70dc5c1757303ce5cc37c55b85ceef5e1637cbd5674074b"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/trajectories_frozen_before_test.json",
+      "bytes": 1887,
+      "sha256": "9e617a66e621571ace64a3e5f406930ec79d99c31d8c303c0e48918aa2fc8196"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/validation_curves.csv",
+      "bytes": 1808,
+      "sha256": "93a965b9debabc91e52bce286426f0d77624dadfec18ecba4c048279da1d30e7"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/validation_logits/compact_cnn_D0.npz",
+      "bytes": 10738,
+      "sha256": "d1c05bb85ab01916bc9400c4212baddeb72acb7e939b5a6feff4ced6ace56578"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/validation_logits/compact_cnn_session1_attempt1.npz",
+      "bytes": 9135,
+      "sha256": "ce3f0cc2aa217830d41cf62de9c9138c3223a8e6c3806b58a29869fadd1f1f6c"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/validation_logits/compact_cnn_session1_attempt2.npz",
+      "bytes": 9800,
+      "sha256": "ea0dea71794405b4c8ee3c6158d55ad710734cbfa2cd1008826694350759823b"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/validation_logits/compact_cnn_session2_attempt1.npz",
+      "bytes": 8949,
+      "sha256": "4e4522efd22c7db6eaf825b279ac81a55f64dbdbbe025afab3876190141b4cd2"
+    },
+    {
+      "path": "experiments/smart_gym_compact_seed42_full/validation_logits/compact_cnn_session2_attempt2.npz",
+      "bytes": 9447,
+      "sha256": "54d8c2e790f5a14ca4e4932759a9544edd294f19b029937f9ddc807e51ec2d42"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/COMPLETE.json",
+      "bytes": 115,
+      "sha256": "9aabbbb996f55b67d7a647716a9f9e2c5f591bbd5c4d5ee312cb907fd098eaa0"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/attempts.csv",
+      "bytes": 2793,
+      "sha256": "699a5f6d0fbd29c09e7de57336f62a1777e2dfd4f5dbba1c100e973017f7da47"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_D0.npz",
+      "bytes": 30207,
+      "sha256": "045fe3474cc06db5a594706c456fef397713cdd9fd58379e971b3f99b4579669"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session1_attempt1.npz",
+      "bytes": 30296,
+      "sha256": "182582bbb53febb41f2ba19d4b3b0dd80130396abe02744a22e217078ec50bcb"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session1_attempt2.npz",
+      "bytes": 30250,
+      "sha256": "9a3f20a83b2687ea4647bf3d776f940573289ca05cd5a78cd740da85dc75091d"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session2_attempt1.npz",
+      "bytes": 30357,
+      "sha256": "3b58b015c1a24d563c74e7b12187b1e7bdd718d134d0be807db7c6c524db2f22"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session2_attempt2.npz",
+      "bytes": 30275,
+      "sha256": "a20637ab18f65590117375ae6efa79596b327c69a53360989886b840655624b4"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session2_attempt3.npz",
+      "bytes": 30267,
+      "sha256": "7ae116d735d987df2bb0eaf396828f34f530fadbbd1e2cb1c9352c83ae2f08fd"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session3_attempt1.npz",
+      "bytes": 30283,
+      "sha256": "8f4cafe1ca3b6b60cca64a719efa5e41a44014efa97e5c07046e158bbbcf4eaa"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session3_attempt2.npz",
+      "bytes": 30258,
+      "sha256": "1a1d42ff56791edbbf489012eda9b4aee4fb00e10a422123619307cf5b33469f"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session3_attempt3.npz",
+      "bytes": 30261,
+      "sha256": "4fa841bff4ada18a524b6c5cd390075c718b8178e7d2019169069071b0c98b65"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session4_attempt1.npz",
+      "bytes": 30232,
+      "sha256": "e7583c67f1ac08eec6040dbaf96ad1016f2f15b8bb90d41fe5575714adf8dffd"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session4_attempt2.npz",
+      "bytes": 30290,
+      "sha256": "912d91b0d9862e3ac50629a54835584b9e27f3d11d9bae628e00840b18e9322b"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session4_attempt3.npz",
+      "bytes": 30250,
+      "sha256": "ba42f424be6351ccfd18fd035748bd55a05097d3c1a19e292dd4d95b29afbab9"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session5_attempt1.npz",
+      "bytes": 30229,
+      "sha256": "d7e14a783963f18bf5a43d150c42fdbd1716d4ab4d51489aacd1012d86da4e17"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session5_attempt2.npz",
+      "bytes": 30293,
+      "sha256": "298bf3514a4a9feb84d0ad510f49e5dc8bbcb74e7145b84121d5183d4a86fbdd"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session5_attempt3.npz",
+      "bytes": 30227,
+      "sha256": "cd4ba126e9d36c20699ff775ff62269dffeb49ae2691550d3e90006adfe10af1"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/clean_logits/compact_cnn_session5_attempt4.npz",
+      "bytes": 30232,
+      "sha256": "e08a2410c033fe0a3803d0442721f866cd6df09eefc3382806c0fe95eb9b08b3"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/compact_cnn_baseline_training.csv",
+      "bytes": 666,
+      "sha256": "38ffca1d34b61a6e4a5bef32aa61933190c7932e39448f4a6159d3b2f92a88e5"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/compact_cnn_selection.json",
+      "bytes": 1466,
+      "sha256": "05afd46504369bba02b37ed3872dd2a8ec5466a2ad1f245f40e88e43fbb97da0"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/control_queries.csv",
+      "bytes": 4176,
+      "sha256": "b4b3dbc093b2a1cb2a60e879d5833931ed0bb2b26ac0f7c577a7e8b35c2d1a08"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/costs.json",
+      "bytes": 370,
+      "sha256": "648f9ff59fc230ce6b67481bb54c78724ea17316c4350e5bd9f65c80020da18e"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/feedback/compact_cnn_history_D1.json",
+      "bytes": 11094,
+      "sha256": "8567522bf0b8f4a3d62b1ea54705238acc4d5efd8471c4a0e77b352de0773d20"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/feedback/compact_cnn_history_D2.json",
+      "bytes": 22429,
+      "sha256": "bb469b336c3d14ab4c9a0378b7c5cf7b08c967234e25868c69b8295a4fbf940e"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/feedback/compact_cnn_history_D3.json",
+      "bytes": 33339,
+      "sha256": "fd0865539f6b757e414aef80cf1ffc5e9c7cb2f911d189d81849b7361bbda2dc"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/feedback/compact_cnn_history_D4.json",
+      "bytes": 43893,
+      "sha256": "ea36d1e4b62fc43681e32f465988cfaad70c4c8a0a5cbc7d4c368d587924af68"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/feedback/compact_cnn_history_D5.json",
+      "bytes": 54682,
+      "sha256": "b643d4db76bde54d595614a6df9199aff99f139417291fe796690127a3be67c7"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/feedback_sessions.csv",
+      "bytes": 848,
+      "sha256": "f818539d83f106a01e5613c3fca5367f80cad1438fcda72f93110ef60cf51e17"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/protocol.json",
+      "bytes": 4035,
+      "sha256": "1ca9fab81c81c1a7b1f12da5788f9c2d601747bd1044e4ad03a959771d06fd58"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/sessions.csv",
+      "bytes": 1884,
+      "sha256": "fba6902a04538e22bf6fac13d0edf514dd366a4819a6e8cf87616092102661ca"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session1/controller_attempts.csv",
+      "bytes": 1016,
+      "sha256": "609b26570686afb8e3d22aa9c6985efbb97130a8add97744ab514cab4639989b"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session1/controller_summary.json",
+      "bytes": 7656,
+      "sha256": "8661650864aff6a9209c6c0e0a43c79fec4a8b693103490fd2ed6ff8ae4e9236"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session2/controller_attempts.csv",
+      "bytes": 1154,
+      "sha256": "06060dca42cc114beb24a89a17ed854665fa26f792bde775ddb1d6dd914f475f"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session2/controller_summary.json",
+      "bytes": 8165,
+      "sha256": "ba933d9108b03020f822fefe24a0f44cf67f4f4ab20e4c8f7fdd16927525321b"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session3/controller_attempts.csv",
+      "bytes": 1003,
+      "sha256": "418b38749d7a02bc30adb01cd7d3227970d69c83723630b5aa26d7d472abd759"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session3/controller_summary.json",
+      "bytes": 7913,
+      "sha256": "62ccfa0df404a64b537b245dac9baf546de69c67124a4f45aa5f3766b57e3dbf"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session4/controller_attempts.csv",
+      "bytes": 1074,
+      "sha256": "cc6bd2ad0d5ec47dc5aa28338366f6083ee2ae1a2b25fae36d581d1030497012"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session4/controller_summary.json",
+      "bytes": 8284,
+      "sha256": "a2c5e37ad537407d9288c8ca0c7eb82c43627c6eacd75b24276affae3e31d56e"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session5/controller_attempts.csv",
+      "bytes": 1066,
+      "sha256": "f10f2130072d77d328c00abd79a46f072993a9d2d1580814df36c2af6610476e"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/smart_control/compact_cnn_session5/controller_summary.json",
+      "bytes": 8273,
+      "sha256": "2cfa250d55327cc621e0593428c700b52e21859798506242480c804c698fcfd9"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/split.json",
+      "bytes": 98469,
+      "sha256": "b5a7e725ec0c4104c70dc5c1757303ce5cc37c55b85ceef5e1637cbd5674074b"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/trajectories_frozen_before_test.json",
+      "bytes": 1856,
+      "sha256": "13d27629a756cff5b1cb8bddf9a7bec50c3b39b27f7a41cb086567f8480339e4"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_curves.csv",
+      "bytes": 5043,
+      "sha256": "3ac9249da1820da01e75d7e4b9bae4325f9892a4f019c29538e2b041f921b889"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_D0.npz",
+      "bytes": 10738,
+      "sha256": "d1c05bb85ab01916bc9400c4212baddeb72acb7e939b5a6feff4ced6ace56578"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session1_attempt1.npz",
+      "bytes": 9135,
+      "sha256": "ce3f0cc2aa217830d41cf62de9c9138c3223a8e6c3806b58a29869fadd1f1f6c"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session1_attempt2.npz",
+      "bytes": 9800,
+      "sha256": "ea0dea71794405b4c8ee3c6158d55ad710734cbfa2cd1008826694350759823b"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session2_attempt1.npz",
+      "bytes": 8949,
+      "sha256": "4e4522efd22c7db6eaf825b279ac81a55f64dbdbbe025afab3876190141b4cd2"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session2_attempt2.npz",
+      "bytes": 9447,
+      "sha256": "54d8c2e790f5a14ca4e4932759a9544edd294f19b029937f9ddc807e51ec2d42"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session2_attempt3.npz",
+      "bytes": 9566,
+      "sha256": "c0ad3f2bead164bee74fd291045ce03fee72bf0705d6f5c41cd83704636b7c76"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session3_attempt1.npz",
+      "bytes": 8782,
+      "sha256": "fc3924a7eabbcd25f6ba3271cf82a463bd89f362ca0f8e09a51718a55a6d8fe9"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session3_attempt2.npz",
+      "bytes": 9353,
+      "sha256": "69959a1825898c8fcb0ef42be4fe6a7b852acce4d0d1ed74715a820933856054"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session3_attempt3.npz",
+      "bytes": 9484,
+      "sha256": "46d0c857d9dc08a20f38ec6da9a45adc8bea590ce641f4b77ca4194b4b41403e"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session4_attempt1.npz",
+      "bytes": 8797,
+      "sha256": "e63f3dd9302c4242511f659257409ea61cacffbbe9407c40c4c2c9238fdcf2a6"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session4_attempt2.npz",
+      "bytes": 9264,
+      "sha256": "8374c2ac35b7cc87b7ebc2698f555bea93260692d77161ca3b522317201bfd0c"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session4_attempt3.npz",
+      "bytes": 9409,
+      "sha256": "3fec9cc51d6906230ca10be0befd289cce767df60c0f332dbaf1c4065b57bb39"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session5_attempt1.npz",
+      "bytes": 8782,
+      "sha256": "bf227f34535a9c142f18846c4a479878862ead07b0f54f49c146fc81eaa13e25"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session5_attempt2.npz",
+      "bytes": 9238,
+      "sha256": "1580916caacce75138584513dce5ca57f771d09e200ca7e5dd83e7d5e8083b37"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session5_attempt3.npz",
+      "bytes": 9398,
+      "sha256": "d779c9d5168e536a39646df3f7e666bcfff9b113398fc37e628c8b2d8f68d317"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_5sessions_seed42/validation_logits/compact_cnn_session5_attempt4.npz",
+      "bytes": 9392,
+      "sha256": "cfe67e8535774f0b3b867c537784875ac1186d18503408a782f249c09159f116"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/COMPLETE.json",
+      "bytes": 116,
+      "sha256": "aa0236638ef20adb592139b4c39a4b7c497425f6eed6de7447ca004b83a0701a"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/attempts.csv",
+      "bytes": 1602,
+      "sha256": "065cd24705930d0672838c15becff9b2d7cd429a453432f3cdf1dcf6a1e4249d"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_D0.npz",
+      "bytes": 30207,
+      "sha256": "045fe3474cc06db5a594706c456fef397713cdd9fd58379e971b3f99b4579669"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_session1_attempt1.npz",
+      "bytes": 30296,
+      "sha256": "182582bbb53febb41f2ba19d4b3b0dd80130396abe02744a22e217078ec50bcb"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_session1_attempt2.npz",
+      "bytes": 30250,
+      "sha256": "9a3f20a83b2687ea4647bf3d776f940573289ca05cd5a78cd740da85dc75091d"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_session2_attempt1.npz",
+      "bytes": 30357,
+      "sha256": "3b58b015c1a24d563c74e7b12187b1e7bdd718d134d0be807db7c6c524db2f22"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_session2_attempt2.npz",
+      "bytes": 30275,
+      "sha256": "a20637ab18f65590117375ae6efa79596b327c69a53360989886b840655624b4"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_session2_attempt3.npz",
+      "bytes": 30267,
+      "sha256": "7ae116d735d987df2bb0eaf396828f34f530fadbbd1e2cb1c9352c83ae2f08fd"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_session3_attempt1.npz",
+      "bytes": 30283,
+      "sha256": "8f4cafe1ca3b6b60cca64a719efa5e41a44014efa97e5c07046e158bbbcf4eaa"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_session3_attempt2.npz",
+      "bytes": 30258,
+      "sha256": "1a1d42ff56791edbbf489012eda9b4aee4fb00e10a422123619307cf5b33469f"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/clean_logits/compact_cnn_session3_attempt3.npz",
+      "bytes": 30261,
+      "sha256": "4fa841bff4ada18a524b6c5cd390075c718b8178e7d2019169069071b0c98b65"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/compact_cnn_baseline_training.csv",
+      "bytes": 666,
+      "sha256": "38ffca1d34b61a6e4a5bef32aa61933190c7932e39448f4a6159d3b2f92a88e5"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/compact_cnn_selection.json",
+      "bytes": 1465,
+      "sha256": "57b0294dcaf705565d1e67c2d4307b820259432e1917a35374d8728e65db3e3c"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/control_queries.csv",
+      "bytes": 2622,
+      "sha256": "90741a1f8bc271763175fcfceaf098ea3105e63d1ded0de96d94d8d790989b48"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/costs.json",
+      "bytes": 368,
+      "sha256": "69d449eb68b06b27b0ffc0d0d31a3c8175e1294c1bfec230ca97b3310182046d"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/feedback/compact_cnn_history_D1.json",
+      "bytes": 11094,
+      "sha256": "8567522bf0b8f4a3d62b1ea54705238acc4d5efd8471c4a0e77b352de0773d20"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/feedback/compact_cnn_history_D2.json",
+      "bytes": 22429,
+      "sha256": "bb469b336c3d14ab4c9a0378b7c5cf7b08c967234e25868c69b8295a4fbf940e"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/feedback/compact_cnn_history_D3.json",
+      "bytes": 33339,
+      "sha256": "fd0865539f6b757e414aef80cf1ffc5e9c7cb2f911d189d81849b7361bbda2dc"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/feedback_sessions.csv",
+      "bytes": 632,
+      "sha256": "34f0102397fb6b6cd8f5f1ee1365f1d421731e82ae30cb1e0e5312521f162aea"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/protocol.json",
+      "bytes": 4035,
+      "sha256": "f13b391fde33c1f08e3a21593dd2aa751bc6edf32198960f648a5547919736fe"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/sessions.csv",
+      "bytes": 1351,
+      "sha256": "06f4aaf89eb552977d965b0bc6a0fd226233f02aece37a5e11510a65d30bf72f"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/smart_control/compact_cnn_session1/controller_attempts.csv",
+      "bytes": 1016,
+      "sha256": "609b26570686afb8e3d22aa9c6985efbb97130a8add97744ab514cab4639989b"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/smart_control/compact_cnn_session1/controller_summary.json",
+      "bytes": 7657,
+      "sha256": "f0f7b7fc7c460c78b7cc5d740d2c691fde0157fd6fe74a0269cc7bf513ab2a72"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/smart_control/compact_cnn_session2/controller_attempts.csv",
+      "bytes": 1154,
+      "sha256": "06060dca42cc114beb24a89a17ed854665fa26f792bde775ddb1d6dd914f475f"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/smart_control/compact_cnn_session2/controller_summary.json",
+      "bytes": 8164,
+      "sha256": "85314c8008d448b3a1be55f1e0db735533c9a44510bf64385d2b9727eb0dcf38"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/smart_control/compact_cnn_session3/controller_attempts.csv",
+      "bytes": 1003,
+      "sha256": "418b38749d7a02bc30adb01cd7d3227970d69c83723630b5aa26d7d472abd759"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/smart_control/compact_cnn_session3/controller_summary.json",
+      "bytes": 7913,
+      "sha256": "b9703d5bafb2cc6ad31efe041d13a8c2116b3614147e4c04a21eaa9024452e25"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/split.json",
+      "bytes": 98469,
+      "sha256": "b5a7e725ec0c4104c70dc5c1757303ce5cc37c55b85ceef5e1637cbd5674074b"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/trajectories_frozen_before_test.json",
+      "bytes": 1855,
+      "sha256": "2d274cfd880a9ced6c59eb8e37e9f1a7fc9bb46300e4f010a171bd6735d377d0"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_curves.csv",
+      "bytes": 3427,
+      "sha256": "163c8e163a0582c2f8ecf63922d78715642547858c1a49350d9908487fc79355"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_D0.npz",
+      "bytes": 10738,
+      "sha256": "d1c05bb85ab01916bc9400c4212baddeb72acb7e939b5a6feff4ced6ace56578"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_session1_attempt1.npz",
+      "bytes": 9135,
+      "sha256": "ce3f0cc2aa217830d41cf62de9c9138c3223a8e6c3806b58a29869fadd1f1f6c"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_session1_attempt2.npz",
+      "bytes": 9800,
+      "sha256": "ea0dea71794405b4c8ee3c6158d55ad710734cbfa2cd1008826694350759823b"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_session2_attempt1.npz",
+      "bytes": 8949,
+      "sha256": "4e4522efd22c7db6eaf825b279ac81a55f64dbdbbe025afab3876190141b4cd2"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_session2_attempt2.npz",
+      "bytes": 9447,
+      "sha256": "54d8c2e790f5a14ca4e4932759a9544edd294f19b029937f9ddc807e51ec2d42"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_session2_attempt3.npz",
+      "bytes": 9566,
+      "sha256": "c0ad3f2bead164bee74fd291045ce03fee72bf0705d6f5c41cd83704636b7c76"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_session3_attempt1.npz",
+      "bytes": 8782,
+      "sha256": "fc3924a7eabbcd25f6ba3271cf82a463bd89f362ca0f8e09a51718a55a6d8fe9"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_session3_attempt2.npz",
+      "bytes": 9353,
+      "sha256": "69959a1825898c8fcb0ef42be4fe6a7b852acce4d0d1ed74715a820933856054"
+    },
+    {
+      "path": "experiments/smart_gym_guard_aware_compact_seed42/validation_logits/compact_cnn_session3_attempt3.npz",
+      "bytes": 9484,
+      "sha256": "46d0c857d9dc08a20f38ec6da9a45adc8bea590ce641f4b77ca4194b4b41403e"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/COMPLETE.json",
+      "bytes": 113,
+      "sha256": "d395998e926ead02d1283f1c909299543119d9f21135ea1d49d799da9fe072e1"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/attempts.csv",
+      "bytes": 512,
+      "sha256": "10d1e7625c9280e40dabff560f9128ea553878e399b866f4c7ad6dde4532c8d6"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/clean_logits/resnet18_D0.npz",
+      "bytes": 29929,
+      "sha256": "911b6e01980fc77e374d61cfa5d6b36100af7e2befe4bfdd77d7e44f04466d0f"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/clean_logits/resnet18_session1_attempt1.npz",
+      "bytes": 30139,
+      "sha256": "50991124f4a990c0436cdd4bab0e24b97c6ffb652d3a69d600f2ace1ab411dc9"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/clean_logits/resnet18_session1_attempt2.npz",
+      "bytes": 29945,
+      "sha256": "016adc44496f9ef9b46d06839cda8f1ab9500c25d4cf031ab193782781433688"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/control_queries.csv",
+      "bytes": 892,
+      "sha256": "eefe568e1b7dc2f093a3324107f54214d1d5e697690bba1b8c244ce9549a5bed"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/costs.json",
+      "bytes": 365,
+      "sha256": "d29288d7ac71a7379b61736621b6c4d0c852544d6c3202a9bb55fd4b5e3dc6dc"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/feedback_sessions.csv",
+      "bytes": 393,
+      "sha256": "6c55281718cdcd69dee098877eb27105a60c88e975c31c441f3c06f382df96e9"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/protocol.json",
+      "bytes": 3574,
+      "sha256": "4954e57947ee5bb358c61fd4fba7cb509183b55c9d208ca09cbce440eec35f0e"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/resnet18_baseline_training.csv",
+      "bytes": 676,
+      "sha256": "946a67538c1d3ae2f93bbb57763441958630e82a09285dd2670bba031475eaa3"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/resnet18_selection.json",
+      "bytes": 1446,
+      "sha256": "daf123672234f1dff0c0d757ad5a2c67e3795345bdf7789263d4d897ac8b174a"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/sessions.csv",
+      "bytes": 498,
+      "sha256": "34e9353dfa7bf590232d400fddbf7c607f107f7de4799959168f3f89f74653f9"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/smart_control/resnet18_session1/controller_attempts.csv",
+      "bytes": 1034,
+      "sha256": "9b7d91509a94286b191b51e451330ce98307bf3ba4289836ac475c9a56d867ee"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/smart_control/resnet18_session1/controller_summary.json",
+      "bytes": 8190,
+      "sha256": "5b27d32b0adc3bbc4890ba6b9d3ff9b0c09c96da36b1a86fa7b3e8533c6ba001"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/split.json",
+      "bytes": 98469,
+      "sha256": "b5a7e725ec0c4104c70dc5c1757303ce5cc37c55b85ceef5e1637cbd5674074b"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/trajectories_frozen_before_test.json",
+      "bytes": 1830,
+      "sha256": "0393993e1d06192c42cb7d9edf4656f32c715f2c8a90e73424151290170bbe80"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/validation_curves.csv",
+      "bytes": 963,
+      "sha256": "a2d4373a3174b82305411a2372b05abaa41769ad8daa5274fc0d4f25446000c5"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/validation_logits/resnet18_D0.npz",
+      "bytes": 10462,
+      "sha256": "558041df0d00e1ac6008d4f985a9b0eb4a9843563a9bc66e22b7706a526cd4b1"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/validation_logits/resnet18_session1_attempt1.npz",
+      "bytes": 7896,
+      "sha256": "a07b9b1ed92b7d999667a06eb4eca127d6db1c7d8b3931756a385400812da227"
+    },
+    {
+      "path": "experiments/smart_gym_resnet18_seed42_full/validation_logits/resnet18_session1_attempt2.npz",
+      "bytes": 8874,
+      "sha256": "4749ee7c10f1996c088ee1abaf4dfe14cb314df2fd23138a43ac3466da58b827"
     },
     {
       "path": "paper/Adversarial-Gym.pdf",
@@ -619,6 +1945,86 @@
       "path": "results/verification.json",
       "bytes": 3187,
       "sha256": "3e4beaccd76161ae9bcf9c8212101977c54c07be0d88bfc71a8ca77ffb6fcf0e"
+    },
+    {
+      "path": "smart_gym/README.md",
+      "bytes": 3036,
+      "sha256": "5e94af553169670df9690572663eb3532967e2db9d532a18ede999aaac197d77"
+    },
+    {
+      "path": "smart_gym/code/compare_guardD5_common_apgd.py",
+      "bytes": 8485,
+      "sha256": "5144ddf009f007689a4d7719e1d4ca81a435021b9c9abaed3f74cf2ef2e25f45"
+    },
+    {
+      "path": "smart_gym/code/compare_independent_apgd.py",
+      "bytes": 8948,
+      "sha256": "60c2938aba6c9ae1c46c465e2f306c630ba5b2f56a0e0157ad5265358816c2d8"
+    },
+    {
+      "path": "smart_gym/code/compare_independent_apgd_fixed.py",
+      "bytes": 9222,
+      "sha256": "201c117d9f1b6c2222d2ba321c620afe20bbdaaf55f8a830a340109b0474afd2"
+    },
+    {
+      "path": "smart_gym/code/compare_resnet_D0_D4_common_apgd.py",
+      "bytes": 8430,
+      "sha256": "0a37b25469ff63f3590a3f695435122667ae5bba1c2f86bcc4ae0435b27fce10"
+    },
+    {
+      "path": "smart_gym/code/run_gym_guard_aware.py",
+      "bytes": 31075,
+      "sha256": "a7223dcc6d087e0b06e91d8f816c2b9df22efde47675a456ff372f7c57cd4099"
+    },
+    {
+      "path": "smart_gym/code/run_gym_guard_aware_resnet_session1.py",
+      "bytes": 31075,
+      "sha256": "a91ab3e23ccea1c3e2fbc2819449ddbdaa9a270eacc136e8d54b1e19373e6a62"
+    },
+    {
+      "path": "smart_gym/code/run_gym_smart.py",
+      "bytes": 28431,
+      "sha256": "80aeff28fac05e320c0e2edcd4366628829039eee6d6a2a0c9135557d31c0890"
+    },
+    {
+      "path": "smart_gym/code/run_smart_controller.py",
+      "bytes": 3115,
+      "sha256": "cd9c555cafadd719e49e495700c7244c5c8181f3b19fad33985eb434599a3f1a"
+    },
+    {
+      "path": "smart_gym/code/smart_attack.py",
+      "bytes": 1318,
+      "sha256": "f675e61c8dc4370f9d0e7112ce6d057d09e4028b5f9a52074f8efd9fe3162727"
+    },
+    {
+      "path": "smart_gym/code/smart_controller.py",
+      "bytes": 9395,
+      "sha256": "30076c0949ecbb827b91d26641464d5579f690a1bab4097afc53dabea733409f"
+    },
+    {
+      "path": "smart_gym/code/test_apgd_real.py",
+      "bytes": 5984,
+      "sha256": "1ac1dfb9a021d9a079a44948fb25ed37bfb1ecefbd4adb78dc02fe22269788d0"
+    },
+    {
+      "path": "smart_gym/code/train_baseline.py",
+      "bytes": 4252,
+      "sha256": "200d2dff56200e4b6987ce6692c4910dc8a69ef6d9ae48799debf3bc980cee10"
+    },
+    {
+      "path": "smart_gym/reproduce_common_eval.py",
+      "bytes": 4204,
+      "sha256": "33c70d81d3e0cf069cf330e0ab1b8778d26b1e50584054b4d83fbfd055b85ab7"
+    },
+    {
+      "path": "smart_gym/requirements-roihu.txt",
+      "bytes": 927,
+      "sha256": "4bf6b6aa31d6b88d40b3d5eb0985f050d1f35828008e2db65876d4f1cfed161f"
+    },
+    {
+      "path": "smart_gym/verify_experiments.py",
+      "bytes": 12648,
+      "sha256": "afad4674defa6ddc983d3151e53aa98359a5fd759b98131085e603263e111e9a"
     }
   ]
 }

@@ -2,3 +2,6 @@
 *.npz binary
 *.png binary
 *.pdf binary
+# CSC Roihu evidence and executed scripts: keep bytes exactly as produced (CRLF CSVs included)
+experiments/** -text
+smart_gym/code/** -text

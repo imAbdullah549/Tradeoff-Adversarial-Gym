@@ -1,0 +1,11 @@
+{
+  "baseline_training_examples": 75380,
+  "baseline_optimizer_steps": 1180,
+  "gym_training_examples": 11520,
+  "gym_optimizer_steps": 180,
+  "control_gradient_image_evaluations": 245760,
+  "feedback_gradient_image_evaluations": 61440,
+  "validation_gradient_image_evaluations": 660480,
+  "test_gradient_image_evaluations": 374400,
+  "elapsed_seconds": 205.99865257600322
+}

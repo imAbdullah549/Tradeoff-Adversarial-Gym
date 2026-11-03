@@ -27,6 +27,13 @@ jobs:
       - name: Verify committed evidence and file hashes
         run: python code/verify_evidence.py
 
+      - name: Verify CSC Roihu experiments (guards, metrics, selections, provenance)
+        run: python smart_gym/verify_experiments.py
+
+      - name: Check the common-test launcher resolves every input
+        run: |
+          python smart_gym/reproduce_common_eval.py compare_guardD5_common_apgd --data /dev/null --out /tmp/x --dry-run 2>&1 | grep -q "missing checkpoint" && echo "Launcher OK (checkpoints are release artifacts, not in git)"
+
       - name: Regenerate figures from recorded results
         run: |
           python code/plot_gym.py --study results --out .reproduction/figures

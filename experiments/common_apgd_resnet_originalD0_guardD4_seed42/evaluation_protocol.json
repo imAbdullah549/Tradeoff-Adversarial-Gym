@@ -1,0 +1,26 @@
+{
+  "evaluation": "Same APGD-CE test protocol/seed as compare_independent_apgd.py (Slide 7)",
+  "models": [
+    "Original ResNet D0",
+    "Guard-Aware ResNet D4"
+  ],
+  "epsilons_255": [
+    0.0,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "steps": 40,
+  "restarts": 1,
+  "batch_size": 32,
+  "seed": 20261028,
+  "n_test": 624,
+  "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+  "checkpoint_sha256": {
+    "Original ResNet D0": "d64cc1e321ca2a6799ef7369f341930d5d097fee0e1dd18d6a74e3f30e3fcc8b",
+    "Guard-Aware ResNet D4": "5b3dc099dd12b7a17acdead738c219df1b03ac8af0fdb3c4487142ad54ebb7f5"
+  },
+  "elapsed_seconds": 35.47984976299631,
+  "warning": "Test split was examined earlier. Do not tune methods/checkpoint choices on these results.",
+  "torch_version": "2.13.0+cu130"
+}

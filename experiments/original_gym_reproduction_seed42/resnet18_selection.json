@@ -1,0 +1,73 @@
+{
+  "accepted_sessions": 0,
+  "attempts": 2,
+  "stop_reason": "clean-performance guard failed both initial update and prescribed retry",
+  "selected_session": 0,
+  "selection": "maximum mean full-validation robust balanced accuracy over0.5,1,2,4/255; ties clean validation BA, then earlier; D0 included",
+  "baseline_metrics": {
+    "T": {
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "auroc": 1.0,
+      "confusion_matrix": [
+        [
+          971,
+          0
+        ],
+        [
+          0,
+          2798
+        ]
+      ],
+      "n": 3769
+    },
+    "P": {
+      "accuracy": 0.9776357827476039,
+      "balanced_accuracy": 0.9782176812828154,
+      "auroc": 0.9971205241000898,
+      "confusion_matrix": [
+        [
+          238,
+          5
+        ],
+        [
+          16,
+          680
+        ]
+      ],
+      "n": 939
+    },
+    "original_train": {
+      "accuracy": 0.9955395072217502,
+      "balanced_accuracy": 0.995651052545715,
+      "auroc": 0.999726761527646,
+      "confusion_matrix": [
+        [
+          1209,
+          5
+        ],
+        [
+          16,
+          3478
+        ]
+      ],
+      "n": 4708
+    },
+    "V": {
+      "accuracy": 0.9786821705426356,
+      "balanced_accuracy": 0.9783902012248469,
+      "auroc": 0.9974919801691455,
+      "confusion_matrix": [
+        [
+          132,
+          3
+        ],
+        [
+          8,
+          373
+        ]
+      ],
+      "n": 516
+    }
+  }
+}

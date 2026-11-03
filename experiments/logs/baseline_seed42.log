@@ -1,0 +1,16 @@
+Device: NVIDIA GH200 120GB
+compact_cnn baseline epoch 1 VBA 0.9228
+compact_cnn baseline epoch 2 VBA 0.9551
+compact_cnn baseline epoch 3 VBA 0.9581
+compact_cnn baseline epoch 4 VBA 0.9657
+compact_cnn baseline epoch 5 VBA 0.9635
+compact_cnn baseline epoch 6 VBA 0.9612
+compact_cnn baseline epoch 7 VBA 0.9727
+compact_cnn baseline epoch 8 VBA 0.9663
+compact_cnn baseline epoch 9 VBA 0.9694
+compact_cnn baseline epoch 10 VBA 0.9694
+
+BASELINE FINISHED
+Checkpoint: /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/baseline_seed42/checkpoints/compact_cnn_D0.pt
+Validation balanced accuracy: 0.9726742490522018
+Summary: /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/baseline_seed42/baseline_summary.json

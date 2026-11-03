@@ -1,0 +1,28 @@
+{
+  "evaluation": "Same APGD-CE test protocol/seed as compare_independent_apgd.py (Slide 7)",
+  "models": [
+    "Original D1",
+    "Smart D1",
+    "Guard-Aware D5"
+  ],
+  "epsilons_255": [
+    0.0,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "steps": 40,
+  "restarts": 1,
+  "batch_size": 32,
+  "seed": 20261028,
+  "n_test": 624,
+  "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+  "checkpoint_sha256": {
+    "Original D1": "3060da3684bc188171c01518624429f8ed8dab98675b8e41b226cc298b18777e",
+    "Smart D1": "9fe5affc3ca6d8cc0a529ce6f9762288d6b461f33e874ad72b04a2e1b6ae7f02",
+    "Guard-Aware D5": "37ca9783184693429d156d20070d9c45d4462f8354177a8f0fb3f0f9a49893ef"
+  },
+  "elapsed_seconds": 21.282722179000302,
+  "warning": "Test split was examined earlier. Do not tune methods/checkpoint choices on these results.",
+  "torch_version": "2.13.0+cu130"
+}

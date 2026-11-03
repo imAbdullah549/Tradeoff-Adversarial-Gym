@@ -89,3 +89,15 @@ This produces `paper/main.pdf`. Inspect its A4 pages, 12-point body text, title 
 `MANIFEST.json` hashes the normalized committed copies and explicitly separates them from historical execution hashes in protocol/audit JSON files. Full old manifests referring to excluded artifacts are not used as the committed-folder manifest. Saved historical audit hashes, including provenance CSV hashes, may differ from Git-normalized text bytes; they describe the original execution snapshot. The current manifest describes this package.
 
 Data images, checkpoints, raw coach tensors, old selected-refinement tensors, environments and caches are excluded because they are large or reproducible inputs/intermediates. All required computation code is supplied; no private absolute paths are required. All committed directories stay at most three levels below the repository root. Full reruns belong in the ignored directory or another user-chosen location, not in the compact evidence tree.
+
+## 7. CSC Roihu extension experiments
+
+The Smart and Guard-Aware Gym experiments have their own registry, exact commands, platform notes and limitations in [`experiments/README.md`](../experiments/README.md). In brief:
+
+```sh
+python smart_gym/verify_experiments.py              # recompute every recorded result (CPU, NumPy only)
+python smart_gym/verify_experiments.py --artifacts  # after unzipping the Release's checkpoints.zip and feedback_tensors.zip
+python smart_gym/reproduce_common_eval.py compare_guardD5_common_apgd --data .reproduction/data/pneumoniamnist_128.npz --out .reproduction/T02
+```
+
+Their GPU stack is pinned separately in [`smart_gym/requirements-roihu.txt`](../smart_gym/requirements-roihu.txt). Results are bit-identical only on the recorded platform (GH200, PyTorch 2.13.0+cu130).

@@ -40,6 +40,23 @@ In each session, the current defender is attacked on original clean fitting imag
 
 **Scope.** This is a one-seed PGD pilot. It does not establish superiority over other adversarial-training methods, clinical validity, certified robustness, a globally minimal attack, or a co-evolutionary equilibrium. The dataset has no patient identifiers, so exact-pixel grouping does not guarantee patient-disjoint splits, and the test set was used in earlier exploratory work. The `results/refinement/` evidence is an earlier retrospective test sweep on different frozen checkpoints, not a Gym training run.
 
+## Extensions run on CSC Roihu (experimental)
+
+Two extensions were developed and run on the CSC Roihu supercomputer (NVIDIA GH200). They are **separate experimental treatments**, not changes to the method above:
+
+- **Smart Gym**: APGD-CE attacks plus a class-aware controller that requires ≥75% attack success in *each* class as well as ≥80% balanced.
+- **Guard-Aware Smart Gym**: two gentler defender-update retries after the original two fail; the clean-accuracy guards are unchanged.
+
+| Common APGD-CE test (seed 42) | Clean BA | Mean robust BA (1, 2, 4/255) |
+|---|---:|---:|
+| Compact CNN, Original Gym D1 (reproduced on Roihu) | 86.54% | 33.58% |
+| Compact CNN, Smart Gym D1 | 85.60% | 33.63% |
+| Compact CNN, Guard-Aware D5 | 84.15% | 38.28% |
+| ResNet-18 D0 (Original Gym accepts no update) | 85.30% | 23.92% |
+| ResNet-18, Guard-Aware D4 | 85.51% | 53.36% |
+
+These are single-seed results. The comparisons are confounded (sessions, feedback volume, optimizer steps, attack type), and the robustness gain is concentrated in the Pneumonia class. Read the run registry, provenance notes and limitations in [experiments/README.md](experiments/README.md) before citing them. The same code re-run on Roihu reaches 1 accepted CNN session instead of the 2 recorded above, because a guard decision flips by 0.07 points across hardware ([details](experiments/README.md#reproducibility-across-platforms)).
+
 ## Quick start (CPU, no data needed)
 
 With Python 3.12:
@@ -59,6 +76,7 @@ If you have `make`, the common tasks are one command each:
 | `make figures` | Regenerate all figures from `results/` into `.reproduction/figures` (pixel-identical to `paper/figures/`) |
 | `make paper` | Build `paper/main.pdf` with `latexmk` |
 | `make manifest` | Re-hash committed files into `MANIFEST.json`, then re-verify |
+| `make verify-experiments` | Recompute every Roihu experiment result from committed files (`smart_gym/verify_experiments.py`) |
 | `make clean` | Remove LaTeX build files and `.reproduction/` |
  Full GPU reruns, data download, figure regeneration and the LaTeX build are described in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
@@ -74,7 +92,9 @@ If you have `make`, the common tasks are one command each:
 │   ├── report_style.tex      Title page and report typography
 │   └── Adversarial-Gym.pdf   Reviewed compiled snapshot
 ├── code/                     Gym runner, shared model/PGD code, verifiers, plotting, download
-├── results/                  Recorded evidence: CSV/JSON summaries and compact logit arrays
+├── results/                  Recorded evidence of the original pilot: CSV/JSON summaries and compact logit arrays
+├── smart_gym/                Smart and Guard-Aware extensions: executed code (byte-identical), verifier, launcher
+├── experiments/              Every CSC Roihu run: results, logits, logs, provenance; run registry in its README
 ├── docs/
 │   ├── REPRODUCIBILITY.md    Full reproduction guide (CPU checks, GPU reruns, figures, LaTeX)
 │   └── SKILL.md              Project workflow and scientific invariants
@@ -87,7 +107,7 @@ If you have `make`, the common tasks are one command each:
 └── LICENSE
 ```
 
-Excluded and regenerable: the dataset archive, model checkpoints, raw feedback tensors, virtual environments and reruns (written to the ignored `.reproduction/` folder).
+Excluded from git: the dataset archive (downloaded by `code/download_data.py`), virtual environments and reruns (written to the ignored `.reproduction/` folder). The Roihu model checkpoints and feedback tensors (≈0.8 GB) are attached to the GitHub Release and listed with SHA-256 checksums in `experiments/ARTIFACTS_SHA256.txt`.
 
 ## Related work in the AICCO programme
 
