@@ -1,6 +1,6 @@
 # Experiments run on CSC Roihu
 
-This folder holds every experiment run on the CSC Roihu supercomputer for the Adversarial Gym paper. It contains the professor's unchanged Original Gym, re-run on new hardware, and two experimental extensions by Abdullah Wasim:
+This folder holds every experiment run on the CSC Roihu supercomputer for the Adversarial Gym paper. It contains the unchanged Original Gym (Emmerich), re-run on new hardware, and two experimental extensions by Abdullah Wasim:
 
 | Method | What changes | Code | Status in this paper |
 |---|---|---|---|
@@ -111,7 +111,7 @@ The final step of [`smart_gym/reproduce_common_eval.py`](../smart_gym/reproduce_
 
 On the same platform the pipeline is deterministic: every run's D0 is bit-identical (CNN `de8747ee…`, ResNet-18 `d64cc1e3…`), Smart D1 is bit-identical across E02, E04 and E05, and the common evaluator reproduces its own numbers exactly.
 
-Across platforms it is **not** bit-reproducible. The professor's original run (RTX 3060 laptop, x86, PyTorch 2.5.1, NumPy 1.26.4; [`../results`](../results)) and E01 run identical code (`d0517cee`) on the same data and split. The normalisation constant computed from the split differs in the 16th decimal place, and the resulting baseline differs slightly (fitting BA 97.60% vs 97.75%). That moved the fixed guard floor, and session 2's retry passed on the RTX 3060 (96.74% ≥ 96.60%) but failed on the GH200 (96.68% < 96.75%, by 0.07 points). The original run therefore reached D2, and E01 reached D1. Accepted-session counts are sensitive to numerical noise near the guard floor, so method comparisons require multiple seeds.
+Across platforms it is **not** bit-reproducible. The original pilot run (RTX 3060 laptop, x86, PyTorch 2.5.1, NumPy 1.26.4; [`../results`](../results)) and E01 run identical code (`d0517cee`) on the same data and split. The normalisation constant computed from the split differs in the 16th decimal place, and the resulting baseline differs slightly (fitting BA 97.60% vs 97.75%). That moved the fixed guard floor, and session 2's retry passed on the RTX 3060 (96.74% ≥ 96.60%) but failed on the GH200 (96.68% < 96.75%, by 0.07 points). The original run therefore reached D2, and E01 reached D1. Accepted-session counts are sensitive to numerical noise near the guard floor, so method comparisons require multiple seeds.
 
 ## Provenance notes
 
@@ -127,9 +127,9 @@ Across platforms it is **not** bit-reproducible. The professor's original run (R
   - T01's evaluator (`compare_independent_apgd_fixed.py`) expects the original CSC folder layout. Its numbers for Original D1 and Smart D1 are reproduced exactly by T02, which can be re-run here.
   - C01 needs the development baseline `baseline_seed42`, which was not exported.
   - Both remain fully checkable from their committed outputs.
-- **Copied metadata in `protocol.json`.** The `study` field of every Smart and Guard-Aware run reads "executed single-seed Adversarial Gym pilot", text inherited from the professor's runner. These runs are not Original Gym runs; the `attack`, `retry`, `guard_aware_retries` and script-hash fields identify the method correctly. Evidence files are never edited, so the label is corrected only here.
+- **Copied metadata in `protocol.json`.** The `study` field of every Smart and Guard-Aware run reads "executed single-seed Adversarial Gym pilot", text inherited from the Original Gym runner. These runs are not Original Gym runs; the `attack`, `retry`, `guard_aware_retries` and script-hash fields identify the method correctly. Evidence files are never edited, so the label is corrected only here.
 - **Not exported**: `baseline_seed42`, `apgd_smoke_seed42` and `smart_gym_pilot_seed42` (development runs that feed no reported result). `smart_configs/experiment.json` is a stale planning file and is omitted. T01 and C01 come from the first evidence export; they were not part of the second export.
-- **The professor's RTX 3060 checkpoints do not exist**, so the archived original D2 cannot be re-evaluated under the common test. Comparisons use E01.
+- **The original pilot's RTX 3060 checkpoints do not exist**, so the archived original D2 cannot be re-evaluated under the common test. Comparisons use E01.
 
 ## Limitations
 

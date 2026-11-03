@@ -54,7 +54,7 @@ def code_hashes():
     out[sha(REPO / "code" / "run_study.py")] = "code/run_study.py"
     # code/run_gym.py differs from the executed version only by the portable default
     # for --original-study added when the repository became standalone. Undo that one
-    # change and hash again, so the executed professor script remains verifiable.
+    # change and hash again, so the executed Original Gym script remains verifiable.
     text = (REPO / "code" / "run_gym.py").read_bytes().replace(
         b'ap.add_argument("--original-study",type=Path,default=Path(__file__).resolve().parent)',
         b'ap.add_argument("--original-study",type=Path,required=True)')
