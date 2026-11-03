@@ -31,9 +31,10 @@ The archived scripts require a GPU; the test runs them on CPU by answering their
 | Archived run | Runner arm | Result |
 |---|---|---|
 | E01 Original Gym, Compact CNN (1 accepted session, D1) | `original_gym` | **reproduced exactly**: 711 values, 0 differences |
+| E05 Guard-Aware Smart Gym, Compact CNN (5 accepted sessions, retries from session 2, D5 selected) | `classaware_guard` with `--retries-from 2` | **reproduced exactly**: 1,898 values, 0 differences |
 | E06 Guard-Aware Smart Gym, ResNet-18 (5 accepted sessions, retries from session 1, D4 selected) | `classaware_guard` | **reproduced exactly**: 2,527 values, 0 differences |
 
-These close the gap left by the CPU test: the accepted-session path, the class-aware APGD controller over five sessions and the four-attempt retry chain all match the archived runs bit for bit on the original platform.
+These close the gap left by the CPU test, and cover both models and both retry rules: the accepted-session path, the class-aware APGD controller over five sessions and the four-attempt retry chain all match the archived runs bit for bit on the original platform.
 
 ## Smoke: the whole pipeline end to end
 
