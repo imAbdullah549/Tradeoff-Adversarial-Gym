@@ -1,0 +1,36 @@
+# Common tasks for the Adversarial Gym repository.
+# Every target is also documented as plain commands in docs/REPRODUCIBILITY.md.
+
+PYTHON ?= python
+OUT    ?= .reproduction
+
+.PHONY: help install verify figures paper manifest clean
+
+help:
+	@echo "make install   - install the pinned CPU stack (requirements-evidence.txt)"
+	@echo "make verify    - check all committed evidence and file hashes (CPU, no data)"
+	@echo "make figures   - regenerate figures from results/ into $(OUT)/figures"
+	@echo "make paper     - build paper/main.pdf with latexmk"
+	@echo "make manifest  - re-hash committed files into MANIFEST.json, then verify"
+	@echo "make clean     - remove LaTeX build files and $(OUT)/"
+
+install:
+	$(PYTHON) -m pip install -r requirements-evidence.txt
+
+verify: install
+	$(PYTHON) code/verify_evidence.py
+
+figures:
+	$(PYTHON) code/plot_gym.py --study results --out $(OUT)/figures
+	$(PYTHON) code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out $(OUT)/figures
+
+paper:
+	latexmk -pdf -interaction=nonstopmode -halt-on-error -cd paper/main.tex
+
+manifest:
+	$(PYTHON) code/make_manifest.py
+	$(PYTHON) code/verify_evidence.py
+
+clean:
+	-latexmk -C -cd paper/main.tex
+	rm -rf $(OUT)

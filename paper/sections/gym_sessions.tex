@@ -30,7 +30,7 @@ The pilot aims for five accepted sessions per model, with at most ten update att
 After every attempt, fresh validation attacks use the fixed reporting grid $\{0.5,1,2,4\}/255$. Checkpoint selection maximizes mean full-validation robust balanced accuracy over these four budgets, with clean validation BA and then earlier session breaking ties; the baseline is eligible. All trajectories and chosen checkpoints are fixed before final test evaluation. Test curves use $\{0,0.5,1,2,4,8\}/255$; the reported test robustness mean uses the same four nonzero budgets as validation, so the summary does not change with the grid. All test images are retained in the denominators, including clean mistakes. The already explored official test benchmark is not an independent external validation cohort.
 
 \subsection{Session Outcomes and the Robustness--Preservation Trade-off}
-\input{gym_session_table}
+\input{figures/gym_session_table}
 
 The compact CNN accepts two sessions, each after the smaller retry. Their controller budgets are $2.25/255$ and $3.25/255$, with control balanced ASR of 81.27\% and 84.96\%. They add 394 and 430 correctly labelled fooling images. The cumulative pool therefore contains 4,593 examples: all 3,769 originals plus 824 accepted variants from 434 distinct source images. The next session selects $3.75/255$ and generates 408 further examples, but both update attempts fail the guards; these examples are not committed to the training pool. The run restores session 2, which also has the highest admissible validation robustness score.
 
@@ -46,28 +46,28 @@ Across both models there are eight update attempts and 1,656 generated feedback 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{gym_attack_curves.png}
+\includegraphics[width=\textwidth]{figures/gym_attack_curves.png}
 \caption{Fresh test attacks against the baseline and accepted Gym sessions. Top: class-balanced class-change success among each defender's own clean-correct test images; those eligible counts can change between sessions. Bottom: robust balanced accuracy on the same full test cohort of 624 images, including clean mistakes, which provides the primary comparison across sessions. Every curve uses newly optimized attacks against that checkpoint. Lines connect measured budgets as visual guides, not estimates of an unmeasured threshold.}
 \label{fig:gym-curves}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{gym_learning_trajectories.png}
+\includegraphics[width=\textwidth]{figures/gym_learning_trajectories.png}
 \caption{Clean task performance and robustness after each accepted session; session 0 is the new baseline. Top: clean balanced accuracy on unchanged fitting, validation and test cohorts; dotted lines mark the fitting and validation acceptance floors. Bottom: mean robust balanced accuracy using the same four budgets $\{0.5,1,2,4\}/255$ for validation and test. This is an equally weighted mean of measured budgets, not an integral under a continuous curve. Test outcomes did not control session acceptance or checkpoint selection.}
 \label{fig:gym-trajectories}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{gym_robustness_preservation.png}
+\includegraphics[width=\textwidth]{figures/gym_robustness_preservation.png}
 \caption{The requested trade-off across accepted Gym sessions: original fitting-set clean-BA drop against the gain in mean test robust BA, both in percentage points relative to session 0. Labels identify sessions. Moving upward improves robustness; moving right sacrifices more original-task performance. The dashed vertical line is the one-point fitting-BA limit; the additional validation guard is applied separately. Connected trajectories are observed outcomes, not a globally optimal frontier over possible training schedules.}
 \label{fig:gym-preservation}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{gym_guard_decisions.png}
+\includegraphics[width=\textwidth]{figures/gym_guard_decisions.png}
 \caption{Accepted and rejected update attempts on validation data. Labels are session.attempt; attempt 2 is the smaller retry after rollback. The horizontal variable is original fitting-BA loss and the vertical variable is mean validation robust-BA gain. Crosses fail at least one clean-data guard; the dashed line shows only the fitting guard. Rejected candidates are excluded from the accepted trajectory and are not assigned test-selection scores. This exposes the cost of further robustness gains instead of hiding failed sessions.}
 \label{fig:gym-guards}
 \end{figure}

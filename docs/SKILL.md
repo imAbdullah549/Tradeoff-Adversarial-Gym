@@ -5,13 +5,13 @@ description: Maintain, reproduce, or extend the AICCO EVOLEARN Trade-off Control
 
 # EVOLEARN: Trade-off Controlled Adversarial Gym
 
-Work relative to the directory containing this file. This is a repository-local skill; the sibling explanation project supplies shared computation code.
+Run all commands from the repository root (the parent of this `docs/` folder). The shared model/PGD code is bundled as `code/run_study.py`, copied from the companion explanation project.
 
 ## Read the relevant project records
 
-Start with [README.md](README.md) and the relevant section of [REPRODUCIBILITY.md](REPRODUCIBILITY.md). For protocol reproduction, consult [results/protocol.json](results/protocol.json) and [results/split.json](results/split.json). Use [results/sessions.csv](results/sessions.csv), [results/attempts.csv](results/attempts.csv), and [results/feedback_provenance.csv](results/feedback_provenance.csv) for session claims, including failures.
+Start with [README.md](../README.md) and the relevant section of [REPRODUCIBILITY.md](REPRODUCIBILITY.md). For protocol reproduction, consult [results/protocol.json](../results/protocol.json) and [results/split.json](../results/split.json). Use [results/sessions.csv](../results/sessions.csv), [results/attempts.csv](../results/attempts.csv), and [results/feedback_provenance.csv](../results/feedback_provenance.csv) for session claims, including failures.
 
-The manuscript starts at [main.tex](main.tex); [gym_sessions.tex](gym_sessions.tex) contains the executed pilot. Use the A4, 12-point `article` Technical Report (Draft) format and the shared [report_style.tex](report_style.tex) title-page, contents and typography commands. Preserve the established title and author order, Abdullah Wasim, Bekir Afsar, Michael Emmerich, unless the user changes them. [Adversarial-Gym.pdf](Adversarial-Gym.pdf) is the reviewed snapshot; a local build produces `main.pdf`.
+The manuscript starts at [paper/main.tex](../paper/main.tex); [paper/sections/gym_sessions.tex](../paper/sections/gym_sessions.tex) contains the executed pilot. Use the A4, 12-point `article` Technical Report (Draft) format and the shared [paper/report_style.tex](../paper/report_style.tex) title-page, contents and typography commands. Preserve the established title and author order, Abdullah Wasim, Bekir Afsar, Michael Emmerich, unless the user changes them. [paper/Adversarial-Gym.pdf](../paper/Adversarial-Gym.pdf) is the reviewed snapshot; a local build produces `main.pdf`.
 
 ## Keep coaching labels and source images correct
 
@@ -47,14 +47,14 @@ python code/plot_gym.py --study results --out .reproduction/figures
 python code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out .reproduction/figures
 ```
 
-For full runs, follow the exact download, dependency, runner and full-verifier commands in the reproducibility guide. Always pass fresh output and scratch directories. The shared model/PGD implementation is [code/run_study.py](code/run_study.py), a byte-identical copy of the companion project's script (https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks); preserve cross-paper API compatibility when editing it. Full verifiers require regenerated checkpoints and raw feedback tensors absent from the compact package.
+For full runs, follow the exact download, dependency, runner and full-verifier commands in the reproducibility guide. Always pass fresh output and scratch directories. The shared model/PGD implementation is [code/run_study.py](../code/run_study.py), a byte-identical copy of the companion project's script (https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks); preserve cross-paper API compatibility when editing it. Full verifiers require regenerated checkpoints and raw feedback tensors absent from the compact package.
 
-Keep [results/refinement](results/refinement) separate: it is a retrospective test sweep against older frozen defenders trained on a different partition. The borrowed medical SHAP figure is also pre-Gym evidence. Cross-round SHAP, repeated-seed method comparisons and full population co-evolution remain extensions, not measured outcomes of this pilot. The medical results do not establish clinical validity, patient independence or certified robustness.
+Keep [results/refinement](../results/refinement) separate: it is a retrospective test sweep against older frozen defenders trained on a different partition. The borrowed medical SHAP figure is also pre-Gym evidence. Cross-round SHAP, repeated-seed method comparisons and full population co-evolution remain extensions, not measured outcomes of this pilot. The medical results do not establish clinical validity, patient independence or certified robustness.
 
 ## Finish a change
 
 - Validate the changed computation or manuscript. Compile with the documented standard `article`/`plainurl` BibTeX setup and the report-style packages `geometry`, `fancyhdr`, `setspace`, `caption`, `titlesec` and `lmodern`. Preserve linked DOI/URL references and their table-of-contents entry. Inspect A4 pages, 12-point body text, the draft title page, contents and float layout before replacing the reviewed PDF. Report actual execution and distinguish saved-data checks from independent training or inference.
-- Keep manuscript assets at the root and committed paths at most three directories below the repository root. Write generated runs to ignored `.reproduction/` or an external directory; preserve the recorded `results/` snapshot.
+- Keep manuscript assets in `paper/` (sections in `paper/sections/`, figures and the generated session table in `paper/figures/`) and committed paths at most three directories below the repository root. Write generated runs to ignored `.reproduction/` or an external directory; preserve the recorded `results/` snapshot.
 - After reviewing intentional package changes, run `python code/make_manifest.py`, then `python code/verify_evidence.py`. The manifest helper normalizes text to LF. Inspect its file list so local data cannot accidentally enter the package.
-- Historical execution hashes and full-artifact audits describe the original run. If scientific code changes, revise the helper's hard-coded provenance claims that the implementation is unchanged or only newline-normalized; preserve the historical identities. Current [MANIFEST.json](MANIFEST.json) describes the actual packaged files.
+- Historical execution hashes and full-artifact audits describe the original run. If scientific code changes, revise the helper's hard-coded provenance claims that the implementation is unchanged or only newline-normalized; preserve the historical identities. Current [MANIFEST.json](../MANIFEST.json) describes the actual packaged files.
 - Editing this checkout does not automatically synchronize Overleaf. Keep any requested GitHub or Overleaf update scoped to the current task.

@@ -3,14 +3,14 @@
 **Abdullah Wasim, Bekir Afsar, Michael Emmerich**
 Faculty of Information Technology, University of Jyväskylä
 
-[![Status](https://img.shields.io/badge/status-research%20draft-orange)](Adversarial-Gym.pdf)
+[![Status](https://img.shields.io/badge/status-research%20draft-orange)](paper/Adversarial-Gym.pdf)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.12-informational)](REPRODUCIBILITY.md)
+[![Python](https://img.shields.io/badge/python-3.12-informational)](docs/REPRODUCIBILITY.md)
 [![Evidence check](https://img.shields.io/badge/evidence%20check-3%2C900%2B%20checks-success)](#quick-start-cpu-no-data-needed)
 
 > An adversary can act as a **coach**: it supplies images that fool the classifier, labelled with their **original true labels**, and the classifier learns from them, without being allowed to lose its original task.
 
-📄 **Paper draft:** [Adversarial-Gym.pdf](Adversarial-Gym.pdf) · 🔁 **Reproduce:** [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
+📄 **Paper draft:** [Adversarial-Gym.pdf](paper/Adversarial-Gym.pdf) · 🔁 **Reproduce:** [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)
 
 ---
 
@@ -24,7 +24,7 @@ Adversarial Gym is an iterative training loop with two separate controls:
 In each session, the current defender is attacked on original clean fitting images. Only attacks that actually flip a correct prediction become feedback, always with the original ground-truth label. All accepted feedback is kept, and earlier attacks are replayed during training but never re-attacked.
 
 <p align="center">
-  <img src="gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
+  <img src="paper/figures/gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
 </p>
 
 ## Key results (single-seed pilot, PneumoniaMNIST+ 128×128)
@@ -49,21 +49,45 @@ python -m pip install -r requirements-evidence.txt
 python code/verify_evidence.py
 ```
 
-This reconciles every committed score, logit-derived metric, guard decision, feedback-label provenance record and file hash, without downloading images or using a GPU. Full GPU reruns, data download, figure regeneration and the LaTeX build are described in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+This reconciles every committed score, logit-derived metric, guard decision, feedback-label provenance record and file hash, without downloading images or using a GPU. The same check runs automatically on GitHub for every push.
+
+If you have `make`, the common tasks are one command each:
+
+| Command | What it does |
+|---|---|
+| `make verify` | Install the pinned CPU stack and run the evidence check |
+| `make figures` | Regenerate all figures from `results/` into `.reproduction/figures` (pixel-identical to `paper/figures/`) |
+| `make paper` | Build `paper/main.pdf` with `latexmk` |
+| `make manifest` | Re-hash committed files into `MANIFEST.json`, then re-verify |
+| `make clean` | Remove LaTeX build files and `.reproduction/` |
+ Full GPU reruns, data download, figure regeneration and the LaTeX build are described in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| `main.tex`, `*.tex`, `references.bib`, `*.png`/`*.svg` | Manuscript source and publication figures |
-| `Adversarial-Gym.pdf` | Compiled technical report (draft) |
-| `code/` | Gym runner, shared model/PGD code (`run_study.py`), verifiers, plotting and download scripts |
-| `results/` | Measured CSV/JSON evidence and compact logit arrays |
-| `MANIFEST.json` | SHA-256 hashes of committed files and provenance notes |
-| `REPRODUCIBILITY.md` | Step-by-step reproduction guide |
-| `SKILL.md` | Project workflow and scientific invariants for AI-assisted maintenance |
+```
+.
+├── paper/                    Manuscript (LaTeX) and compiled draft
+│   ├── main.tex              Entry point
+│   ├── sections/             Related work, Gym pilot, threshold refinement
+│   ├── figures/              Publication figures (PNG + SVG) and generated session table
+│   ├── references.bib
+│   ├── report_style.tex      Title page and report typography
+│   └── Adversarial-Gym.pdf   Reviewed compiled snapshot
+├── code/                     Gym runner, shared model/PGD code, verifiers, plotting, download
+├── results/                  Recorded evidence: CSV/JSON summaries and compact logit arrays
+├── docs/
+│   ├── REPRODUCIBILITY.md    Full reproduction guide (CPU checks, GPU reruns, figures, LaTeX)
+│   └── SKILL.md              Project workflow and scientific invariants
+├── .github/workflows/        Automatic evidence check on every push
+├── Makefile                  Shortcuts for verify / figures / paper / manifest
+├── MANIFEST.json             SHA-256 hashes of every committed file
+├── requirements-evidence.txt Pinned CPU stack (verification and figures)
+├── requirements-gpu.txt      Pinned GPU stack (full reruns)
+├── CITATION.cff
+└── LICENSE
+```
 
-Excluded and regenerable: the dataset archive, model checkpoints, raw feedback tensors, virtual environments and reruns.
+Excluded and regenerable: the dataset archive, model checkpoints, raw feedback tensors, virtual environments and reruns (written to the ignored `.reproduction/` folder).
 
 ## Related work in the AICCO programme
 

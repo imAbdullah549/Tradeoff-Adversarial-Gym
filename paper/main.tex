@@ -40,7 +40,7 @@ Three research questions guide the second paper:
 \end{enumerate}
 Section~\ref{sec:gym-sessions} reports an executed one-seed feedback-training pilot, with original-label provenance, accepted and rejected updates, and fresh attack curves. Section~\ref{sec:evidence} retains earlier frozen-defender stress tests and threshold refinement as separate evidence. Comparisons with other training methods, seed replication, and cross-round SHAP analysis remain future work.
 
-\input{related_work}
+\input{sections/related_work}
 
 \section{The 20/80 Attack Controller}
 \subsection{Binary Decisions and a Fixed Within-Round Cohort}
@@ -162,7 +162,7 @@ Select the accepted checkpoint maximizing $R_t$ subject to Eq.~\eqref{eq:guards}
 \end{algorithm}
 \FloatBarrier
 
-\input{gym_sessions}
+\input{sections/gym_sessions}
 \FloatBarrier
 
 \section{Preliminary Pneumonia Evidence}\label{sec:evidence}
@@ -175,12 +175,12 @@ The fixed common clean-correct test cohort contains 534 images: 149 normal and 3
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{just_strong_enough_budget.png}
+\includegraphics[width=\textwidth]{figures/just_strong_enough_budget.png}
 \caption{Applying the chosen 80\% target to existing measured test curves. Both models first pass at $2/255$ on the coarse grid. The shaded search interval motivates additional evaluations; interpolation alone cannot locate the threshold. This retrospective illustration is not a Gym training or generalization result.}
 \label{fig:threshold}
 \end{figure}
 
-\input{threshold_refinement}
+\input{sections/threshold_refinement}
 
 \subsection{Explanation Artifacts Available for the Gym}
 Existing exact $4\times4$ regional SHAP explains successful $4/255$ attacks on the same pneumonia test image. The true-class logit changes by $-17.459$ for the CNN and $-24.260$ for ResNet-18; both flips survive 8-bit rounding. Enumerating all 65,536 perturbation coalitions per model verifies additive decomposition of those changes. These attacks were generated before any Gym update and are explanatory references, not feedback training samples.

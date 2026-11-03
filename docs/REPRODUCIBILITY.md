@@ -1,6 +1,6 @@
 # Reproducing the Adversarial Gym paper
 
-Run the commands below from `EVOLEARN-Adversarial-Gym/`. They use portable relative paths. `.reproduction/` is ignored by Git and holds downloads, checkpoints, raw tensors and reruns; it is not part of the shallow committed directory layout. Use a new output directory for each scientific rerun. No training command is needed to inspect the committed evidence or build the existing manuscript.
+Run the commands below from the repository root. The [Makefile](../Makefile) wraps the most common ones (`make verify`, `make figures`, `make paper`); every command is also given here in full so it works without `make`, for example on Windows. They use portable relative paths. `.reproduction/` is ignored by Git and holds downloads, checkpoints, raw tensors and reruns; it is not part of the shallow committed directory layout. Use a new output directory for each scientific rerun. No training command is needed to inspect the committed evidence or build the existing manuscript.
 
 ## 1. Environment and compact evidence
 
@@ -57,9 +57,9 @@ python code/plot_gym.py --study results --out .reproduction/figures
 python code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out .reproduction/figures
 ```
 
-To regenerate figures from a new Gym run, replace `--study results` with `--study .reproduction/gym`. The plotting script writes its derived `analysis_summary.csv` to the output directory along with the figures. Input evidence is unchanged. The paper-root PNG/SVG files are the publication copies. To intentionally update them, rerun with `--out .` after reviewing the scientific changes.
+To regenerate figures from a new Gym run, replace `--study results` with `--study .reproduction/gym`. The plotting script writes its derived `analysis_summary.csv` to the output directory along with the figures. Input evidence is unchanged. The PNG/SVG files in `paper/figures/` are the publication copies. With the pinned plotting stack, regenerating from `results/` reproduces them pixel-identically (SVG files differ only in random internal element IDs). To intentionally update them, rerun with `--out paper/figures` after reviewing the scientific changes.
 
-`pneumonia_regional_shap.png` is reused with provenance from the **earlier frozen-defender study**, not a cross-round Gym explanation. Its medical training, attacks, exact-region SHAP and plotting commands are provided in the companion paper's [reproduction instructions](https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks/REPRODUCIBILITY.md). Regenerate that study there before replacing the borrowed figure. This pilot does not claim new cross-round SHAP computation.
+`paper/figures/pneumonia_regional_shap.png` is reused with provenance from the **earlier frozen-defender study**, not a cross-round Gym explanation. Its medical training, attacks, exact-region SHAP and plotting commands are provided in the companion paper's [reproduction instructions](https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks/REPRODUCIBILITY.md). Regenerate that study there before replacing the borrowed figure. This pilot does not claim new cross-round SHAP computation.
 
 ## 5. Optional: reproduce the earlier threshold illustration
 
@@ -76,13 +76,13 @@ The refinement script expects the recorded 534-case common clean-correct cohort 
 
 ## 6. Build the manuscript
 
-The manuscript is an **A4, 12-point Technical Report (Draft)** using the standard LaTeX `article` class and the `plainurl` BibTeX bibliography style, which preserves linked DOI and URL fields. The local `report_style.tex` provides the draft title page, table of contents and report typography, using `geometry`, `fancyhdr`, `setspace`, `caption`, `titlesec` and `lmodern`. Use a LaTeX distribution with `latexmk`, BibTeX and `plainurl.bst`, plus those packages and `amsmath`, `amssymb`, `graphicx`, `xcolor`, `algorithm`, `algpseudocode`, TikZ, `placeins`, `xurl`, `microtype`, `booktabs`, `tabularx` and `hyperref`. These are standard TeX distribution packages; Springer LNCS class/style files are no longer dependencies. From the paper root:
+The manuscript is an **A4, 12-point Technical Report (Draft)** using the standard LaTeX `article` class and the `plainurl` BibTeX bibliography style, which preserves linked DOI and URL fields. The local `report_style.tex` provides the draft title page, table of contents and report typography, using `geometry`, `fancyhdr`, `setspace`, `caption`, `titlesec` and `lmodern`. Use a LaTeX distribution with `latexmk`, BibTeX and `plainurl.bst`, plus those packages and `amsmath`, `amssymb`, `graphicx`, `xcolor`, `algorithm`, `algpseudocode`, TikZ, `placeins`, `xurl`, `microtype`, `booktabs`, `tabularx` and `hyperref`. These are standard TeX distribution packages; Springer LNCS class/style files are no longer dependencies. From the repository root:
 
 ```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+latexmk -pdf -interaction=nonstopmode -halt-on-error -cd paper/main.tex
 ```
 
-This produces `main.pdf`. Inspect its A4 pages, 12-point body text, title page, table of contents, figures and tables before replacing the reviewed `Adversarial-Gym.pdf` snapshot. For Overleaf, upload the root `.tex`, `.bib` and figure files, including `report_style.tex`, and select `main.tex` as the main document. All included manuscript assets are local to the paper root. The technical-report conversion preserves the scientific prose, measured data and figure assets.
+This produces `paper/main.pdf`. Inspect its A4 pages, 12-point body text, title page, table of contents, figures and tables before replacing the reviewed `paper/Adversarial-Gym.pdf` snapshot. For Overleaf, upload the contents of `paper/` (keeping its `sections/` and `figures/` subfolders) and select `main.tex` as the main document. All manuscript assets are local to `paper/`: `main.tex` and `report_style.tex` at its top, section files in `sections/`, and figures plus the generated session table in `figures/`. The technical-report conversion preserves the scientific prose, measured data and figure assets.
 
 ## Provenance and package scope
 

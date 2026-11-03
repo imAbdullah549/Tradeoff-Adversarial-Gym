@@ -1,0 +1,52 @@
+name: Verify evidence
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Evidence check and figure reproduction (CPU)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-evidence.txt
+
+      - name: Install pinned CPU stack
+        run: python -m pip install -r requirements-evidence.txt
+
+      - name: Verify committed evidence and file hashes
+        run: python code/verify_evidence.py
+
+      - name: Regenerate figures from recorded results
+        run: |
+          python code/plot_gym.py --study results --out .reproduction/figures
+          python code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out .reproduction/figures
+
+      - name: Check regenerated figures match the publication copies
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import sys
+          import matplotlib.image as mpimg
+          import numpy as np
+          new, ref = Path(".reproduction/figures"), Path("paper/figures")
+          failed = []
+          for f in sorted(new.glob("*.png")):
+              a, b = mpimg.imread(f), mpimg.imread(ref / f.name)
+              same = a.shape == b.shape and np.array_equal(a, b)
+              print(("OK      " if same else "DIFFERS ") + f.name)
+              failed += [] if same else [f.name]
+          table_same = (new / "gym_session_table.tex").read_bytes() == (ref / "gym_session_table.tex").read_bytes()
+          print(("OK      " if table_same else "DIFFERS ") + "gym_session_table.tex")
+          sys.exit(1 if failed or not table_same else 0)
+          EOF

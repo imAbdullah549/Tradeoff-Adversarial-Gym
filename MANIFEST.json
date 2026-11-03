@@ -19,7 +19,8 @@
     "refinement scripts accept a separate shared model-code path",
     "full verifiers accept explicit source paths; independent verifier permits only LF/CRLF-equivalent historical hashes",
     "new compact verifier checks supplied evidence and explicitly omits excluded raw-image/model checks",
-    "standalone repository: shared run_study.py copied byte-identical into code/ from the companion EVOLEARN-Explaining-Adversarial-Attacks project; default script paths point to it; no computation changed"
+    "standalone repository: shared run_study.py copied byte-identical into code/ from the companion EVOLEARN-Explaining-Adversarial-Attacks project; default script paths point to it; no computation changed",
+    "repository reorganized into paper/ (sections/, figures/), docs/ and code/; plot scripts default to paper/figures; figures regenerate pixel-identically from results/"
   ],
   "excluded_regeneratable_artifacts": [
     {
@@ -55,14 +56,14 @@
       "sha256": "3d3ab261d7d567cfbb3c6f102764fc46fe95a0ab3ac6e2aa86e02cec6a41b1f3"
     },
     {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 1818,
+      "sha256": "0cab288c25fea00563560b760d8ee82313b2f5fc63d35522c856a20cc67b0400"
+    },
+    {
       "path": ".gitignore",
       "bytes": 197,
       "sha256": "74d49acc631427d4ec7332cf681c630c578e588146283cb68bae2d279b6c42bb"
-    },
-    {
-      "path": "Adversarial-Gym.pdf",
-      "bytes": 936775,
-      "sha256": "d444182268849703ecd83b2d7abd9dfa80aaca061005f49d7eb2b66579c637d1"
     },
     {
       "path": "CITATION.cff",
@@ -75,19 +76,14 @@
       "sha256": "da9fc6913dca5baa38ece29a0756087051ca4bcf1f53b0a653f960f26eaa990a"
     },
     {
+      "path": "Makefile",
+      "bytes": 1235,
+      "sha256": "3e4eb0120ac4466a44b44a1d3b447330206519391af9662b5b64d21e6e50634d"
+    },
+    {
       "path": "README.md",
-      "bytes": 5450,
-      "sha256": "bdb03cd46cc31ce2e94c28f1516b01cf38c837bbbe9646ad55cccbecb75c7ec1"
-    },
-    {
-      "path": "REPRODUCIBILITY.md",
-      "bytes": 10544,
-      "sha256": "987f877618d34dc0108fd2d2a1da08c4ca20ede33f857fea7d6ef4956ff830a7"
-    },
-    {
-      "path": "SKILL.md",
-      "bytes": 7433,
-      "sha256": "0823c588d2f8237b1c0fdbdb69f0a011b1b5fb5dfefacc93d230f2a5bde641ff"
+      "bytes": 6819,
+      "sha256": "66c290f76f535f3e07e15f640b51777b565972bce1424c314cc2dbe867b13c76"
     },
     {
       "path": "code/download_data.py",
@@ -96,18 +92,18 @@
     },
     {
       "path": "code/make_manifest.py",
-      "bytes": 3984,
-      "sha256": "b3d904c63fcae315fe075ac5b7f1c800d552c56bc87dcb5df32702b8460a423d"
+      "bytes": 4160,
+      "sha256": "1a13c52c0de84661dc3c531ee609bc50845f719f7ec19421fc3766dbd5e2241f"
     },
     {
       "path": "code/plot_gym.py",
-      "bytes": 11751,
-      "sha256": "975c8177ba027c368bde5b9a296217f981dc934b80a665a5bfccdffe1159f2ab"
+      "bytes": 11773,
+      "sha256": "ef3fe3e4500b3e41588082606e13ae5f6a7f72eb861327f2f1edb9872f513650"
     },
     {
       "path": "code/plot_refinement.py",
-      "bytes": 4713,
-      "sha256": "8188f43ca90d1fbbe7dff2c34e6ca4f657074b4a3711e53cba8b9fd3583401da"
+      "bytes": 4729,
+      "sha256": "64eaf601eae34626fde567bb5d07ac408a109dddb2fb225f83e5438e5eee48c6"
     },
     {
       "path": "code/refine_threshold.py",
@@ -150,99 +146,119 @@
       "sha256": "291b82dd5c415fe86ec88668acc8e6ce0e7b2aed1b73181060dca2e452b3daf0"
     },
     {
-      "path": "gym_attack_curves.png",
+      "path": "docs/REPRODUCIBILITY.md",
+      "bytes": 11070,
+      "sha256": "605f3a1a783e0f6c56d65cd6b404aff7266c00dc41969e6f8e256612d58288c8"
+    },
+    {
+      "path": "docs/SKILL.md",
+      "bytes": 7665,
+      "sha256": "31dcbe34bbda0f51aeebe6923fbab964844bcb8c0be861c96b38aaed43f166b4"
+    },
+    {
+      "path": "paper/Adversarial-Gym.pdf",
+      "bytes": 936775,
+      "sha256": "d444182268849703ecd83b2d7abd9dfa80aaca061005f49d7eb2b66579c637d1"
+    },
+    {
+      "path": "paper/figures/gym_attack_curves.png",
       "bytes": 205450,
       "sha256": "daa9ae20908a91f31294b644e84d8d7be9a6593e29a9e1e340dfced675b70871"
     },
     {
-      "path": "gym_attack_curves.svg",
+      "path": "paper/figures/gym_attack_curves.svg",
       "bytes": 43540,
       "sha256": "9aba1c13dc13026c5946cbd178e676c615a3b444efadd6f49d41a679c66f047f"
     },
     {
-      "path": "gym_guard_decisions.png",
+      "path": "paper/figures/gym_guard_decisions.png",
       "bytes": 102030,
       "sha256": "fef38447fba98e4dd8b7c2c083a126ab4949ec8cedac0c73674c36d3bc0df801"
     },
     {
-      "path": "gym_guard_decisions.svg",
+      "path": "paper/figures/gym_guard_decisions.svg",
       "bytes": 23747,
       "sha256": "703c80ebee49b1df7b92ca218eaef2135ceaee3ef06858ee458ea70953120049"
     },
     {
-      "path": "gym_learning_trajectories.png",
+      "path": "paper/figures/gym_learning_trajectories.png",
       "bytes": 182262,
       "sha256": "e1007debdd2f2bfb0d51175f41f1e2573d242f36e5bae6f9667d6556d1a54cf9"
     },
     {
-      "path": "gym_learning_trajectories.svg",
+      "path": "paper/figures/gym_learning_trajectories.svg",
       "bytes": 38555,
       "sha256": "0feadb59834e185cc3ae96490a5e13138519a250896b08d826f175c70420813a"
     },
     {
-      "path": "gym_robustness_preservation.png",
+      "path": "paper/figures/gym_robustness_preservation.png",
       "bytes": 100634,
       "sha256": "7286061f03f35a626e6ff8a4cabc7199889ea259310b0a69a5218d3ded6d65d6"
     },
     {
-      "path": "gym_robustness_preservation.svg",
+      "path": "paper/figures/gym_robustness_preservation.svg",
       "bytes": 23182,
       "sha256": "8525d0e9c994e1f60a82e982f18a528584a74519e4e492f9149315482109dbc7"
     },
     {
-      "path": "gym_session_table.tex",
+      "path": "paper/figures/gym_session_table.tex",
       "bytes": 886,
       "sha256": "216ddb444b97dfe4fdaf2315ab2e6d567a8b5ffd0ccf33cc694505c6c56382d6"
     },
     {
-      "path": "gym_sessions.tex",
-      "bytes": 12474,
-      "sha256": "956803de36422eb5026a3572c264d62a08164cbf1dedbeec9acadd9fd259c42b"
-    },
-    {
-      "path": "just_strong_enough_budget.png",
+      "path": "paper/figures/just_strong_enough_budget.png",
       "bytes": 119290,
       "sha256": "e74f9e1aeb04c2ac9d63553673d4629b78f6314a4147308ed0bedda55a02973d"
     },
     {
-      "path": "just_strong_enough_budget.svg",
+      "path": "paper/figures/just_strong_enough_budget.svg",
       "bytes": 17622,
       "sha256": "83870f7f288857e6ac42bda9e457ae5cc4099b88ca40deaeceb3d01fe1ef448c"
     },
     {
-      "path": "main.tex",
-      "bytes": 26504,
-      "sha256": "fd319b4fc8cb994913a158cb0a7c3a5991e5817f916ad5b0a61e93f6a9586529"
-    },
-    {
-      "path": "pneumonia_regional_shap.png",
+      "path": "paper/figures/pneumonia_regional_shap.png",
       "bytes": 364300,
       "sha256": "579ed1f0f81447e3ddd68a31f4874bf43f36ac350e43f0bd0468166ed7dfb874"
     },
     {
-      "path": "references.bib",
-      "bytes": 13157,
-      "sha256": "65276a53d7ba4ea8f79a07c3ed807c6d12e1b98c165e926c7615c3a53e745a54"
-    },
-    {
-      "path": "refined_attack_thresholds.png",
+      "path": "paper/figures/refined_attack_thresholds.png",
       "bytes": 107720,
       "sha256": "0bf082d0c9ed0d8c62e9f3bd7137c58ac6eba123c6657f51983f8e8166ad0634"
     },
     {
-      "path": "refined_attack_thresholds.svg",
+      "path": "paper/figures/refined_attack_thresholds.svg",
       "bytes": 24269,
       "sha256": "16e46a152f30a21aa91c7b0f6f90dfb90f3361affed29a578b9d7db7d56e88b0"
     },
     {
-      "path": "related_work.tex",
+      "path": "paper/main.tex",
+      "bytes": 26539,
+      "sha256": "4724559f4c0e83fd6590403d1e12380213e3ee9f664a127563d433aedff51d9b"
+    },
+    {
+      "path": "paper/references.bib",
+      "bytes": 13157,
+      "sha256": "65276a53d7ba4ea8f79a07c3ed807c6d12e1b98c165e926c7615c3a53e745a54"
+    },
+    {
+      "path": "paper/report_style.tex",
+      "bytes": 2666,
+      "sha256": "01cfe43d4edb87440cf5dae09a9852e545f11fec0dff94b3f386783406470742"
+    },
+    {
+      "path": "paper/sections/gym_sessions.tex",
+      "bytes": 12514,
+      "sha256": "41343fd30de39fc0f08fa5b2da554ad0fb91daf9b555e541e193a1ad128d5986"
+    },
+    {
+      "path": "paper/sections/related_work.tex",
       "bytes": 2832,
       "sha256": "70bfa3b23c4ba8e715f54d6f7a71ffbc5e1564934db567955e8b10f531f30608"
     },
     {
-      "path": "report_style.tex",
-      "bytes": 2666,
-      "sha256": "01cfe43d4edb87440cf5dae09a9852e545f11fec0dff94b3f386783406470742"
+      "path": "paper/sections/threshold_refinement.tex",
+      "bytes": 3351,
+      "sha256": "76fdf8b573c449372993f0e9fe8e67c96c51ff59e10d91a741cb2f7b94c03fcd"
     },
     {
       "path": "requirements-evidence.txt",
@@ -603,11 +619,6 @@
       "path": "results/verification.json",
       "bytes": 3187,
       "sha256": "3e4beaccd76161ae9bcf9c8212101977c54c07be0d88bfc71a8ca77ffb6fcf0e"
-    },
-    {
-      "path": "threshold_refinement.tex",
-      "bytes": 3343,
-      "sha256": "40f556a2aa0963a72bc2b633d41434ae3f080c06d3117310cb66385698b73ec0"
     }
   ]
 }
