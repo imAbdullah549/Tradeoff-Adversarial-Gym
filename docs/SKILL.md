@@ -66,3 +66,10 @@ Keep [results/refinement](../results/refinement) separate: it is a retrospective
 - Large artifacts (checkpoints, feedback tensors) go in the GitHub Release, with SHA-256 checksums in `experiments/ARTIFACTS_SHA256.txt`.
 - Keep the method labels separate: Original Gym (unchanged reference), Smart Gym, Guard-Aware Smart Gym. Validation robustness is measured with different attacks across these methods, so compare them only on a common test.
 - After changes, run `python smart_gym/verify_experiments.py`, `python code/make_manifest.py` and `python code/verify_evidence.py`.
+
+## Multi-seed runner (`runner/`)
+
+- New experiments go through `runner/gym.py` (one run) and `runner/run_matrix.py` (the full matrix), never through edited copies of the archived scripts.
+- Keep `runner/gym.py` equivalent to the archived scripts at seed 42: after any change, run `python tests/equivalence.py all ...` and keep it passing. The smoke test runs in CI.
+- An experimental arm changes one factor relative to its comparison partner; add new arms to `ARMS` in `runner/run_matrix.py` with a stated role, and new planned comparisons to `COMPARISONS` in `runner/aggregate.py`.
+- Each results folder is tied to one code version (`matrix_plan.json` hashes); resuming with changed code is refused. Use a new results folder for new code.
