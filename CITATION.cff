@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "Trade-off Controlled Adversarial Gym for Binary Image Classification"
+type: software
+version: "0.1.0-draft"
+date-released: "2026-11-03"
+license: MIT
+authors:
+  - given-names: Abdullah
+    family-names: Wasim
+    affiliation: "Faculty of Information Technology, University of Jyväskylä"
+  - given-names: Bekir
+    family-names: Afsar
+    affiliation: "Faculty of Information Technology, University of Jyväskylä"
+  - given-names: Michael
+    family-names: Emmerich
+    affiliation: "Faculty of Information Technology, University of Jyväskylä"
+abstract: >-
+  An adversary acts as a coach by supplying fooling images with their original
+  true labels. Each session attacks original fitting images, augments the
+  defender's training pool with correctly labelled successful attacks, and
+  updates the defender. A controller selects the weakest evaluated budget
+  reaching 80% class-balanced attack success, and clean-performance guards
+  constrain loss relative to the original defender.
+keywords:
+  - adversarial training
+  - multiobjective optimization
+  - adversarial robustness
+  - binary image classification
+  - medical imaging
+  - PneumoniaMNIST

@@ -65,9 +65,19 @@
       "sha256": "d444182268849703ecd83b2d7abd9dfa80aaca061005f49d7eb2b66579c637d1"
     },
     {
+      "path": "CITATION.cff",
+      "bytes": 1258,
+      "sha256": "e5b5a769019cc65b1e7fabbf7a8b4c8b2192f98fc69c15898fa9742bb09bdfab"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1102,
+      "sha256": "da9fc6913dca5baa38ece29a0756087051ca4bcf1f53b0a653f960f26eaa990a"
+    },
+    {
       "path": "README.md",
-      "bytes": 4210,
-      "sha256": "c986b0eaf4044a39e9ee1c23aab87b98d123239c2ca4dee74b4c9f288d0df30a"
+      "bytes": 5450,
+      "sha256": "bdb03cd46cc31ce2e94c28f1516b01cf38c837bbbe9646ad55cccbecb75c7ec1"
     },
     {
       "path": "REPRODUCIBILITY.md",

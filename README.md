@@ -1,42 +1,78 @@
 # Trade-off Controlled Adversarial Gym for Binary Image Classification
 
 **Abdullah Wasim, Bekir Afsar, Michael Emmerich**
+Faculty of Information Technology, University of Jyväskylä
 
-This repository contains the [Technical Report (Draft)](Adversarial-Gym.pdf) in A4, 12-point article format, its LaTeX source, portable experiment scripts, and compact measured evidence. It complements [Explaining Adversarial Attacks in Binary Image Classification](https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks), part of the [AICCO project](https://github.com/emmerichmtm/AICCO/tree/main). Author details and the scientific draft remain subject to author review.
+[![Status](https://img.shields.io/badge/status-research%20draft-orange)](Adversarial-Gym.pdf)
+[![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.12-informational)](REPRODUCIBILITY.md)
+[![Evidence check](https://img.shields.io/badge/evidence%20check-3%2C900%2B%20checks-success)](#quick-start-cpu-no-data-needed)
 
-The adversary acts as a coach. Each session attacks **original clean fitting images**, retains examples that actually fool the current classifier, assigns their **original ground-truth labels**, and augments the defender's training collection. Previous attacks may be replayed during training, but are never the source of a new attack. A held-out control panel selects the weakest evaluated perturbation budget reaching 80% class-balanced attack success. Fixed clean-performance guards can reject an update and stop the run.
+> An adversary can act as a **coach**: it supplies images that fool the classifier, labelled with their **original true labels**, and the classifier learns from them, without being allowed to lose its original task.
 
-## Measured pilot
+📄 **Paper draft:** [Adversarial-Gym.pdf](Adversarial-Gym.pdf) · 🔁 **Reproduce:** [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
 
-Both classifiers were newly trained on the fitting partition of PneumoniaMNIST+128. These weights differ from the earlier frozen-defender application study.
+---
 
-| Defender | Accepted coaching sessions | Selected checkpoint | Mean test robust balanced accuracy |
-|---|---:|---|---:|
-| Compact CNN | 2 | D2 | 36.67% → **50.06%** |
-| ResNet-18 | 0 | D0 | 33.39% retained |
+## Overview
 
-The robust mean uses exactly four budgets `{0.5, 1, 2, 4}/255` on all 624 test instances. CNN D2 loses 0.86 percentage points of fitting clean balanced accuracy and 0.68 points of test clean balanced accuracy. It retains 824 correctly labelled coach examples, giving 4,593 augmented training examples. CNN session 3 and both ResNet updates failed the fixed guards and were rolled back. Five accepted sessions were targeted but not attained; rejected attempts are reported.
+Adversarial Gym is an iterative training loop with two separate controls:
 
-This is a single-seed PGD pilot. It does not establish superiority over other adversarial training methods, clinical validity, certified robustness, a globally minimal attack, or a population co-evolutionary equilibrium. The supplied dataset lacks patient identifiers; exact-pixel grouping is not a patient-disjointness guarantee. The test set had already been used in earlier exploratory work. The separate `results/refinement/` evidence is an **earlier retrospective test sweep on different frozen checkpoints**, not a Gym training trajectory.
+1. **How hard to attack — the 80% controller.** On a held-out control panel, the controller picks the *weakest evaluated* perturbation budget that reaches 80% class-balanced attack success. This is an explicit preference point on the attacker's budget–success trade-off curve.
+2. **How much original performance may be lost — clean-performance guards.** An update is accepted only if clean balanced accuracy stays within **1 point** on the original fitting set and **2 points** on validation, both measured against the *original* model. A failed update is rolled back and retried once at half strength; a second failure stops the run.
 
-## Contents
+In each session, the current defender is attacked on original clean fitting images. Only attacks that actually flip a correct prediction become feedback, always with the original ground-truth label. All accepted feedback is kept, and earlier attacks are replayed during training but never re-attacked.
 
-- [SKILL.md](SKILL.md): project-specific agent workflow and scientific invariants.
-- `main.tex`, `report_style.tex`, included `.tex` files, `references.bib`, and publication figures: manuscript source, with a draft title page and table of contents.
-- `code/`: training, attack refinement, verification, summary, download and plotting scripts.
-- `results/`: measured CSV/JSON evidence and compact logit arrays. Nested directories contain only one further level.
-- `MANIFEST.json`: hashes of the actual committed files, historical source provenance, and explicitly excluded regeneratable artifacts.
-- [REPRODUCIBILITY.md](REPRODUCIBILITY.md): CPU checks, GPU reruns, data download, plots and LaTeX build commands.
+<p align="center">
+  <img src="gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
+</p>
 
-The dataset archive, model checkpoints, raw feedback image tensors, virtual environments, and generated reruns are excluded. They can be regenerated using the supplied protocol. The original full-artifact audit passed 1,599 checks; its saved report is historical evidence. The compact verifier states its narrower scope and does not pretend to inspect omitted tensors or rerun training.
+## Key results (single-seed pilot, PneumoniaMNIST+ 128×128)
 
-## Quick inspection
+| Defender | Accepted sessions | Selected checkpoint | Mean test robust balanced accuracy | Clean test BA change |
+|---|---:|:---:|---:|---:|
+| Compact CNN | 2 | D2 | 36.67% → **50.06%** | −0.68 pp |
+| ResNet-18 | 0 | D0 | 33.39% (baseline retained) | — |
 
-From this folder, in Python 3.12:
+- The robust mean uses the fixed budgets `{0.5, 1, 2, 4}/255` on all 624 test images.
+- For the CNN, the controller's chosen budget rose from **2.25/255 → 3.25/255 → 3.75/255** as the defender improved, an automatic curriculum.
+- CNN session 3 and both ResNet-18 attempts failed the guards and were rolled back. All rejected attempts are reported, not hidden.
+
+**Scope.** This is a one-seed PGD pilot. It does not establish superiority over other adversarial-training methods, clinical validity, certified robustness, a globally minimal attack, or a co-evolutionary equilibrium. The dataset has no patient identifiers, so exact-pixel grouping does not guarantee patient-disjoint splits, and the test set was used in earlier exploratory work. The `results/refinement/` evidence is an earlier retrospective test sweep on different frozen checkpoints, not a Gym training run.
+
+## Quick start (CPU, no data needed)
+
+With Python 3.12:
 
 ```sh
 python -m pip install -r requirements-evidence.txt
 python code/verify_evidence.py
 ```
 
-This checks the committed scores, logit-derived metrics, guards, source-label provenance, historical threshold results, and file hashes without downloading images or using a GPU. The shared model/PGD implementation is included as `code/run_study.py`. It is a byte-identical copy of the companion paper's script (line endings normalized for Git), so this repository runs on its own.
+This reconciles every committed score, logit-derived metric, guard decision, feedback-label provenance record and file hash, without downloading images or using a GPU. Full GPU reruns, data download, figure regeneration and the LaTeX build are described in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `main.tex`, `*.tex`, `references.bib`, `*.png`/`*.svg` | Manuscript source and publication figures |
+| `Adversarial-Gym.pdf` | Compiled technical report (draft) |
+| `code/` | Gym runner, shared model/PGD code (`run_study.py`), verifiers, plotting and download scripts |
+| `results/` | Measured CSV/JSON evidence and compact logit arrays |
+| `MANIFEST.json` | SHA-256 hashes of committed files and provenance notes |
+| `REPRODUCIBILITY.md` | Step-by-step reproduction guide |
+| `SKILL.md` | Project workflow and scientific invariants for AI-assisted maintenance |
+
+Excluded and regenerable: the dataset archive, model checkpoints, raw feedback tensors, virtual environments and reruns.
+
+## Related work in the AICCO programme
+
+This project is part of **AICCO** (Adversarial Image Classification Co-Evolutionary Optimizer), which frames adversarial robustness as a multi-objective, co-evolutionary problem. The Gym is a working single-attacker, single-defender instance of that idea. The companion project, *Explaining Adversarial Attacks in Binary Image Classification*, studies frozen defenders, strength–success fronts and regional SHAP explanations. `code/run_study.py` is a byte-identical copy of its shared model/PGD script, so this repository runs on its own.
+
+## Citation
+
+If you use this work, please cite it as described in [CITATION.cff](CITATION.cff) (GitHub's **"Cite this repository"** button).
+
+## License
+
+Code is released under the [MIT License](LICENSE). The PneumoniaMNIST+ dataset is not included and remains under its own license from the MedMNIST authors. The manuscript text and figures are a research draft by the authors.
