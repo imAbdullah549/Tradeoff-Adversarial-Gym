@@ -57,6 +57,10 @@ Two extensions were developed and run on the CSC Roihu supercomputer (NVIDIA GH2
 
 These are single-seed results. The comparisons are confounded (sessions, feedback volume, optimizer steps, attack type), and the robustness gain is concentrated in the Pneumonia class. Read the run registry, provenance notes and limitations in [experiments/README.md](experiments/README.md) before citing them. The same code re-run on Roihu reaches 1 accepted CNN session instead of the 2 recorded above, because a guard decision flips by 0.07 points across hardware ([details](experiments/README.md#reproducibility-across-platforms)).
 
+### Next: multi-seed experiments
+
+The single-seed results above are being repeated as a controlled multi-seed study with [`runner/`](runner/README.md): seven arms that each change one factor (attack type, class-aware controller, extra retries, fixed small updates, clean-feedback control), two models, five seeds, and a stronger common test with per-image results. At seed 42 the runner reproduces the archived scripts exactly; see [tests/README.md](tests/README.md).
+
 ## Quick start (CPU, no data needed)
 
 With Python 3.12:
@@ -94,6 +98,8 @@ If you have `make`, the common tasks are one command each:
 ├── code/                     Gym runner, shared model/PGD code, verifiers, plotting, download
 ├── results/                  Recorded evidence of the original pilot: CSV/JSON summaries and compact logit arrays
 ├── smart_gym/                Smart and Guard-Aware extensions: executed code (byte-identical), verifier, launcher
+├── runner/                   Multi-seed experiment runner, strong common test, cross-seed summary
+├── tests/                    Equivalence test (runner = archived scripts) and end-to-end smoke test (CPU)
 ├── experiments/              Every CSC Roihu run: results, logits, logs, provenance; run registry in its README
 ├── docs/
 │   ├── REPRODUCIBILITY.md    Full reproduction guide (CPU checks, GPU reruns, figures, LaTeX)

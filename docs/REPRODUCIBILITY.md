@@ -111,3 +111,16 @@ python smart_gym/reproduce_common_eval.py compare_guardD5_common_apgd --data .re
 ```
 
 Their GPU stack is pinned separately in [`smart_gym/requirements-roihu.txt`](../smart_gym/requirements-roihu.txt). Results are bit-identical only on the recorded platform (GH200, PyTorch 2.13.0+cu130).
+
+## 8. Multi-seed experiments
+
+New experiments use [`runner/`](../runner/README.md), which runs every experimental arm × model × seed (several in parallel on one GPU, resumable), evaluates the selected checkpoints with a stronger common test that saves per-image results, and summarises across seeds with paired comparisons. Step-by-step instructions for CSC Roihu are in the runner README. Two CPU tests guard the code:
+
+```sh
+python -m pip install -r tests/requirements-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+python tests/smoke.py --work .reproduction/smoke                       # whole pipeline on synthetic data
+python tests/make_synthetic_data.py --out .reproduction/synthetic.npz
+python tests/equivalence.py all --data .reproduction/synthetic.npz --work .reproduction/equivalence   # runner == archived scripts
+```
+
+The smoke test also runs on GitHub whenever runner, test or model code changes.

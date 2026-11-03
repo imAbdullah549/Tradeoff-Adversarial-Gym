@@ -1,0 +1,9 @@
+# CPU-only stack for tests/smoke.py and tests/equivalence.py (no GPU needed).
+# Install PyTorch from the CPU index:
+#   python -m pip install -r tests/requirements-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+numpy
+scipy
+scikit-learn
+autoattack @ git+https://github.com/fra31/auto-attack.git@a39220048b3c9f2cca9a4d3a54604793c68eca7e

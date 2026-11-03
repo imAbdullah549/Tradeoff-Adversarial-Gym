@@ -1,0 +1,41 @@
+name: Pipeline smoke test
+
+on:
+  push:
+    paths: ["runner/**", "tests/**", "code/run_gym.py", "code/run_study.py", "smart_gym/code/**", ".github/workflows/smoke.yml"]
+  pull_request:
+    paths: ["runner/**", "tests/**", "code/run_gym.py", "code/run_study.py", "smart_gym/code/**", ".github/workflows/smoke.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Multi-seed pipeline end to end on synthetic data (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements-cpu.txt
+
+      - name: Install CPU stack
+        run: python -m pip install -r tests/requirements-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+      - name: Train, evaluate and summarise two arms x two seeds (smoke settings)
+        run: python tests/smoke.py --work /tmp/smoke --arms classaware_guard classaware_small --seeds 42 1 --jobs 2
+
+      - name: Keep the smoke outputs for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-outputs
+          path: |
+            /tmp/smoke/matrix/summary
+            /tmp/smoke/matrix/logs
+          if-no-files-found: ignore
