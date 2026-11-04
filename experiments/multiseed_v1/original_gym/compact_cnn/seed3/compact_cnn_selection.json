@@ -1,0 +1,73 @@
+{
+  "accepted_sessions": 1,
+  "attempts": 4,
+  "stop_reason": "clean-performance guard failed all allowed defender-update attempts",
+  "selected_session": 1,
+  "selection": "maximum mean full-validation robust BA over the nonzero validation grid; ties clean validation BA, then earlier; D0 included",
+  "baseline_metrics": {
+    "T": {
+      "accuracy": 0.9808967895993632,
+      "balanced_accuracy": 0.982762625061744,
+      "auroc": 0.9981228315944374,
+      "confusion_matrix": [
+        [
+          958,
+          13
+        ],
+        [
+          59,
+          2739
+        ]
+      ],
+      "n": 3769
+    },
+    "P": {
+      "accuracy": 0.9659211927582535,
+      "balanced_accuracy": 0.9703153824322406,
+      "auroc": 0.9969490563360295,
+      "confusion_matrix": [
+        [
+          238,
+          5
+        ],
+        [
+          27,
+          669
+        ]
+      ],
+      "n": 939
+    },
+    "original_train": {
+      "accuracy": 0.9779099405267629,
+      "balanced_accuracy": 0.9802796792618836,
+      "auroc": 0.9979010853154714,
+      "confusion_matrix": [
+        [
+          1196,
+          18
+        ],
+        [
+          86,
+          3408
+        ]
+      ],
+      "n": 4708
+    },
+    "V": {
+      "accuracy": 0.9748062015503876,
+      "balanced_accuracy": 0.9781568970545349,
+      "auroc": 0.9968892777291728,
+      "confusion_matrix": [
+        [
+          133,
+          2
+        ],
+        [
+          11,
+          370
+        ]
+      ],
+      "n": 516
+    }
+  }
+}

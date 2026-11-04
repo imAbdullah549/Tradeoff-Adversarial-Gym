@@ -1,0 +1,91 @@
+{
+  "arm": "original_gym",
+  "model": "compact_cnn",
+  "seed": 4,
+  "controller": "pgd80",
+  "attack": "pgd",
+  "schedule": "original",
+  "schedule_attempts": [
+    [
+      1,
+      40,
+      0.0001
+    ],
+    [
+      2,
+      20,
+      5e-05
+    ]
+  ],
+  "retries_from_session": 1,
+  "feedback": "adversarial",
+  "max_sessions": 5,
+  "apgd_steps": 40,
+  "seed_stride": 100000000,
+  "smoke_test": false,
+  "baseline_epochs": 10,
+  "split": "Original Gym fixed split (code/run_gym.py prep_split, split seed 42) for every training seed",
+  "guards": "fitting BA drop <= 1 point and validation BA drop <= 2 points, both versus D0",
+  "test_set": "never read during training",
+  "script_sha256": {
+    "runner/gym.py": "8f8d9fc12b521edb6214779dfc1c1216102a915899cebdb45b957023757be662",
+    "code/run_gym.py": "70163f54954dcbd8c76d0ec5affb5eb34dc16167adb80648dae28a914619cadc",
+    "run_study.py": "2cd5598ece27b7a3ffbede2ce7f681e68e46d092ff1c29a4252fc3922bcb40bf",
+    "dataset": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b"
+  },
+  "git": {
+    "commit": "66effdfbc05fc0eac470cfe47e4c5a613963e5f3",
+    "uncommitted_changes": false
+  },
+  "command": [
+    "/scratch/project_2021781/adversarial-gym-research/gym-repo/runner/gym.py",
+    "--model",
+    "compact_cnn",
+    "--seed",
+    "4",
+    "--arm",
+    "original_gym",
+    "--controller",
+    "pgd80",
+    "--attack",
+    "pgd",
+    "--schedule",
+    "original",
+    "--feedback",
+    "adversarial",
+    "--max-sessions",
+    "5",
+    "--data",
+    "/scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Adversarial-Gym/.reproduction/data/pneumoniamnist_128.npz",
+    "--out",
+    "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/original_gym/compact_cnn/seed4",
+    "--device",
+    "cuda"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-5.14.0-687.61.1.1.el9_8.aarch64+64k-aarch64-with-glibc2.34",
+    "torch": "2.13.0+cu130",
+    "numpy": "2.5.2",
+    "device": "cuda",
+    "gpu": "NVIDIA GH200 120GB"
+  },
+  "timing": {
+    "baseline_seconds": 18.015815995982848,
+    "sessions": [
+      {
+        "session": 1,
+        "seconds": 109.50574317201972,
+        "accepted": true
+      },
+      {
+        "session": 2,
+        "seconds": 101.9542984010186,
+        "accepted": false
+      }
+    ],
+    "model_seconds": 266.25891005198355,
+    "total_seconds": 266.26742703598575,
+    "peak_gpu_memory_bytes": 788964864
+  }
+}

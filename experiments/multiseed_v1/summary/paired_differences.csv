@@ -1,0 +1,227 @@
+comparison,arm,versus,model,metric,n_seeds,mean_difference,ci95_low,ci95_high,seeds_arm_higher,seeds_equal,seeds_arm_lower
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,compact_cnn,accepted_sessions,5,0.0,0.0,0.0,0,5,0
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,compact_cnn,accepted_optimizer_steps,5,0.0,0.0,0.0,0,5,0
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,compact_cnn,clean_test_BA,5,0.001025641025641022,0.00042735042735042583,0.001623931623931618,4,1,0
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,compact_cnn,robust_test_BA,5,0.0007692307692307554,-0.00036324786324786195,0.002329059829059821,3,0,2
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,compact_cnn,worst_class_robust_2,5,0.00427350427350427,0.0,0.012820512820512808,1,4,0
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,compact_cnn,normal_robust_2,5,0.00427350427350427,0.0,0.012820512820512808,1,4,0
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,compact_cnn,pneumonia_robust_2,5,-0.00410256410256411,-0.01025641025641023,0.002051282051282022,1,0,4
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,compact_cnn,run_minutes,5,1.603941824376816,0.6156553988569068,2.3492817669600483,4,0,1
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,resnet18,accepted_sessions,5,0.2,0.0,0.6,1,4,0
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,resnet18,accepted_optimizer_steps,5,4.0,0.0,12.0,1,4,0
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,resnet18,clean_test_BA,5,0.010683760683760691,-0.0022222222222222144,0.03170940170940173,2,2,1
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,resnet18,robust_test_BA,5,0.03739316239316237,-0.0012606837606837674,0.11275641025641021,2,2,1
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,resnet18,worst_class_robust_2,5,0.04957264957264958,-0.005982905982905973,0.15555555555555553,1,2,2
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,resnet18,normal_robust_2,5,0.04957264957264958,-0.005982905982905973,0.15555555555555553,1,2,2
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,resnet18,pneumonia_robust_2,5,0.12974358974358974,0.0,0.3851282051282051,2,3,0
+PGD -> APGD-CE attacks (plain 80% controller),apgd80,original_gym,resnet18,run_minutes,5,0.6717641647267738,-0.483222650849881,2.1500960223001306,3,0,2
+class-aware controller rule,classaware,apgd80,compact_cnn,accepted_sessions,5,0.0,0.0,0.0,0,5,0
+class-aware controller rule,classaware,apgd80,compact_cnn,accepted_optimizer_steps,5,0.0,0.0,0.0,0,5,0
+class-aware controller rule,classaware,apgd80,compact_cnn,clean_test_BA,5,-0.0033333333333333214,-0.00743589743589741,0.0,0,3,2
+class-aware controller rule,classaware,apgd80,compact_cnn,robust_test_BA,5,-0.00032051282051280826,-0.0010683760683760431,0.00042735042735043695,1,2,2
+class-aware controller rule,classaware,apgd80,compact_cnn,worst_class_robust_2,5,-0.009401709401709393,-0.016239316239316227,-0.0025641025641025606,0,2,3
+class-aware controller rule,classaware,apgd80,compact_cnn,normal_robust_2,5,-0.009401709401709393,-0.016239316239316227,-0.0025641025641025606,0,2,3
+class-aware controller rule,classaware,apgd80,compact_cnn,pneumonia_robust_2,5,0.011282051282051276,0.001538461538461533,0.024102564102564096,3,2,0
+class-aware controller rule,classaware,apgd80,compact_cnn,run_minutes,5,-0.26850689838339675,-0.853183010883513,0.38231911919661776,2,0,3
+class-aware controller rule,classaware,apgd80,resnet18,accepted_sessions,5,0.0,0.0,0.0,0,5,0
+class-aware controller rule,classaware,apgd80,resnet18,accepted_optimizer_steps,5,0.0,0.0,0.0,0,5,0
+class-aware controller rule,classaware,apgd80,resnet18,clean_test_BA,5,0.001025641025641022,0.0,0.003076923076923066,1,4,0
+class-aware controller rule,classaware,apgd80,resnet18,robust_test_BA,5,-0.0010683760683760646,-0.0032051282051281937,0.0,0,4,1
+class-aware controller rule,classaware,apgd80,resnet18,worst_class_robust_2,5,-0.0008547008547008627,-0.0025641025641025884,0.0,0,4,1
+class-aware controller rule,classaware,apgd80,resnet18,normal_robust_2,5,-0.0008547008547008627,-0.0025641025641025884,0.0,0,4,1
+class-aware controller rule,classaware,apgd80,resnet18,pneumonia_robust_2,5,-0.005641025641025643,-0.01692307692307693,0.0,0,4,1
+class-aware controller rule,classaware,apgd80,resnet18,run_minutes,5,2.2881118962833233,1.724485466196493,2.7885982332133192,5,0,0
+extra cautious retries,classaware_guard,classaware,compact_cnn,accepted_sessions,5,2.2,1.4,3.2,5,0,0
+extra cautious retries,classaware_guard,classaware,compact_cnn,accepted_optimizer_steps,5,17.0,10.0,27.0,5,0,0
+extra cautious retries,classaware_guard,classaware,compact_cnn,clean_test_BA,5,-0.00794871794871801,-0.014444444444444504,-0.002051282051282066,1,0,4
+extra cautious retries,classaware_guard,classaware,compact_cnn,robust_test_BA,5,0.019850427350427368,0.01064102564102568,0.029059829059829057,5,0,0
+extra cautious retries,classaware_guard,classaware,compact_cnn,worst_class_robust_2,5,0.02478632478632478,0.004273504273504272,0.04529914529914529,3,2,0
+extra cautious retries,classaware_guard,classaware,compact_cnn,normal_robust_2,5,0.02478632478632478,0.004273504273504272,0.04529914529914529,3,2,0
+extra cautious retries,classaware_guard,classaware,compact_cnn,pneumonia_robust_2,5,0.08153846153846153,0.06564102564102564,0.09897435897435897,5,0,0
+extra cautious retries,classaware_guard,classaware,compact_cnn,run_minutes,5,7.876404626493458,5.681561376296838,9.777262934256772,5,0,0
+extra cautious retries,classaware_guard,classaware,resnet18,accepted_sessions,5,3.8,2.8,4.8,5,0,0
+extra cautious retries,classaware_guard,classaware,resnet18,accepted_optimizer_steps,5,33.0,22.0,44.0,5,0,0
+extra cautious retries,classaware_guard,classaware,resnet18,clean_test_BA,5,-0.03675213675213675,-0.06316239316239317,-0.01034188034188035,1,0,4
+extra cautious retries,classaware_guard,classaware,resnet18,robust_test_BA,5,0.1376068376068376,0.06297008547008544,0.21542735042735042,5,0,0
+extra cautious retries,classaware_guard,classaware,resnet18,worst_class_robust_2,5,0.09914529914529914,-0.02222222222222222,0.22905982905982905,3,1,1
+extra cautious retries,classaware_guard,classaware,resnet18,normal_robust_2,5,0.09914529914529914,-0.02222222222222222,0.22905982905982905,3,1,1
+extra cautious retries,classaware_guard,classaware,resnet18,pneumonia_robust_2,5,0.40820512820512816,0.17589743589743592,0.6712820512820513,5,0,0
+extra cautious retries,classaware_guard,classaware,resnet18,run_minutes,5,35.53788272788661,30.1605290985965,38.55843144138004,5,0,0
+retries vs fixed small steps,classaware_guard,classaware_small,compact_cnn,accepted_sessions,5,-1.6,-2.0,-0.8,0,1,4
+retries vs fixed small steps,classaware_guard,classaware_small,compact_cnn,accepted_optimizer_steps,5,-11.0,-18.0,-3.0,1,0,4
+retries vs fixed small steps,classaware_guard,classaware_small,compact_cnn,clean_test_BA,5,0.01846153846153851,0.00837606837606839,0.026752136752136814,4,1,0
+retries vs fixed small steps,classaware_guard,classaware_small,compact_cnn,robust_test_BA,5,0.004551282051282057,-0.0076282051282051235,0.016730769230769237,3,0,2
+retries vs fixed small steps,classaware_guard,classaware_small,compact_cnn,worst_class_robust_2,5,0.02393162393162393,0.009401709401709401,0.036752136752136746,4,1,0
+retries vs fixed small steps,classaware_guard,classaware_small,compact_cnn,normal_robust_2,5,0.02393162393162393,0.009401709401709401,0.036752136752136746,4,1,0
+retries vs fixed small steps,classaware_guard,classaware_small,compact_cnn,pneumonia_robust_2,5,-0.01692307692307692,-0.04820512820512819,0.017435897435897407,1,0,4
+retries vs fixed small steps,classaware_guard,classaware_small,compact_cnn,run_minutes,5,0.5759730835800291,-1.8205104326966108,2.563928793503534,3,0,2
+retries vs fixed small steps,classaware_guard,classaware_small,resnet18,accepted_sessions,5,0.4,-0.4,1.4,2,2,1
+retries vs fixed small steps,classaware_guard,classaware_small,resnet18,accepted_optimizer_steps,5,5.0,-1.0,11.0,3,1,1
+retries vs fixed small steps,classaware_guard,classaware_small,resnet18,clean_test_BA,5,-0.010000000000000009,-0.017008547008546947,-0.0034188034188034288,1,0,4
+retries vs fixed small steps,classaware_guard,classaware_small,resnet18,robust_test_BA,5,0.0216880341880342,0.015363247863247853,0.027371794871794884,5,0,0
+retries vs fixed small steps,classaware_guard,classaware_small,resnet18,worst_class_robust_2,5,0.016239316239316227,0.00512820512820511,0.03162393162393162,4,1,0
+retries vs fixed small steps,classaware_guard,classaware_small,resnet18,normal_robust_2,5,0.016239316239316227,0.00512820512820511,0.02991452991452992,4,1,0
+retries vs fixed small steps,classaware_guard,classaware_small,resnet18,pneumonia_robust_2,5,0.023076923076923106,0.015897435897435953,0.03025641025641026,5,0,0
+retries vs fixed small steps,classaware_guard,classaware_small,resnet18,run_minutes,5,22.444169986909934,19.049438182543287,25.158810965170076,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,compact_cnn,accepted_sessions,5,-1.8,-2.6,-0.8,0,1,4
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,compact_cnn,accepted_optimizer_steps,5,-163.0,-170.0,-153.0,0,0,5
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,compact_cnn,clean_test_BA,5,0.013589743589743564,-0.003076923076923155,0.03299145299145301,3,0,2
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,compact_cnn,robust_test_BA,5,0.09782051282051285,0.08888888888888892,0.11025641025641031,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,compact_cnn,worst_class_robust_2,5,0.12393162393162394,0.09829059829059829,0.14957264957264954,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,compact_cnn,normal_robust_2,5,0.12393162393162394,0.09829059829059829,0.14957264957264954,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,compact_cnn,pneumonia_robust_2,5,0.30769230769230765,0.257948717948718,0.3748717948717949,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,compact_cnn,run_minutes,5,4.11676670616677,1.7316080290035458,6.472554179726771,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,resnet18,accepted_sessions,5,-0.6,-1.4,0.0,0,3,2
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,resnet18,accepted_optimizer_steps,5,-155.0,-160.0,-151.0,0,0,5
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,resnet18,clean_test_BA,5,-0.018803418803418803,-0.047521367521367576,0.0053846153846154095,1,0,4
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,resnet18,robust_test_BA,5,0.24333333333333326,0.23376068376068374,0.2522863247863248,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,resnet18,worst_class_robust_2,5,0.26273504273504267,0.24905982905982907,0.27692307692307694,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,resnet18,normal_robust_2,5,0.25213675213675213,0.22564102564102564,0.27692307692307694,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,resnet18,pneumonia_robust_2,5,0.7456410256410256,0.6328205128205129,0.8338461538461539,5,0,0
+adversarial vs clean feedback (same steps),classaware_guard,classaware_guard_clean,resnet18,run_minutes,5,31.90785537270334,29.578305958990047,34.439070039753474,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,compact_cnn,accepted_sessions,5,2.2,1.4,3.2,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,compact_cnn,accepted_optimizer_steps,5,17.0,10.0,27.0,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,compact_cnn,clean_test_BA,5,-0.00914529914529918,-0.01658119658119661,-0.0029059829059829177,0,0,5
+extra retries with the plain controller,apgd80_guard,apgd80,compact_cnn,robust_test_BA,5,0.018995726495726516,0.009914529914529934,0.0280769230769231,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,compact_cnn,worst_class_robust_2,5,0.0170940170940171,-0.0017094017094017033,0.0358974358974359,3,1,1
+extra retries with the plain controller,apgd80_guard,apgd80,compact_cnn,normal_robust_2,5,0.0170940170940171,-0.0017094017094017033,0.03504273504273504,3,1,1
+extra retries with the plain controller,apgd80_guard,apgd80,compact_cnn,pneumonia_robust_2,5,0.08358974358974357,0.056923076923076896,0.11538461538461538,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,compact_cnn,run_minutes,5,8.628221443596606,6.619311498993193,10.963912024959864,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,resnet18,accepted_sessions,5,3.6,2.4,4.8,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,resnet18,accepted_optimizer_steps,5,33.0,20.0,46.0,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,resnet18,clean_test_BA,5,-0.035726495726495756,-0.05760683760683762,-0.012991452991453012,0,0,5
+extra retries with the plain controller,apgd80_guard,apgd80,resnet18,robust_test_BA,5,0.13809829059829062,0.05989316239316241,0.2163034188034188,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,resnet18,worst_class_robust_2,5,0.09572649572649572,-0.0247863247863248,0.22393162393162394,3,0,2
+extra retries with the plain controller,apgd80_guard,apgd80,resnet18,normal_robust_2,5,0.09572649572649572,-0.0247863247863248,0.22393162393162394,3,0,2
+extra retries with the plain controller,apgd80_guard,apgd80,resnet18,pneumonia_robust_2,5,0.4046153846153846,0.15948717948717947,0.665128205128205,5,0,0
+extra retries with the plain controller,apgd80_guard,apgd80,resnet18,run_minutes,5,31.948974984286565,25.024071508329946,38.87387846024318,5,0,0
+class-aware rule with retries,classaware_guard,apgd80_guard,compact_cnn,accepted_sessions,5,0.0,0.0,0.0,0,5,0
+class-aware rule with retries,classaware_guard,apgd80_guard,compact_cnn,accepted_optimizer_steps,5,0.0,0.0,0.0,0,5,0
+class-aware rule with retries,classaware_guard,apgd80_guard,compact_cnn,clean_test_BA,5,-0.0021367521367521513,-0.0038461538461538546,-0.00042735042735044806,0,2,3
+class-aware rule with retries,classaware_guard,apgd80_guard,compact_cnn,robust_test_BA,5,0.0005341880341880433,-0.00012820512820512774,0.001666666666666694,2,1,2
+class-aware rule with retries,classaware_guard,apgd80_guard,compact_cnn,worst_class_robust_2,5,-0.0017094017094017116,-0.0051282051282051325,0.001709401709401709,1,2,2
+class-aware rule with retries,classaware_guard,apgd80_guard,compact_cnn,normal_robust_2,5,-0.0017094017094017116,-0.0051282051282051325,0.001709401709401709,1,2,2
+class-aware rule with retries,classaware_guard,apgd80_guard,compact_cnn,pneumonia_robust_2,5,0.009230769230769242,0.000512820512820511,0.017948717948717975,3,1,1
+class-aware rule with retries,classaware_guard,apgd80_guard,compact_cnn,run_minutes,5,-1.0203237154865445,-2.8308388035065337,0.7901913725334448,2,0,3
+class-aware rule with retries,classaware_guard,apgd80_guard,resnet18,accepted_sessions,5,0.2,0.0,0.6,1,4,0
+class-aware rule with retries,classaware_guard,apgd80_guard,resnet18,accepted_optimizer_steps,5,0.0,-3.0,3.0,1,3,1
+class-aware rule with retries,classaware_guard,apgd80_guard,resnet18,clean_test_BA,5,2.2204460492503132e-17,-0.005726495726495706,0.006923076923076943,2,0,3
+class-aware rule with retries,classaware_guard,apgd80_guard,resnet18,robust_test_BA,5,-0.0015598290598290987,-0.009893162393162425,0.004658119658119642,3,0,2
+class-aware rule with retries,classaware_guard,apgd80_guard,resnet18,worst_class_robust_2,5,0.002564102564102555,-0.0025641025641025884,0.007692307692307698,3,0,2
+class-aware rule with retries,classaware_guard,apgd80_guard,resnet18,normal_robust_2,5,0.002564102564102555,-0.0025641025641025884,0.007692307692307698,3,0,2
+class-aware rule with retries,classaware_guard,apgd80_guard,resnet18,pneumonia_robust_2,5,-0.002051282051282022,-0.021025641025640994,0.009743589743589753,4,0,1
+class-aware rule with retries,classaware_guard,apgd80_guard,resnet18,run_minutes,5,5.877019639883366,0.9603243969700032,12.68164193837011,5,0,0
+fixed small steps,classaware_small,classaware,compact_cnn,accepted_sessions,5,3.8,3.4,4.0,5,0,0
+fixed small steps,classaware_small,classaware,compact_cnn,accepted_optimizer_steps,5,28.0,24.0,30.0,5,0,0
+fixed small steps,classaware_small,classaware,compact_cnn,clean_test_BA,5,-0.026410256410256516,-0.03418803418803425,-0.01863247863247879,0,0,5
+fixed small steps,classaware_small,classaware,compact_cnn,robust_test_BA,5,0.015299145299145311,0.008098290598290614,0.021303418803418805,5,0,0
+fixed small steps,classaware_small,classaware,compact_cnn,worst_class_robust_2,5,0.0008547008547008517,-0.00854700854700855,0.010256410256410253,2,1,2
+fixed small steps,classaware_small,classaware,compact_cnn,normal_robust_2,5,0.0008547008547008517,-0.00854700854700855,0.010256410256410253,2,1,2
+fixed small steps,classaware_small,classaware,compact_cnn,pneumonia_robust_2,5,0.09846153846153846,0.07384615384615385,0.12307692307692306,5,0,0
+fixed small steps,classaware_small,classaware,compact_cnn,run_minutes,5,7.300431542913429,6.981006332850084,7.619856752976776,5,0,0
+fixed small steps,classaware_small,classaware,resnet18,accepted_sessions,5,3.4,3.0,3.8,5,0,0
+fixed small steps,classaware_small,classaware,resnet18,accepted_optimizer_steps,5,28.0,22.0,34.0,5,0,0
+fixed small steps,classaware_small,classaware,resnet18,clean_test_BA,5,-0.026752136752136745,-0.046923076923076915,-0.0062393162393162395,2,0,3
+fixed small steps,classaware_small,classaware,resnet18,robust_test_BA,5,0.11591880341880338,0.042286324786324755,0.19108974358974357,5,0,0
+fixed small steps,classaware_small,classaware,resnet18,worst_class_robust_2,5,0.08290598290598292,-0.04102564102564101,0.2076923076923077,2,1,2
+fixed small steps,classaware_small,classaware,resnet18,normal_robust_2,5,0.08290598290598292,-0.04102564102564101,0.2076923076923077,2,1,2
+fixed small steps,classaware_small,classaware,resnet18,pneumonia_robust_2,5,0.3851282051282051,0.15641025641025638,0.643076923076923,5,0,0
+fixed small steps,classaware_small,classaware,resnet18,run_minutes,5,13.093712740976674,10.149977915676525,16.028642131560098,5,0,0
+Gym training vs untrained D0,apgd80,baseline_D0,compact_cnn,accepted_sessions,5,1.0,1.0,1.0,5,0,0
+Gym training vs untrained D0,apgd80,baseline_D0,compact_cnn,accepted_optimizer_steps,5,20.0,20.0,20.0,5,0,0
+Gym training vs untrained D0,apgd80,baseline_D0,compact_cnn,clean_test_BA,5,0.026495726495726513,0.005128205128205154,0.04555555555555555,4,0,1
+Gym training vs untrained D0,apgd80,baseline_D0,compact_cnn,robust_test_BA,5,0.09149572649572647,0.08508547008547003,0.09873931623931625,5,0,0
+Gym training vs untrained D0,apgd80,baseline_D0,compact_cnn,worst_class_robust_2,5,0.11880341880341878,0.0905982905982906,0.15213675213675215,5,0,0
+Gym training vs untrained D0,apgd80,baseline_D0,compact_cnn,normal_robust_2,5,0.11880341880341878,0.0905982905982906,0.15470085470085468,5,0,0
+Gym training vs untrained D0,apgd80,baseline_D0,compact_cnn,pneumonia_robust_2,5,0.2641025641025641,0.2246153846153846,0.30358974358974355,5,0,0
+Gym training vs untrained D0,apgd80,baseline_D0,resnet18,accepted_sessions,5,0.6,0.2,1.0,3,2,0
+Gym training vs untrained D0,apgd80,baseline_D0,resnet18,accepted_optimizer_steps,5,12.0,4.0,20.0,3,2,0
+Gym training vs untrained D0,apgd80,baseline_D0,resnet18,clean_test_BA,5,0.022905982905982912,0.000512820512820511,0.04615384615384617,3,2,0
+Gym training vs untrained D0,apgd80,baseline_D0,resnet18,robust_test_BA,5,0.11739316239316237,0.03758547008547007,0.19720085470085466,3,2,0
+Gym training vs untrained D0,apgd80,baseline_D0,resnet18,worst_class_robust_2,5,0.16444444444444445,0.04957264957264957,0.2793162393162393,3,2,0
+Gym training vs untrained D0,apgd80,baseline_D0,resnet18,normal_robust_2,5,0.15384615384615383,0.04957264957264957,0.25811965811965815,3,2,0
+Gym training vs untrained D0,apgd80,baseline_D0,resnet18,pneumonia_robust_2,5,0.3994871794871795,0.12717948717948718,0.6717948717948719,3,2,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,compact_cnn,accepted_sessions,5,3.2,2.4,4.2,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,compact_cnn,accepted_optimizer_steps,5,37.0,30.0,47.0,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,compact_cnn,clean_test_BA,5,0.017350427350427335,-0.009059829059829072,0.04076923076923076,4,0,1
+Gym training vs untrained D0,apgd80_guard,baseline_D0,compact_cnn,robust_test_BA,5,0.11049145299145299,0.09878205128205125,0.12123931623931625,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,compact_cnn,worst_class_robust_2,5,0.13589743589743591,0.11025641025641027,0.16153846153846155,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,compact_cnn,normal_robust_2,5,0.13589743589743591,0.11025641025641027,0.16153846153846152,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,compact_cnn,pneumonia_robust_2,5,0.3476923076923077,0.2825641025641026,0.4174358974358975,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,resnet18,accepted_sessions,5,4.2,3.4,5.0,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,resnet18,accepted_optimizer_steps,5,45.0,39.0,50.0,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,resnet18,clean_test_BA,5,-0.012820512820512841,-0.04059829059829061,0.005213675213675195,2,0,3
+Gym training vs untrained D0,apgd80_guard,baseline_D0,resnet18,robust_test_BA,5,0.255491452991453,0.24482905982905984,0.2699145299145299,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,resnet18,worst_class_robust_2,5,0.26017094017094017,0.24820512820512822,0.2777777777777778,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,resnet18,normal_robust_2,5,0.24957264957264957,0.22393162393162389,0.2760683760683761,5,0,0
+Gym training vs untrained D0,apgd80_guard,baseline_D0,resnet18,pneumonia_robust_2,5,0.8041025641025641,0.7338461538461539,0.8584615384615384,5,0,0
+Gym training vs untrained D0,classaware,baseline_D0,compact_cnn,accepted_sessions,5,1.0,1.0,1.0,5,0,0
+Gym training vs untrained D0,classaware,baseline_D0,compact_cnn,accepted_optimizer_steps,5,20.0,20.0,20.0,5,0,0
+Gym training vs untrained D0,classaware,baseline_D0,compact_cnn,clean_test_BA,5,0.023162393162393193,-8.547008547001855e-05,0.042991452991452996,4,0,1
+Gym training vs untrained D0,classaware,baseline_D0,compact_cnn,robust_test_BA,5,0.09117521367521367,0.08529914529914526,0.09841880341880346,5,0,0
+Gym training vs untrained D0,classaware,baseline_D0,compact_cnn,worst_class_robust_2,5,0.10940170940170942,0.08376068376068377,0.14017094017094017,5,0,0
+Gym training vs untrained D0,classaware,baseline_D0,compact_cnn,normal_robust_2,5,0.10940170940170942,0.08376068376068377,0.14017094017094017,5,0,0
+Gym training vs untrained D0,classaware,baseline_D0,compact_cnn,pneumonia_robust_2,5,0.2753846153846154,0.2292307692307692,0.3261538461538461,5,0,0
+Gym training vs untrained D0,classaware,baseline_D0,resnet18,accepted_sessions,5,0.6,0.2,1.0,3,2,0
+Gym training vs untrained D0,classaware,baseline_D0,resnet18,accepted_optimizer_steps,5,12.0,4.0,20.0,3,2,0
+Gym training vs untrained D0,classaware,baseline_D0,resnet18,clean_test_BA,5,0.023931623931623937,0.000512820512820511,0.04735042735042736,3,2,0
+Gym training vs untrained D0,classaware,baseline_D0,resnet18,robust_test_BA,5,0.11632478632478631,0.03651709401709401,0.1961324786324786,3,2,0
+Gym training vs untrained D0,classaware,baseline_D0,resnet18,worst_class_robust_2,5,0.1635897435897436,0.04957264957264957,0.2776068376068376,3,2,0
+Gym training vs untrained D0,classaware,baseline_D0,resnet18,normal_robust_2,5,0.15299145299145298,0.04957264957264957,0.2564102564102564,3,2,0
+Gym training vs untrained D0,classaware,baseline_D0,resnet18,pneumonia_robust_2,5,0.39384615384615385,0.12205128205128206,0.6656410256410257,3,2,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,compact_cnn,accepted_sessions,5,3.2,2.4,4.2,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,compact_cnn,accepted_optimizer_steps,5,37.0,30.0,47.0,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,compact_cnn,clean_test_BA,5,0.015213675213675181,-0.011196581196581267,0.03991452991452993,4,0,1
+Gym training vs untrained D0,classaware_guard,baseline_D0,compact_cnn,robust_test_BA,5,0.11102564102564103,0.10094017094017094,0.12111111111111113,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,compact_cnn,worst_class_robust_2,5,0.1341880341880342,0.11111111111111112,0.15726495726495726,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,compact_cnn,normal_robust_2,5,0.1341880341880342,0.11111111111111112,0.1572649572649573,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,compact_cnn,pneumonia_robust_2,5,0.3569230769230769,0.3,0.42717948717948717,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,resnet18,accepted_sessions,5,4.4,3.6,5.0,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,resnet18,accepted_optimizer_steps,5,45.0,40.0,49.0,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,resnet18,clean_test_BA,5,-0.01282051282051282,-0.04427350427350425,0.005555555555555536,3,0,2
+Gym training vs untrained D0,classaware_guard,baseline_D0,resnet18,robust_test_BA,5,0.25393162393162394,0.2394658119658119,0.2698076923076923,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,resnet18,worst_class_robust_2,5,0.2627350427350427,0.24905982905982907,0.28205128205128205,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,resnet18,normal_robust_2,5,0.25213675213675213,0.22307692307692303,0.27863247863247864,5,0,0
+Gym training vs untrained D0,classaware_guard,baseline_D0,resnet18,pneumonia_robust_2,5,0.8020512820512821,0.7128205128205128,0.8661538461538463,5,0,0
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,compact_cnn,accepted_sessions,5,5.0,5.0,5.0,5,0,0
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,compact_cnn,accepted_optimizer_steps,5,200.0,200.0,200.0,5,0,0
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,compact_cnn,clean_test_BA,5,0.001623931623931618,-0.014871794871794885,0.01726923076923071,3,0,2
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,compact_cnn,robust_test_BA,5,0.01320512820512818,0.004594017094017055,0.021816239316239307,4,0,1
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,compact_cnn,worst_class_robust_2,5,0.010256410256410258,0.0008547008547008545,0.01965811965811966,3,1,1
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,compact_cnn,normal_robust_2,5,0.010256410256410258,0.0008547008547008545,0.01965811965811966,3,1,1
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,compact_cnn,pneumonia_robust_2,5,0.04923076923076923,0.028717948717948714,0.07641025641025642,5,0,0
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,resnet18,accepted_sessions,5,5.0,5.0,5.0,5,0,0
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,resnet18,accepted_optimizer_steps,5,200.0,200.0,200.0,5,0,0
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,resnet18,clean_test_BA,5,0.005982905982905984,-0.007777777777777817,0.023076923076923127,2,1,2
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,resnet18,robust_test_BA,5,0.010598290598290604,0.0032478632478632587,0.020106837606837614,4,1,0
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,resnet18,worst_class_robust_2,5,6.938893903907229e-19,-0.01282051282051282,0.012820512820512822,1,3,1
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,resnet18,normal_robust_2,5,6.938893903907229e-19,-0.01282051282051282,0.012820512820512822,1,3,1
+Gym training vs untrained D0,classaware_guard_clean,baseline_D0,resnet18,pneumonia_robust_2,5,0.05641025641025641,0.023589743589743594,0.08461538461538462,4,1,0
+Gym training vs untrained D0,classaware_small,baseline_D0,compact_cnn,accepted_sessions,5,4.8,4.4,5.0,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,compact_cnn,accepted_optimizer_steps,5,48.0,44.0,50.0,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,compact_cnn,clean_test_BA,5,-0.003247863247863325,-0.020341880341880426,0.014017094017093945,2,0,3
+Gym training vs untrained D0,classaware_small,baseline_D0,compact_cnn,robust_test_BA,5,0.10647435897435897,0.0951282051282051,0.11782051282051284,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,compact_cnn,worst_class_robust_2,5,0.11025641025641024,0.08547008547008547,0.13760683760683762,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,compact_cnn,normal_robust_2,5,0.11025641025641024,0.08547008547008547,0.13760683760683762,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,compact_cnn,pneumonia_robust_2,5,0.37384615384615383,0.33641025641025635,0.41128205128205125,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,resnet18,accepted_sessions,5,4.0,3.4,4.6,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,resnet18,accepted_optimizer_steps,5,40.0,34.0,46.0,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,resnet18,clean_test_BA,5,-0.0028205128205128103,-0.02760683760683762,0.014017094017094056,4,0,1
+Gym training vs untrained D0,classaware_small,baseline_D0,resnet18,robust_test_BA,5,0.23224358974358966,0.21752136752136747,0.24982905982905973,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,resnet18,worst_class_robust_2,5,0.2464957264957265,0.23145299145299142,0.2641025641025641,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,resnet18,normal_robust_2,5,0.23589743589743595,0.21025641025641026,0.26068376068376065,5,0,0
+Gym training vs untrained D0,classaware_small,baseline_D0,resnet18,pneumonia_robust_2,5,0.778974358974359,0.6953846153846154,0.8430769230769231,5,0,0
+Gym training vs untrained D0,original_gym,baseline_D0,compact_cnn,accepted_sessions,5,1.0,1.0,1.0,5,0,0
+Gym training vs untrained D0,original_gym,baseline_D0,compact_cnn,accepted_optimizer_steps,5,20.0,20.0,20.0,5,0,0
+Gym training vs untrained D0,original_gym,baseline_D0,compact_cnn,clean_test_BA,5,0.02547008547008549,0.004615384615384644,0.04435897435897436,4,0,1
+Gym training vs untrained D0,original_gym,baseline_D0,compact_cnn,robust_test_BA,5,0.09072649572649572,0.08361111111111107,0.09784188034188036,5,0,0
+Gym training vs untrained D0,original_gym,baseline_D0,compact_cnn,worst_class_robust_2,5,0.11452991452991453,0.0905982905982906,0.13931623931623932,5,0,0
+Gym training vs untrained D0,original_gym,baseline_D0,compact_cnn,normal_robust_2,5,0.11452991452991453,0.0905982905982906,0.14188034188034188,5,0,0
+Gym training vs untrained D0,original_gym,baseline_D0,compact_cnn,pneumonia_robust_2,5,0.2682051282051282,0.23076923076923075,0.3,5,0,0
+Gym training vs untrained D0,original_gym,baseline_D0,resnet18,accepted_sessions,5,0.4,0.0,0.8,2,3,0
+Gym training vs untrained D0,original_gym,baseline_D0,resnet18,accepted_optimizer_steps,5,8.0,0.0,16.0,2,3,0
+Gym training vs untrained D0,original_gym,baseline_D0,resnet18,clean_test_BA,5,0.012222222222222223,0.0,0.03341880341880343,2,3,0
+Gym training vs untrained D0,original_gym,baseline_D0,resnet18,robust_test_BA,5,0.08,0.0,0.1605555555555556,2,3,0
+Gym training vs untrained D0,original_gym,baseline_D0,resnet18,worst_class_robust_2,5,0.11487179487179486,0.0,0.24376068376068374,2,3,0
+Gym training vs untrained D0,original_gym,baseline_D0,resnet18,normal_robust_2,5,0.10427350427350426,0.0,0.21196581196581193,2,3,0
+Gym training vs untrained D0,original_gym,baseline_D0,resnet18,pneumonia_robust_2,5,0.26974358974358975,0.0,0.5548717948717949,2,3,0

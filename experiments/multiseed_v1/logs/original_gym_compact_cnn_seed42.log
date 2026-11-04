@@ -1,0 +1,15 @@
+compact_cnn baseline epoch 1 VBA 0.9228
+compact_cnn baseline epoch 2 VBA 0.9551
+compact_cnn baseline epoch 3 VBA 0.9581
+compact_cnn baseline epoch 4 VBA 0.9657
+compact_cnn baseline epoch 5 VBA 0.9635
+compact_cnn baseline epoch 6 VBA 0.9612
+compact_cnn baseline epoch 7 VBA 0.9727
+compact_cnn baseline epoch 8 VBA 0.9663
+compact_cnn baseline epoch 9 VBA 0.9694
+compact_cnn baseline epoch 10 VBA 0.9694
+compact_cnn BASELINE {"TBA": 0.9774533670880112, "VBA": 0.9726742490522018, "Rmean": 0.48709536307961504}
+compact_cnn SESSION 1 attempt 1 eps 2.25 TBA 0.9589 VBA 0.945 Rmean 0.6935 guards False
+compact_cnn SESSION 1 attempt 2 eps 2.25 TBA 0.9715 VBA 0.9629 Rmean 0.5908 guards True
+compact_cnn SESSION 2 attempt 1 eps 3.25 TBA 0.9567 VBA 0.9413 Rmean 0.7181 guards False
+compact_cnn SESSION 2 attempt 2 eps 3.25 TBA 0.9668 VBA 0.9579 Rmean 0.648 guards False

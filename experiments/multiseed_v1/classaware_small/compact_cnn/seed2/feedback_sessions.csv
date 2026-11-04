@@ -1,0 +1,6 @@
+model,session,epsilon_255,control_BASR,control_eligible_normal,control_eligible_pneumonia,pool_n,feedback_mode,successful_normal,successful_pneumonia,history_before,max_linf_255,accepted_feedback,new_feedback_count,cumulative_coach_examples_after,augmented_training_examples_after,unique_coach_source_ids_after
+compact_cnn,1,2.5,0.94,125,125,512,adversarial,253,224,0,2.500007450580597,True,477,477,4246,477
+compact_cnn,2,2.75,0.9,126,125,512,adversarial,253,219,477,2.7500036358833313,True,472,949,4718,481
+compact_cnn,3,3.0,0.8993855606758833,126,124,512,adversarial,253,220,949,3.0000074207782745,True,473,1422,5191,485
+compact_cnn,4,3.0,0.854239256678281,126,123,512,adversarial,248,210,1422,3.0000074207782745,True,458,1880,5649,486
+compact_cnn,5,3.25,0.849271402550091,126,122,512,adversarial,249,216,1880,3.250003606081009,True,465,2345,6114,488

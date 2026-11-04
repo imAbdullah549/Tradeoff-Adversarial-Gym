@@ -1,0 +1,3 @@
+model,session,epsilon_255,control_BASR,control_eligible_normal,control_eligible_pneumonia,pool_n,feedback_mode,successful_normal,successful_pneumonia,history_before,max_linf_255,accepted_feedback,new_feedback_count,cumulative_coach_examples_after,augmented_training_examples_after,unique_coach_source_ids_after
+compact_cnn,1,2.25,0.84,125,125,512,adversarial,248,212,0,2.2500036656856537,True,460,460,4229,460
+compact_cnn,2,3.0,0.81246719160105,127,120,512,adversarial,232,218,460,3.0000074207782745,False,450,460,4229,460

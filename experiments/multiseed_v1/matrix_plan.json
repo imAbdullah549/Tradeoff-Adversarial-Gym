@@ -1,0 +1,79 @@
+{
+  "smoke_test": false,
+  "arms": {
+    "original_gym": {
+      "controller": "pgd80",
+      "attack": "pgd",
+      "schedule": "original",
+      "feedback": "adversarial",
+      "role": "Original Gym (Emmerich), exactly as published: reference"
+    },
+    "apgd80": {
+      "controller": "apgd80",
+      "attack": "apgd",
+      "schedule": "original",
+      "feedback": "adversarial",
+      "role": "APGD-CE attacks, plain 80% balanced controller (attack-change baseline)"
+    },
+    "classaware": {
+      "controller": "classaware",
+      "attack": "apgd",
+      "schedule": "original",
+      "feedback": "adversarial",
+      "role": "Smart Gym: class-aware controller (vs apgd80: effect of the class rule)"
+    },
+    "classaware_guard": {
+      "controller": "classaware",
+      "attack": "apgd",
+      "schedule": "guard_aware",
+      "feedback": "adversarial",
+      "role": "Guard-Aware Smart Gym (vs classaware: effect of the extra retries)"
+    },
+    "classaware_small": {
+      "controller": "classaware",
+      "attack": "apgd",
+      "schedule": "small_fixed",
+      "feedback": "adversarial",
+      "role": "fixed small updates, no retries (vs classaware_guard: retries or just smaller steps?)"
+    },
+    "classaware_guard_clean": {
+      "controller": "classaware",
+      "attack": "apgd",
+      "schedule": "guard_aware",
+      "feedback": "clean",
+      "role": "same as classaware_guard but unperturbed images (vs classaware_guard: adversarial feedback or just extra training?)"
+    },
+    "apgd80_guard": {
+      "controller": "apgd80",
+      "attack": "apgd",
+      "schedule": "guard_aware",
+      "feedback": "adversarial",
+      "role": "completes the 2x2 controller x schedule design (optional)"
+    }
+  },
+  "models": [
+    "compact_cnn",
+    "resnet18"
+  ],
+  "seeds": [
+    42,
+    1,
+    2,
+    3,
+    4
+  ],
+  "max_sessions": 5,
+  "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+  "software_sha256": {
+    "runner/gym.py": "8f8d9fc12b521edb6214779dfc1c1216102a915899cebdb45b957023757be662",
+    "runner/evaluate.py": "0f499481d154087ec0206db7f1a2fabd6849289b718dfbdec64db822afc7bc4f",
+    "code/run_gym.py": "70163f54954dcbd8c76d0ec5affb5eb34dc16167adb80648dae28a914619cadc",
+    "code/run_study.py": "2cd5598ece27b7a3ffbede2ce7f681e68e46d092ff1c29a4252fc3922bcb40bf",
+    "smart_gym/code/smart_attack.py": "f675e61c8dc4370f9d0e7112ce6d057d09e4028b5f9a52074f8efd9fe3162727",
+    "smart_gym/code/smart_controller.py": "30076c0949ecbb827b91d26641464d5579f690a1bab4097afc53dabea733409f"
+  },
+  "git": {
+    "commit": "66effdfbc05fc0eac470cfe47e4c5a613963e5f3",
+    "uncommitted_changes": false
+  }
+}

@@ -1,0 +1,3 @@
+model,session,epsilon_255,control_BASR,control_eligible_normal,control_eligible_pneumonia,pool_n,feedback_mode,successful_normal,successful_pneumonia,history_before,max_linf_255,accepted_feedback,new_feedback_count,cumulative_coach_examples_after,augmented_training_examples_after,unique_coach_source_ids_after
+resnet18,1,2.0,0.820267131242741,126,123,512,adversarial,194,238,0,2.0000074803829193,True,432,432,4201,432
+resnet18,2,4.5,0.8912173684900958,126,121,512,adversarial,234,231,432,4.500007331371307,False,465,432,4201,432

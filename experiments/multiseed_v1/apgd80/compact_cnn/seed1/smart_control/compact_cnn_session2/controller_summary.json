@@ -1,0 +1,229 @@
+{
+  "selected_epsilon_255": 3.0,
+  "selected_balanced_asr": 0.8894841269841269,
+  "selected_normal_asr": 0.9206349206349206,
+  "selected_pneumonia_asr": 0.8583333333333333,
+  "eligible_normal": 126,
+  "eligible_pneumonia": 120,
+  "gradient_image_evaluations": 39360,
+  "elapsed_seconds": 27.68147267299355,
+  "config": {
+    "min_class_asr": 0.0,
+    "target_balanced_asr": 0.8,
+    "initial_steps": 20,
+    "retry_steps": 20,
+    "max_attempts_per_epsilon": 1,
+    "epsilons_255": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0
+    ],
+    "max_midpoint_queries": 3,
+    "batch_size": 32,
+    "seed": 100200042
+  },
+  "queries": [
+    {
+      "epsilon_255": 0.5,
+      "normal_asr": 0.03968253968253968,
+      "pneumonia_asr": 0.058333333333333334,
+      "balanced_asr": 0.04900793650793651,
+      "passing": false,
+      "attempts": [
+        {
+          "query": 0,
+          "epsilon_255": 0.5,
+          "attempt": 1,
+          "steps": 20,
+          "attacked_images": 246,
+          "new_successes": 12,
+          "normal_asr": 0.03968253968253968,
+          "pneumonia_asr": 0.058333333333333334,
+          "balanced_asr": 0.04900793650793651,
+          "cumulative_gradient_image_evaluations": 4920
+        }
+      ],
+      "eligible_normal": 126,
+      "eligible_pneumonia": 120,
+      "success_normal": 5,
+      "success_pneumonia": 7
+    },
+    {
+      "epsilon_255": 1.0,
+      "normal_asr": 0.10317460317460317,
+      "pneumonia_asr": 0.15,
+      "balanced_asr": 0.12658730158730158,
+      "passing": false,
+      "attempts": [
+        {
+          "query": 1,
+          "epsilon_255": 1.0,
+          "attempt": 1,
+          "steps": 20,
+          "attacked_images": 246,
+          "new_successes": 31,
+          "normal_asr": 0.10317460317460317,
+          "pneumonia_asr": 0.15,
+          "balanced_asr": 0.12658730158730158,
+          "cumulative_gradient_image_evaluations": 9840
+        }
+      ],
+      "eligible_normal": 126,
+      "eligible_pneumonia": 120,
+      "success_normal": 13,
+      "success_pneumonia": 18
+    },
+    {
+      "epsilon_255": 2.0,
+      "normal_asr": 0.5158730158730159,
+      "pneumonia_asr": 0.49166666666666664,
+      "balanced_asr": 0.5037698412698413,
+      "passing": false,
+      "attempts": [
+        {
+          "query": 2,
+          "epsilon_255": 2.0,
+          "attempt": 1,
+          "steps": 20,
+          "attacked_images": 246,
+          "new_successes": 124,
+          "normal_asr": 0.5158730158730159,
+          "pneumonia_asr": 0.49166666666666664,
+          "balanced_asr": 0.5037698412698413,
+          "cumulative_gradient_image_evaluations": 14760
+        }
+      ],
+      "eligible_normal": 126,
+      "eligible_pneumonia": 120,
+      "success_normal": 65,
+      "success_pneumonia": 59
+    },
+    {
+      "epsilon_255": 4.0,
+      "normal_asr": 1.0,
+      "pneumonia_asr": 0.9833333333333333,
+      "balanced_asr": 0.9916666666666667,
+      "passing": true,
+      "attempts": [
+        {
+          "query": 3,
+          "epsilon_255": 4.0,
+          "attempt": 1,
+          "steps": 20,
+          "attacked_images": 246,
+          "new_successes": 244,
+          "normal_asr": 1.0,
+          "pneumonia_asr": 0.9833333333333333,
+          "balanced_asr": 0.9916666666666667,
+          "cumulative_gradient_image_evaluations": 19680
+        }
+      ],
+      "eligible_normal": 126,
+      "eligible_pneumonia": 120,
+      "success_normal": 126,
+      "success_pneumonia": 118
+    },
+    {
+      "epsilon_255": 8.0,
+      "normal_asr": 1.0,
+      "pneumonia_asr": 1.0,
+      "balanced_asr": 1.0,
+      "passing": true,
+      "attempts": [
+        {
+          "query": 4,
+          "epsilon_255": 8.0,
+          "attempt": 1,
+          "steps": 20,
+          "attacked_images": 246,
+          "new_successes": 246,
+          "normal_asr": 1.0,
+          "pneumonia_asr": 1.0,
+          "balanced_asr": 1.0,
+          "cumulative_gradient_image_evaluations": 24600
+        }
+      ],
+      "eligible_normal": 126,
+      "eligible_pneumonia": 120,
+      "success_normal": 126,
+      "success_pneumonia": 120
+    },
+    {
+      "epsilon_255": 3.0,
+      "normal_asr": 0.9206349206349206,
+      "pneumonia_asr": 0.8583333333333333,
+      "balanced_asr": 0.8894841269841269,
+      "passing": true,
+      "attempts": [
+        {
+          "query": 5,
+          "epsilon_255": 3.0,
+          "attempt": 1,
+          "steps": 20,
+          "attacked_images": 246,
+          "new_successes": 219,
+          "normal_asr": 0.9206349206349206,
+          "pneumonia_asr": 0.8583333333333333,
+          "balanced_asr": 0.8894841269841269,
+          "cumulative_gradient_image_evaluations": 29520
+        }
+      ],
+      "eligible_normal": 126,
+      "eligible_pneumonia": 120,
+      "success_normal": 116,
+      "success_pneumonia": 103
+    },
+    {
+      "epsilon_255": 2.5,
+      "normal_asr": 0.746031746031746,
+      "pneumonia_asr": 0.6,
+      "balanced_asr": 0.6730158730158731,
+      "passing": false,
+      "attempts": [
+        {
+          "query": 6,
+          "epsilon_255": 2.5,
+          "attempt": 1,
+          "steps": 20,
+          "attacked_images": 246,
+          "new_successes": 166,
+          "normal_asr": 0.746031746031746,
+          "pneumonia_asr": 0.6,
+          "balanced_asr": 0.6730158730158731,
+          "cumulative_gradient_image_evaluations": 34440
+        }
+      ],
+      "eligible_normal": 126,
+      "eligible_pneumonia": 120,
+      "success_normal": 94,
+      "success_pneumonia": 72
+    },
+    {
+      "epsilon_255": 2.75,
+      "normal_asr": 0.8253968253968254,
+      "pneumonia_asr": 0.7666666666666667,
+      "balanced_asr": 0.7960317460317461,
+      "passing": false,
+      "attempts": [
+        {
+          "query": 7,
+          "epsilon_255": 2.75,
+          "attempt": 1,
+          "steps": 20,
+          "attacked_images": 246,
+          "new_successes": 196,
+          "normal_asr": 0.8253968253968254,
+          "pneumonia_asr": 0.7666666666666667,
+          "balanced_asr": 0.7960317460317461,
+          "cumulative_gradient_image_evaluations": 39360
+        }
+      ],
+      "eligible_normal": 126,
+      "eligible_pneumonia": 120,
+      "success_normal": 104,
+      "success_pneumonia": 92
+    }
+  ]
+}

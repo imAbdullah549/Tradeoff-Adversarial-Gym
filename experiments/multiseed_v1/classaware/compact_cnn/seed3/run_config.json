@@ -1,0 +1,94 @@
+{
+  "arm": "classaware",
+  "model": "compact_cnn",
+  "seed": 3,
+  "controller": "classaware",
+  "attack": "apgd",
+  "schedule": "original",
+  "schedule_attempts": [
+    [
+      1,
+      40,
+      0.0001
+    ],
+    [
+      2,
+      20,
+      5e-05
+    ]
+  ],
+  "retries_from_session": 1,
+  "feedback": "adversarial",
+  "max_sessions": 5,
+  "apgd_steps": 40,
+  "seed_stride": 100000000,
+  "smoke_test": false,
+  "baseline_epochs": 10,
+  "split": "Original Gym fixed split (code/run_gym.py prep_split, split seed 42) for every training seed",
+  "guards": "fitting BA drop <= 1 point and validation BA drop <= 2 points, both versus D0",
+  "test_set": "never read during training",
+  "script_sha256": {
+    "runner/gym.py": "8f8d9fc12b521edb6214779dfc1c1216102a915899cebdb45b957023757be662",
+    "code/run_gym.py": "70163f54954dcbd8c76d0ec5affb5eb34dc16167adb80648dae28a914619cadc",
+    "run_study.py": "2cd5598ece27b7a3ffbede2ce7f681e68e46d092ff1c29a4252fc3922bcb40bf",
+    "dataset": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+    "smart_gym/code/smart_attack.py": "f675e61c8dc4370f9d0e7112ce6d057d09e4028b5f9a52074f8efd9fe3162727",
+    "smart_gym/code/smart_controller.py": "30076c0949ecbb827b91d26641464d5579f690a1bab4097afc53dabea733409f",
+    "autoattack/autopgd_base.py": "6d18fa7da2c23a86046872a9bed82b1eb9f7a6519829cd3d797189759a7c2b37"
+  },
+  "git": {
+    "commit": "66effdfbc05fc0eac470cfe47e4c5a613963e5f3",
+    "uncommitted_changes": false
+  },
+  "command": [
+    "/scratch/project_2021781/adversarial-gym-research/gym-repo/runner/gym.py",
+    "--model",
+    "compact_cnn",
+    "--seed",
+    "3",
+    "--arm",
+    "classaware",
+    "--controller",
+    "classaware",
+    "--attack",
+    "apgd",
+    "--schedule",
+    "original",
+    "--feedback",
+    "adversarial",
+    "--max-sessions",
+    "5",
+    "--data",
+    "/scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Adversarial-Gym/.reproduction/data/pneumoniamnist_128.npz",
+    "--out",
+    "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/classaware/compact_cnn/seed3",
+    "--device",
+    "cuda"
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-5.14.0-687.61.1.1.el9_8.aarch64+64k-aarch64-with-glibc2.34",
+    "torch": "2.13.0+cu130",
+    "numpy": "2.5.2",
+    "device": "cuda",
+    "gpu": "NVIDIA GH200 120GB"
+  },
+  "timing": {
+    "baseline_seconds": 10.06953952400363,
+    "sessions": [
+      {
+        "session": 1,
+        "seconds": 76.50890354797593,
+        "accepted": true
+      },
+      {
+        "session": 2,
+        "seconds": 99.62019591100398,
+        "accepted": false
+      }
+    ],
+    "model_seconds": 213.9855776100012,
+    "total_seconds": 213.9953090909985,
+    "peak_gpu_memory_bytes": 788964864
+  }
+}
