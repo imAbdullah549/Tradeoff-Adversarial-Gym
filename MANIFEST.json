@@ -73,13 +73,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 1781,
-      "sha256": "93d38f859d8d239cc353044e2c67d74ef20ea0e9cf94293a8526879b209c7b85"
+      "bytes": 2454,
+      "sha256": "e347ff3b48dfdebff12abf2e1147a1f0f4c07f31025960060f8a58fbcdaf389e"
     },
     {
       "path": "CITATION.cff",
       "bytes": 1258,
-      "sha256": "a0cc66c4a67feb1a1e46aff66a304558e73ab51748472766f7b6702a40b00185"
+      "sha256": "b6d3f884ee0ca38eabef2693ff8c8cec038645deebb3ba76a8140d89794b1d8f"
     },
     {
       "path": "LICENSE",
@@ -93,8 +93,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12947,
-      "sha256": "3c3af350630f192c40469574efa3a1eaa7448b84420781ce4d5407e1f24a7dfc"
+      "bytes": 14693,
+      "sha256": "6fa1faed70414d791cd379792018fabdb698ef94ef59c849659e16b7b6d8758d"
     },
     {
       "path": "code/download_data.py",
@@ -173,8 +173,8 @@
     },
     {
       "path": "experiments/README.md",
-      "bytes": 18235,
-      "sha256": "3d9dd4265956ed23ea61d7c3de648a3c8d7c8a3f485b382b2ce3b8f76bea154d"
+      "bytes": 18905,
+      "sha256": "fc16c77c3733a0563c65e718fc6d47ce7184ecb70d0c14e3bb7f7c3fc97f3c82"
     },
     {
       "path": "experiments/common_apgd_original_smart_guardD5_seed42/evaluation_protocol.json",
@@ -12477,6 +12477,16 @@
       "sha256": "0bbe8ec006f2d81e46a87b8e3a0d3a97543702d8421f4285a431951d86199127"
     },
     {
+      "path": "experiments/multiseed_v1/figures/gym_in_action.png",
+      "bytes": 255780,
+      "sha256": "1b5bdcffcd5aab7243ad73b870b7e90b2ef3dc74d336e5547419f6d5a0d25c80"
+    },
+    {
+      "path": "experiments/multiseed_v1/figures/gym_in_action.svg",
+      "bytes": 50817,
+      "sha256": "5304d1c73ff13ba2e38aff763230129b2c83936b64f4f53bbd184ce927dd9c1f"
+    },
+    {
       "path": "experiments/multiseed_v1/figures/paired_effects.png",
       "bytes": 311608,
       "sha256": "a63132f5c7bc3d3e9896e1dfffe50489dbbfe03f72f39e53dff9cdbfaf009a98"
@@ -15433,8 +15443,8 @@
     },
     {
       "path": "runner/plot_matrix.py",
-      "bytes": 14785,
-      "sha256": "6456132c435c87a2fe94f6f5b70a75d75cb447bf1be684c4772ce30be5b75863"
+      "bytes": 18880,
+      "sha256": "17fa31614ad21f532230e5c0e4f829373d7671619a962ecdc0a08a200c2f8394"
     },
     {
       "path": "runner/run_matrix.py",

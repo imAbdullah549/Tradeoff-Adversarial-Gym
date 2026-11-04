@@ -14,6 +14,25 @@ Faculty of Information Technology, University of Jyväskylä
 
 ---
 
+## Final result
+
+**Guard-Aware retries make the Gym keep learning.** When a defender update breaks the clean-accuracy guards, Guard-Aware retries it with smaller steps instead of stopping; the guards themselves are unchanged. Over 5 seeds it improves robustness in every seed, on both models:
+
+| Robust test accuracy (%) | Before Gym (D0) | Original Gym | **APGD + Guard-Aware** |
+|---|---:|---:|---:|
+| Compact CNN | 33.3 | 42.3 | **44.3** |
+| ResNet-18 | 32.2 | 40.2 | **57.8** |
+
+<p align="center">
+  <img src="experiments/multiseed_v1/figures/gym_in_action.png" width="780" alt="Robustness after each Gym session and the attack strength chosen per session for the original Gym, fixed small steps and Guard-Aware, for the compact CNN and ResNet-18, with the final strong-test result at the right">
+</p>
+
+- **Why the original Gym stops:** its full-size first update never passed the guards in any run, and every rejected update failed the 1-point training-accuracy guard. It therefore improves in session 1 at most (on ResNet-18, in only 2 of 5 seeds) and then stalls.
+- **Guard-Aware keeps going for all 5 sessions**, and the controller automatically raises the attack strength as the defender gets stronger (bottom row).
+- **The cost** is some clean accuracy: −0.8 points (CNN) and −3.7 points (ResNet-18).
+
+*How to read the numbers:* robust accuracy is the balanced accuracy on all 624 test images under the strongest of three attacks (APGD-CE, margin PGD, Square), averaged over budgets 0.5–4/255 and over 5 seeds. The session curves show progress during training on validation images with the Gym's own, weaker attack, so they are higher than the final test values.
+
 ## Overview
 
 Adversarial Gym is an iterative training loop with two separate controls:
@@ -27,13 +46,13 @@ In each session, the current defender is attacked on original clean fitting imag
   <img src="paper/figures/gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
 </p>
 
-## Main results: multi-seed study (5 seeds, 2 models, 8 arms)
+## All versions compared (5 seeds, 2 models, 8 arms)
 
 Every arm changes **one** thing relative to its neighbour, and all arms with the same seed start from the identical untrained model D0, so differences are paired by seed. Test robustness is measured on all 624 test images under the strongest of three attacks per image (APGD-CE with 3 restarts, margin PGD-100, Square-1000) at budgets 0.5, 1, 2 and 4/255.
 
 | Arm | What it changes | Compact CNN: clean / robust BA (%) | ResNet-18: clean / robust BA (%) |
 |---|---|---:|---:|
-| No Gym training (D0) | starting point | 83.9 / 33.2 | 83.6 / 32.2 |
+| No Gym training (D0) | starting point | 83.9 / 33.3 | 83.6 / 32.2 |
 | Original Gym (PGD) | the published method | 86.4 / 42.3 | 84.8 / 40.2 ± 10.4 |
 | APGD | stronger attack (APGD-CE) | 86.5 / 42.4 | 85.9 / 44.0 ± 10.2 |
 | APGD + Smart | + class-aware controller rule | 86.2 / 42.4 | 86.0 / 43.9 ± 10.1 |
@@ -60,7 +79,7 @@ Mean over 5 seeds; ± SD is shown only where it exceeds 3 points (all values: [`
   <img src="experiments/multiseed_v1/figures/paired_effects.png" width="760" alt="Paired differences in robust test balanced accuracy between arms, each seed shown, with 95% bootstrap intervals">
 </p>
 
-More figures: [clean vs robust trade-off](experiments/multiseed_v1/figures/tradeoff.png) · [accuracy over the attack budget](experiments/multiseed_v1/figures/budget_curves.png) · [per class](experiments/multiseed_v1/figures/classwise_2.png). Every number above is recomputed from the committed logits by `python runner/verify_matrix.py --root experiments/multiseed_v1` (about 14,000 checks, CPU, seconds), and the figures are regenerated and compared pixel by pixel on every push. Run details: [experiments/multiseed_v1](experiments/README.md#multiseed_v1-five-seed-study).
+More figures: [the Gym in action](experiments/multiseed_v1/figures/gym_in_action.png) · [clean vs robust trade-off](experiments/multiseed_v1/figures/tradeoff.png) · [accuracy over the attack budget](experiments/multiseed_v1/figures/budget_curves.png) · [per class](experiments/multiseed_v1/figures/classwise_2.png). Every number above is recomputed from the committed logits by `python runner/verify_matrix.py --root experiments/multiseed_v1` (about 14,000 checks, CPU, seconds), and the figures are regenerated and compared pixel by pixel on every push. Run details: [experiments/multiseed_v1](experiments/README.md#multiseed_v1-five-seed-study).
 
 **Scope.** One dataset, two architectures, five seeds, a fixed attack suite; not a comparison with other adversarial-training methods, and not certified or clinical robustness.
 
