@@ -63,8 +63,38 @@ Every number below is recomputed from the committed files by `python smart_gym/v
 How to read these results:
 - Smart D1 and Original D1 are indistinguishable on the common test; the class-aware controller selects a different budget but shows no defender benefit here.
 - Guard-Aware models had more accepted sessions, more feedback and more optimizer steps than their comparators. The tables therefore do **not** isolate the effect of the retry mechanism.
-- ResNet-18 sessions 1–4 were each accepted on retry attempt 3 (10 steps at lr 2.5e-5) and session 5 on attempt 4 (5 steps at 1e-5): 45 accepted optimizer steps in total. A fixed small-step schedule without retries is the necessary control.
+- ResNet-18 sessions 1–4 were each accepted on retry attempt 3 (10 steps at lr 2.5e-5) and session 5 on attempt 4 (5 steps at 1e-5): 45 accepted optimizer steps in total. A fixed small-step schedule without retries is the necessary control. It was run in [multiseed_v1](#multiseed_v1-five-seed-study).
 - The Normal–Pneumonia robustness gap at 2/255 **widens** (CNN 26.2 → 34.9 points; ResNet-18 22.9 → 55.3 points), despite the per-class controller target.
+
+## multiseed_v1: five-seed study
+
+Folder: [`multiseed_v1`](multiseed_v1). Code: [`runner/`](../runner/README.md) at commit `66effdf` (recorded in `matrix_plan.json`, no uncommitted changes). Seeds 42, 1, 2, 3, 4; models Compact CNN and ResNet-18; up to 5 sessions per run; 7 Gym arms plus the shared untrained D0, 70 training runs and 80 evaluated checkpoints in total.
+
+This study answers the two open points above: it repeats every comparison over five seeds, and it includes the fixed small-step control (`classaware_small`) and a clean-image control (`classaware_guard_clean`) with the same update schedule as Guard-Aware.
+
+| Arm (folder) | Attack and controller | Update schedule | Feedback |
+|---|---|---|---|
+| `original_gym` | PGD-20, 80% balanced | original (40 @ 1e-4, then 20 @ 5e-5) | adversarial |
+| `apgd80` | APGD-CE, 80% balanced | original | adversarial |
+| `classaware` | APGD-CE, 80% balanced and ≥75% per class | original | adversarial |
+| `classaware_small` | as `classaware` | one 10-step update @ 2.5e-5, no retry | adversarial |
+| `apgd80_guard` | as `apgd80` | original, then 10 @ 2.5e-5 and 5 @ 1e-5 | adversarial |
+| `classaware_guard` | as `classaware` | as `apgd80_guard` | adversarial |
+| `classaware_guard_clean` | as `classaware` | as `apgd80_guard` | clean images (control) |
+
+Test protocol (`_evaluation/evaluation_protocol.json`): all 624 test images, budgets 0.5, 1, 2, 4/255; an image counts as robust only if it is correct under every attack (APGD-CE 100 iterations × 3 restarts, margin PGD-100, Square-1000). Each evaluated checkpoint is identified by its SHA-256; identical D0 checkpoints are evaluated once.
+
+What is in git: every run's per-session JSON/CSV records, clean logits for every attempt, logs, per-image test results (`_evaluation/per_image/*.npz`), the summary tables (`summary/`) and the figures (`figures/`). What is not: model checkpoints and feedback tensors. They remain on CSC Roihu and will be archived with the final release; their hashes are recorded in `_evaluation/evaluation_protocol.json`.
+
+Check and redraw everything from the committed files (CPU, no data):
+
+```sh
+python runner/verify_matrix.py --root experiments/multiseed_v1     # guards, selections, controller choices, worst case, summary tables
+python runner/aggregate.py     --root experiments/multiseed_v1     # rebuild summary/
+python runner/plot_matrix.py   --root experiments/multiseed_v1     # rebuild figures/
+```
+
+The results and figures are summarised in the [main README](../README.md#main-results-multi-seed-study-5-seeds-2-models-8-arms).
 
 ## Reproducing
 

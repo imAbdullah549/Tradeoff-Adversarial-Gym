@@ -1,0 +1,56 @@
+compact_cnn baseline epoch 1 VBA 0.9228
+compact_cnn baseline epoch 2 VBA 0.9551
+compact_cnn baseline epoch 3 VBA 0.9581
+compact_cnn baseline epoch 4 VBA 0.9657
+compact_cnn baseline epoch 5 VBA 0.9635
+compact_cnn baseline epoch 6 VBA 0.9612
+compact_cnn baseline epoch 7 VBA 0.9727
+compact_cnn baseline epoch 8 VBA 0.9663
+compact_cnn baseline epoch 9 VBA 0.9694
+compact_cnn baseline epoch 10 VBA 0.9694
+compact_cnn BASELINE {"TBA": 0.9774533670880112, "VBA": 0.9726742490522018, "Rmean": 0.47482502187226594}
+eps=0.5/255  normal=4.7% pneumonia=9.2% mean=6.9%  continue
+eps=1/255  normal=12.6% pneumonia=21.7% mean=17.1%  continue
+eps=2/255  normal=52.0% pneumonia=79.2% mean=65.6%  continue
+eps=4/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=8/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=3/255  normal=93.7% pneumonia=100.0% mean=96.9%  PASS
+eps=2.5/255  normal=81.9% pneumonia=95.0% mean=88.4%  PASS
+eps=2.25/255  normal=71.7% pneumonia=91.7% mean=81.7%  continue
+compact_cnn SESSION 1 attempt 1 eps 2.5 TBA 0.9739 VBA 0.9618 Rmean 0.5238 guards True
+eps=0.5/255  normal=6.3% pneumonia=7.3% mean=6.8%  continue
+eps=1/255  normal=13.4% pneumonia=15.4% mean=14.4%  continue
+eps=2/255  normal=52.8% pneumonia=55.3% mean=54.0%  continue
+eps=4/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=8/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=3/255  normal=89.8% pneumonia=95.1% mean=92.4%  PASS
+eps=2.5/255  normal=75.6% pneumonia=80.5% mean=78.0%  continue
+eps=2.75/255  normal=83.5% pneumonia=92.7% mean=88.1%  PASS
+compact_cnn SESSION 2 attempt 1 eps 2.75 TBA 0.9716 VBA 0.957 Rmean 0.5435 guards True
+eps=0.5/255  normal=5.6% pneumonia=5.7% mean=5.6%  continue
+eps=1/255  normal=13.5% pneumonia=13.8% mean=13.7%  continue
+eps=2/255  normal=46.0% pneumonia=48.8% mean=47.4%  continue
+eps=4/255  normal=97.6% pneumonia=100.0% mean=98.8%  PASS
+eps=8/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=3/255  normal=83.3% pneumonia=93.5% mean=88.4%  PASS
+eps=2.5/255  normal=72.2% pneumonia=69.9% mean=71.1%  continue
+eps=2.75/255  normal=78.6% pneumonia=82.1% mean=80.3%  PASS
+compact_cnn SESSION 3 attempt 1 eps 2.75 TBA 0.9715 VBA 0.9607 Rmean 0.5609 guards True
+eps=0.5/255  normal=5.6% pneumonia=6.5% mean=6.0%  continue
+eps=1/255  normal=11.9% pneumonia=13.0% mean=12.5%  continue
+eps=2/255  normal=42.9% pneumonia=43.9% mean=43.4%  continue
+eps=4/255  normal=94.4% pneumonia=100.0% mean=97.2%  PASS
+eps=8/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=3/255  normal=76.2% pneumonia=90.2% mean=83.2%  PASS
+eps=2.5/255  normal=60.3% pneumonia=65.0% mean=62.7%  continue
+eps=2.75/255  normal=72.2% pneumonia=75.6% mean=73.9%  continue
+compact_cnn SESSION 4 attempt 1 eps 3.0 TBA 0.9709 VBA 0.9594 Rmean 0.5791 guards True
+eps=0.5/255  normal=5.6% pneumonia=6.5% mean=6.0%  continue
+eps=1/255  normal=9.5% pneumonia=13.0% mean=11.3%  continue
+eps=2/255  normal=35.7% pneumonia=42.3% mean=39.0%  continue
+eps=4/255  normal=92.1% pneumonia=100.0% mean=96.0%  PASS
+eps=8/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=3/255  normal=69.0% pneumonia=87.0% mean=78.0%  continue
+eps=3.5/255  normal=84.9% pneumonia=96.7% mean=90.8%  PASS
+eps=3.25/255  normal=76.2% pneumonia=94.3% mean=85.2%  PASS
+compact_cnn SESSION 5 attempt 1 eps 3.25 TBA 0.9701 VBA 0.9594 Rmean 0.5909 guards True

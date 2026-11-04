@@ -1,0 +1,73 @@
+{
+  "accepted_sessions": 5,
+  "attempts": 5,
+  "stop_reason": "5 requested coaching sessions processed",
+  "selected_session": 5,
+  "selection": "maximum mean full-validation robust BA over the nonzero validation grid; ties clean validation BA, then earlier; D0 included",
+  "baseline_metrics": {
+    "T": {
+      "accuracy": 0.9840806579994693,
+      "balanced_accuracy": 0.9845707799229846,
+      "auroc": 0.9985428020161526,
+      "confusion_matrix": [
+        [
+          957,
+          14
+        ],
+        [
+          46,
+          2752
+        ]
+      ],
+      "n": 3769
+    },
+    "P": {
+      "accuracy": 0.9701810436634718,
+      "balanced_accuracy": 0.9718497232865049,
+      "auroc": 0.9965706447187929,
+      "confusion_matrix": [
+        [
+          237,
+          6
+        ],
+        [
+          22,
+          674
+        ]
+      ],
+      "n": 939
+    },
+    "original_train": {
+      "accuracy": 0.9813084112149533,
+      "balanced_accuracy": 0.9820318003374107,
+      "auroc": 0.9981726735123237,
+      "confusion_matrix": [
+        [
+          1194,
+          20
+        ],
+        [
+          68,
+          3426
+        ]
+      ],
+      "n": 4708
+    },
+    "V": {
+      "accuracy": 0.9728682170542635,
+      "balanced_accuracy": 0.9768445610965295,
+      "auroc": 0.9972975600272188,
+      "confusion_matrix": [
+        [
+          133,
+          2
+        ],
+        [
+          12,
+          369
+        ]
+      ],
+      "n": 516
+    }
+  }
+}

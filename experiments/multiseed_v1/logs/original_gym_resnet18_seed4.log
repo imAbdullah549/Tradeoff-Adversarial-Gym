@@ -1,0 +1,15 @@
+resnet18 baseline epoch 1 VBA 0.9491
+resnet18 baseline epoch 2 VBA 0.9443
+resnet18 baseline epoch 3 VBA 0.9085
+resnet18 baseline epoch 4 VBA 0.966
+resnet18 baseline epoch 5 VBA 0.9649
+resnet18 baseline epoch 6 VBA 0.9538
+resnet18 baseline epoch 7 VBA 0.9734
+resnet18 baseline epoch 8 VBA 0.9699
+resnet18 baseline epoch 9 VBA 0.9699
+resnet18 baseline epoch 10 VBA 0.9686
+resnet18 BASELINE {"TBA": 0.9991065046461758, "VBA": 0.9733741615631379, "Rmean": 0.44666083406240886}
+resnet18 SESSION 1 attempt 1 eps 2.0 TBA 0.9822 VBA 0.9631 Rmean 0.7976 guards False
+resnet18 SESSION 1 attempt 2 eps 2.0 TBA 0.9898 VBA 0.9668 Rmean 0.6811 guards True
+resnet18 SESSION 2 attempt 1 eps 4.5 TBA 0.9693 VBA 0.9539 Rmean 0.851 guards False
+resnet18 SESSION 2 attempt 2 eps 4.5 TBA 0.9872 VBA 0.9623 Rmean 0.7939 guards False

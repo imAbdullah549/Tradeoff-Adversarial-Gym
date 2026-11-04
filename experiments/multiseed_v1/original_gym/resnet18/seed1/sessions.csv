@@ -1,0 +1,2 @@
+model,session,accepted_attempt,selected_control_epsilon_255,validation_mean_robust_BA,T_accuracy,T_balanced_accuracy,T_auroc,P_accuracy,P_balanced_accuracy,P_auroc,original_train_accuracy,original_train_balanced_accuracy,original_train_auroc,V_accuracy,V_balanced_accuracy,V_auroc
+resnet18,0,0,0,0.39708369787109943,1.0,1.0,1.0,0.979765708200213,0.9796544628920107,0.9981138545953361,0.995964316057774,0.9959372574684396,0.999873871800941,0.9844961240310077,0.9823272090988626,0.9971809079420629

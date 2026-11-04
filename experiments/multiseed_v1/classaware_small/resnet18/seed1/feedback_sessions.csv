@@ -1,0 +1,6 @@
+model,session,epsilon_255,control_BASR,control_eligible_normal,control_eligible_pneumonia,pool_n,feedback_mode,successful_normal,successful_pneumonia,history_before,max_linf_255,accepted_feedback,new_feedback_count,cumulative_coach_examples_after,augmented_training_examples_after,unique_coach_source_ids_after
+resnet18,1,1.75,0.864,125,125,512,adversarial,226,232,0,1.750003695487976,True,458,458,4227,458
+resnet18,2,2.5,0.8962857142857144,126,125,512,adversarial,237,233,458,2.500007450580597,True,470,928,4697,479
+resnet18,3,3.25,0.8754480286738351,126,124,512,adversarial,246,229,928,3.250003606081009,True,475,1403,5172,491
+resnet18,4,4.0,0.8913210445468509,126,124,512,adversarial,250,224,1403,4.00000736117363,True,474,1877,5646,498
+resnet18,5,5.0,0.9274516129032258,125,124,512,adversarial,255,235,1877,5.000007301568985,False,490,1877,5646,498

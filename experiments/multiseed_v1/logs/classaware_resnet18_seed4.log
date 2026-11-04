@@ -1,0 +1,31 @@
+resnet18 baseline epoch 1 VBA 0.9491
+resnet18 baseline epoch 2 VBA 0.9443
+resnet18 baseline epoch 3 VBA 0.9085
+resnet18 baseline epoch 4 VBA 0.966
+resnet18 baseline epoch 5 VBA 0.9649
+resnet18 baseline epoch 6 VBA 0.9538
+resnet18 baseline epoch 7 VBA 0.9734
+resnet18 baseline epoch 8 VBA 0.9699
+resnet18 baseline epoch 9 VBA 0.9699
+resnet18 baseline epoch 10 VBA 0.9686
+resnet18 BASELINE {"TBA": 0.9991065046461758, "VBA": 0.9733741615631379, "Rmean": 0.44060221638961794}
+eps=0.5/255  normal=7.1% pneumonia=7.3% mean=7.2%  continue
+eps=1/255  normal=19.8% pneumonia=27.6% mean=23.7%  continue
+eps=2/255  normal=75.4% pneumonia=92.7% mean=84.0%  PASS
+eps=4/255  normal=99.2% pneumonia=100.0% mean=99.6%  PASS
+eps=8/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=1.5/255  normal=44.4% pneumonia=68.3% mean=56.4%  continue
+eps=1.75/255  normal=60.3% pneumonia=82.9% mean=71.6%  continue
+eps=1.875/255  normal=66.7% pneumonia=85.4% mean=76.0%  continue
+resnet18 SESSION 1 attempt 1 eps 2.0 TBA 0.9836 VBA 0.9644 Rmean 0.786 guards False
+resnet18 SESSION 1 attempt 2 eps 2.0 TBA 0.9902 VBA 0.9668 Rmean 0.6642 guards True
+eps=0.5/255  normal=3.2% pneumonia=3.3% mean=3.2%  continue
+eps=1/255  normal=7.9% pneumonia=11.6% mean=9.8%  continue
+eps=2/255  normal=19.8% pneumonia=28.1% mean=24.0%  continue
+eps=4/255  normal=81.0% pneumonia=79.3% mean=80.1%  PASS
+eps=8/255  normal=100.0% pneumonia=100.0% mean=100.0%  PASS
+eps=3/255  normal=50.8% pneumonia=53.7% mean=52.3%  continue
+eps=3.5/255  normal=64.3% pneumonia=64.5% mean=64.4%  continue
+eps=3.75/255  normal=73.0% pneumonia=75.2% mean=74.1%  continue
+resnet18 SESSION 2 attempt 1 eps 4.0 TBA 0.9705 VBA 0.9552 Rmean 0.8451 guards False
+resnet18 SESSION 2 attempt 2 eps 4.0 TBA 0.9867 VBA 0.9623 Rmean 0.7841 guards False
