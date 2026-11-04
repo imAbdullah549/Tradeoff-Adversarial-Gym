@@ -25,6 +25,8 @@ COMPARISONS = [
     ("classaware_guard", "classaware_small", "retries vs fixed small steps"),
     ("classaware_guard", "classaware_guard_clean", "adversarial vs clean feedback (same steps)"),
     ("apgd80_guard", "apgd80", "extra retries with the plain controller"),
+    ("classaware_guard", "apgd80_guard", "class-aware rule with retries"),
+    ("classaware_small", "classaware", "fixed small steps"),
 ]
 METRICS = [("accepted_sessions", "Accepted sessions"), ("accepted_optimizer_steps", "Accepted optimizer steps"),
            ("clean_test_BA", "Clean test BA"), ("robust_test_BA", "Robust test BA (mean)"),
