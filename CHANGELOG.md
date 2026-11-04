@@ -2,6 +2,14 @@
 
 All notable changes to this repository. Research evidence already committed is never edited; new results are added in new folders.
 
+## 0.3.1-draft (2026-11-04)
+
+### Added
+- `gym_in_action_paper.pdf`: the same figure at LNCS text width without a title, as used in the manuscript (`plot_matrix.py` writes it alongside the web figure).
+
+### Fixed
+- README: Guard-Aware accepts 3.2 (CNN) and 4.2 (ResNet-18) of 5 sessions on average, not all 5.
+
 ## 0.3.0-draft (2026-11-04)
 
 ### Added
