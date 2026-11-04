@@ -2,6 +2,16 @@
 
 All notable changes to this repository. Research evidence already committed is never edited; new results are added in new folders.
 
+## 0.3.0-draft (2026-11-04)
+
+### Added
+- `gym_in_action` figure: robustness after each Gym session (validation) and the attack strength chosen per session, with the final strong-test result, for the original Gym, fixed small steps and Guard-Aware.
+- README "Final result" section at the top: the headline table, the new figure, why the original Gym stops, and how to read validation vs test numbers.
+- Run registry: validation vs test numbers explained; exact reproduction of the seed-42 Guard-Aware runs noted.
+
+### Changed
+- README: the multi-seed section is now "All versions compared". D0 CNN robust accuracy is shown as 33.3 (exact mean 33.25), matching the figures.
+
 ## 0.2.0-draft (2026-11-04)
 
 ### Added

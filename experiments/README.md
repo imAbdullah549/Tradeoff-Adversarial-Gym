@@ -86,6 +86,10 @@ Test protocol (`_evaluation/evaluation_protocol.json`): all 624 test images, bud
 
 What is in git: every run's per-session JSON/CSV records, clean logits for every attempt, logs, per-image test results (`_evaluation/per_image/*.npz`), the summary tables (`summary/`) and the figures (`figures/`). What is not: model checkpoints and feedback tensors. They remain on CSC Roihu and will be archived with the final release; their hashes are recorded in `_evaluation/evaluation_protocol.json`.
 
+Two kinds of robustness number appear in this folder. `sessions.csv` and `attempts.csv` hold **validation** robustness under the Gym's own attack, used during training and for checkpoint selection. `_evaluation/` and `summary/` hold the **final test** robustness under the stronger three-attack protocol above; these are the reported results. Validation values are therefore higher than test values.
+
+Seed 42 reproduces the earlier single-seed Guard-Aware runs exactly: `classaware_guard` selects D5 with 62.05% validation robust BA on the Compact CNN (E05) and D4 with 74.03% on ResNet-18 (E06). The other four seeds reach 55–62% (CNN) and 71–74% (ResNet-18), so the five-seed mean is the figure to cite.
+
 Check and redraw everything from the committed files (CPU, no data):
 
 ```sh
@@ -94,7 +98,7 @@ python runner/aggregate.py     --root experiments/multiseed_v1     # rebuild sum
 python runner/plot_matrix.py   --root experiments/multiseed_v1     # rebuild figures/
 ```
 
-The results and figures are summarised in the [main README](../README.md#main-results-multi-seed-study-5-seeds-2-models-8-arms).
+The results and figures are summarised in the [main README](../README.md#final-result).
 
 ## Reproducing
 
