@@ -6,7 +6,7 @@ Faculty of Information Technology, University of Jyväskylä
 [![Status](https://img.shields.io/badge/status-research%20draft-orange)](paper/Adversarial-Gym.pdf)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12-informational)](docs/REPRODUCIBILITY.md)
-[![Evidence check](https://img.shields.io/badge/evidence%20check-3%2C900%2B%20checks-success)](#quick-start-cpu-no-data-needed)
+[![Evidence check](https://img.shields.io/badge/evidence%20check-6%2C800%2B%20checks-success)](#quick-start-cpu-no-data-needed)
 
 > An adversary can act as a **coach**: it supplies images that fool the classifier, labelled with their **original true labels**, and the classifier learns from them, without being allowed to lose its original task.
 
@@ -27,7 +27,44 @@ In each session, the current defender is attacked on original clean fitting imag
   <img src="paper/figures/gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
 </p>
 
-## Key results (single-seed pilot, PneumoniaMNIST+ 128×128)
+## Main results: multi-seed study (5 seeds, 2 models, 8 arms)
+
+Every arm changes **one** thing relative to its neighbour, and all arms with the same seed start from the identical untrained model D0, so differences are paired by seed. Test robustness is measured on all 624 test images under the strongest of three attacks per image (APGD-CE with 3 restarts, margin PGD-100, Square-1000) at budgets 0.5, 1, 2 and 4/255.
+
+| Arm | What it changes | Compact CNN: clean / robust BA (%) | ResNet-18: clean / robust BA (%) |
+|---|---|---:|---:|
+| No Gym training (D0) | starting point | 83.9 / 33.2 | 83.6 / 32.2 |
+| Original Gym (PGD) | the published method | 86.4 / 42.3 | 84.8 / 40.2 ± 10.4 |
+| APGD | stronger attack (APGD-CE) | 86.5 / 42.4 | 85.9 / 44.0 ± 10.2 |
+| APGD + Smart | + class-aware controller rule | 86.2 / 42.4 | 86.0 / 43.9 ± 10.1 |
+| APGD + Smart + small steps | every update uses small fixed steps | 83.6 / 43.9 | 83.3 / 55.4 |
+| APGD + Guard-Aware | + two gentler retries after a rejected update | 85.6 / 44.3 | 82.3 / **57.8** |
+| APGD + Smart + Guard-Aware | both | 85.4 / **44.4** | 82.3 / 57.6 |
+| Guard-Aware on clean images | control: same updates, no adversarial images | 84.1 / 34.6 | 84.2 / 33.3 |
+
+Mean over 5 seeds; ± SD is shown only where it exceeds 3 points (all values: [`by_arm.csv`](experiments/multiseed_v1/summary/by_arm.csv)).
+
+<p align="center">
+  <img src="experiments/multiseed_v1/figures/robustness_by_arm.png" width="760" alt="Robust test balanced accuracy per arm, five seeds per arm, mean and standard deviation, for the compact CNN and ResNet-18">
+</p>
+
+**What the five seeds show**
+
+- **The Gym works, but its guards make it unreliable on ResNet-18.** The original Gym accepts an update in only 2 of 5 ResNet-18 seeds; in the other 3 it keeps D0, hence the ±10-point spread.
+- **Gentle retries fix this in every seed.** Guard-Aware retries raise robust BA in 5 of 5 seeds on both models: +2.0 points on the CNN and +13.8 on ResNet-18 (95% bootstrap CI +6.3 to +21.5). The price is clean accuracy: −0.8 and −3.7 points.
+- **The gain comes from the adversarial images.** The same retries on clean images give almost no robustness (+9.8 and +24.3 points less, 5 of 5 seeds).
+- **The class-aware rule and the attack type make no measurable difference** (all paired differences within 0.3 points, except APGD vs PGD on ResNet-18, where the difference comes from which seeds accept an update).
+- **The gain is uneven across classes.** At 2/255, ResNet-18 with Guard-Aware keeps about 28% of Normal images correct but about 87% of Pneumonia images ([class figure](experiments/multiseed_v1/figures/classwise_2.png)).
+
+<p align="center">
+  <img src="experiments/multiseed_v1/figures/paired_effects.png" width="760" alt="Paired differences in robust test balanced accuracy between arms, each seed shown, with 95% bootstrap intervals">
+</p>
+
+More figures: [clean vs robust trade-off](experiments/multiseed_v1/figures/tradeoff.png) · [accuracy over the attack budget](experiments/multiseed_v1/figures/budget_curves.png) · [per class](experiments/multiseed_v1/figures/classwise_2.png). Every number above is recomputed from the committed logits by `python runner/verify_matrix.py --root experiments/multiseed_v1` (about 14,000 checks, CPU, seconds), and the figures are regenerated and compared pixel by pixel on every push. Run details: [experiments/multiseed_v1](experiments/README.md#multiseed_v1-five-seed-study).
+
+**Scope.** One dataset, two architectures, five seeds, a fixed attack suite; not a comparison with other adversarial-training methods, and not certified or clinical robustness.
+
+## Original single-seed pilot (PneumoniaMNIST+ 128×128)
 
 | Defender | Accepted sessions | Selected checkpoint | Mean test robust balanced accuracy | Clean test BA change |
 |---|---:|:---:|---:|---:|
@@ -57,9 +94,7 @@ Two extensions were developed and run on the CSC Roihu supercomputer (NVIDIA GH2
 
 These are single-seed results. The comparisons are confounded (sessions, feedback volume, optimizer steps, attack type), and the robustness gain is concentrated in the Pneumonia class. Read the run registry, provenance notes and limitations in [experiments/README.md](experiments/README.md) before citing them. The same code re-run on Roihu reaches 1 accepted CNN session instead of the 2 recorded above, because a guard decision flips by 0.07 points across hardware ([details](experiments/README.md#reproducibility-across-platforms)).
 
-### Next: multi-seed experiments
-
-The single-seed results above are being repeated as a controlled multi-seed study with [`runner/`](runner/README.md): seven arms that each change one factor (attack type, class-aware controller, extra retries, fixed small updates, clean-feedback control), two models, five seeds, and a stronger common test with per-image results. At seed 42 the runner reproduces the archived scripts exactly; see [tests/README.md](tests/README.md).
+The multi-seed study above supersedes these single-seed comparisons.
 
 ## Quick start (CPU, no data needed)
 
@@ -81,8 +116,11 @@ If you have `make`, the common tasks are one command each:
 | `make paper` | Build `paper/main.pdf` with `latexmk` |
 | `make manifest` | Re-hash committed files into `MANIFEST.json`, then re-verify |
 | `make verify-experiments` | Recompute every Roihu experiment result from committed files (`smart_gym/verify_experiments.py`) |
+| `make verify-matrix` | Recompute every result of the multi-seed study (`runner/verify_matrix.py`) |
+| `make matrix-figures` | Regenerate the multi-seed figures into `.reproduction/multiseed_figures` |
 | `make clean` | Remove LaTeX build files and `.reproduction/` |
- Full GPU reruns, data download, figure regeneration and the LaTeX build are described in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+
+Full GPU reruns, data download, figure regeneration and the LaTeX build are described in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
 ## Repository layout
 
@@ -100,7 +138,7 @@ If you have `make`, the common tasks are one command each:
 ├── smart_gym/                Smart and Guard-Aware extensions: executed code (byte-identical), verifier, launcher
 ├── runner/                   Multi-seed experiment runner, strong common test, cross-seed summary
 ├── tests/                    Equivalence test (runner = archived scripts) and end-to-end smoke test (CPU)
-├── experiments/              Every CSC Roihu run: results, logits, logs, provenance; run registry in its README
+├── experiments/              Every CSC Roihu run, including multiseed_v1/: results, logits, logs, figures; registry in its README
 ├── docs/
 │   ├── REPRODUCIBILITY.md    Full reproduction guide (CPU checks, GPU reruns, figures, LaTeX)
 │   └── SKILL.md              Project workflow and scientific invariants
@@ -109,6 +147,7 @@ If you have `make`, the common tasks are one command each:
 ├── MANIFEST.json             SHA-256 hashes of every committed file
 ├── requirements-evidence.txt Pinned CPU stack (verification and figures)
 ├── requirements-gpu.txt      Pinned GPU stack (full reruns)
+├── CHANGELOG.md
 ├── CITATION.cff
 └── LICENSE
 ```

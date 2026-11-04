@@ -4,12 +4,14 @@
 PYTHON ?= python
 OUT    ?= .reproduction
 
-.PHONY: help install verify verify-experiments smoke equivalence figures paper manifest clean
+.PHONY: help install verify verify-experiments verify-matrix matrix-figures smoke equivalence figures paper manifest clean
 
 help:
 	@echo "make install   - install the pinned CPU stack (requirements-evidence.txt)"
 	@echo "make verify    - check all committed evidence and file hashes (CPU, no data)"
 	@echo "make verify-experiments - recompute all CSC Roihu experiment results (CPU, no data)"
+	@echo "make verify-matrix - recompute every result of the multi-seed study (CPU, no data, ~10 s)"
+	@echo "make matrix-figures - regenerate the multi-seed figures into $(OUT)/multiseed_figures"
 	@echo "make smoke     - end-to-end CPU test of the multi-seed pipeline on synthetic data (~15 min)"
 	@echo "make equivalence - CPU proof that runner/gym.py reproduces the archived scripts (~1-2 h)"
 	@echo "make figures   - regenerate figures from results/ into $(OUT)/figures"
@@ -25,6 +27,12 @@ verify: install
 
 verify-experiments: install
 	$(PYTHON) smart_gym/verify_experiments.py
+
+verify-matrix: install
+	$(PYTHON) runner/verify_matrix.py --root experiments/multiseed_v1
+
+matrix-figures:
+	$(PYTHON) runner/plot_matrix.py --root experiments/multiseed_v1 --out $(OUT)/multiseed_figures
 
 smoke:
 	$(PYTHON) tests/smoke.py --work $(OUT)/smoke

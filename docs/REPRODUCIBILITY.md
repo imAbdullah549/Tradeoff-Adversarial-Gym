@@ -124,3 +124,12 @@ python tests/equivalence.py all --data .reproduction/synthetic.npz --work .repro
 ```
 
 The smoke test also runs on GitHub whenever runner, test or model code changes.
+
+The completed five-seed study is committed in `experiments/multiseed_v1` (all records, logits and per-image test results; checkpoints and feedback tensors stay on CSC Roihu). It is checked and its figures redrawn without data or a GPU:
+
+```sh
+python runner/verify_matrix.py --root experiments/multiseed_v1                               # ~14,000 checks, seconds
+python runner/plot_matrix.py   --root experiments/multiseed_v1 --out .reproduction/multiseed_figures
+```
+
+Both run on GitHub for every push; the redrawn figures must match the committed ones pixel for pixel.

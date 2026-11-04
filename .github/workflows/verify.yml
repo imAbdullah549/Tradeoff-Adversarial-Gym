@@ -30,6 +30,27 @@ jobs:
       - name: Verify CSC Roihu experiments (guards, metrics, selections, provenance)
         run: python smart_gym/verify_experiments.py
 
+      - name: Verify the multi-seed study (guards, selections, worst case, summary tables)
+        run: python runner/verify_matrix.py --root experiments/multiseed_v1
+
+      - name: Regenerate multi-seed figures and compare with the committed copies
+        run: |
+          python runner/plot_matrix.py --root experiments/multiseed_v1 --out .reproduction/multiseed_figures
+          python - <<'EOF'
+          from pathlib import Path
+          import sys
+          import matplotlib.image as mpimg
+          import numpy as np
+          new, ref = Path(".reproduction/multiseed_figures"), Path("experiments/multiseed_v1/figures")
+          failed = []
+          for f in sorted(new.glob("*.png")):
+              a, b = mpimg.imread(f), mpimg.imread(ref / f.name)
+              same = a.shape == b.shape and np.array_equal(a, b)
+              print(("OK      " if same else "DIFFERS ") + f.name)
+              failed += [] if same else [f.name]
+          sys.exit(1 if failed else 0)
+          EOF
+
       - name: Check the common-test launcher resolves every input
         run: |
           python smart_gym/reproduce_common_eval.py compare_guardD5_common_apgd --data /dev/null --out /tmp/x --dry-run 2>&1 | grep -q "missing checkpoint" && echo "Launcher OK (checkpoints are release artifacts, not in git)"

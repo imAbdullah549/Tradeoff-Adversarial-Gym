@@ -8,6 +8,8 @@ Code for the controlled, multi-seed experiments of the paper. The archived singl
 | [`run_matrix.py`](run_matrix.py) | Runs every arm × model × seed, several in parallel on one GPU, resumable; then optionally the common test and the summary. |
 | [`evaluate.py`](evaluate.py) | Frozen common test on all 624 test images with three attacks (APGD-CE multi-restart, the Original Gym's margin PGD, gradient-free Square). Saves per-image results. |
 | [`aggregate.py`](aggregate.py) | Mean ± SD over seeds per arm, and paired comparisons between arms (same seed = same D0). |
+| [`verify_matrix.py`](verify_matrix.py) | CPU, NumPy-only check of a finished results folder: recomputes every guard decision, accuracy, selection, controller choice, the per-image worst case and the summary tables from the saved logits. |
+| [`plot_matrix.py`](plot_matrix.py) | Publication figures (PNG 300 dpi + SVG, deterministic) from a finished results folder into `<root>/figures/`. |
 
 ## Experimental arms
 
@@ -81,3 +83,12 @@ From the archived Roihu runs: a 5-session Compact CNN run takes about 3.5 minute
 ## Outputs
 
 Each run folder has the same files as the archived runs (`sessions.csv`, `attempts.csv`, logits, `*_selection.json`, …) plus `run_config.json`: arm, every option, script SHA-256 hashes, git commit, environment and timing. `matrix_plan.json` fixes the plan and the code hashes; resuming with different code is refused, so results from different code versions never mix.
+
+After a study has finished and been copied into `experiments/` (without checkpoints and feedback tensors), check and plot it on any CPU:
+
+```sh
+python runner/verify_matrix.py --root experiments/multiseed_v1
+python runner/plot_matrix.py   --root experiments/multiseed_v1
+```
+
+The first completed study, `experiments/multiseed_v1`, is described in the [run registry](../experiments/README.md#multiseed_v1-five-seed-study).
