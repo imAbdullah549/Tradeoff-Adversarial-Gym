@@ -3,6 +3,7 @@
 Reads <root>/summary/per_run.csv and <root>/_evaluation/ and writes PNG (300 dpi)
 and SVG files to <root>/figures/:
 
+    gym_in_action           progress per session (validation) and final strong test, three key arms
     robustness_by_arm       robust test BA per arm, every seed as a dot, mean ± SD
     tradeoff                clean vs robust test BA per arm (mean ± SD)
     paired_effects          planned paired comparisons: mean difference, 95% bootstrap, every seed
@@ -242,6 +243,59 @@ def classwise(runs, out):
     save(fig, out, "classwise_2")
 
 
+def gym_in_action(root, runs, out):
+    """Session-by-session progress (validation) with the final common test (test) at the right."""
+    show = [("original_gym", "Original Gym (PGD)", ROLE["gym"][0], "-", "o", True),
+            ("classaware_small", "APGD + Smart + small steps", ROLE["gentle"][0], "--", "s", False),
+            ("apgd80_guard", "APGD + Guard-Aware", ROLE["gentle"][0], "-", "D", True)]
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.2), sharex="col", gridspec_kw={"height_ratios": [1.7, 1]})
+    xt = 7.0
+    for j, (model, title) in enumerate(MODELS):
+        top, bot = axes[0, j], axes[1, j]
+        for k, (arm, label, color, ls, mk, band) in enumerate(show):
+            traj, eps = [], [[] for _ in range(6)]
+            for d in sorted((root / arm / model).glob("seed*")):
+                with open(d / "sessions.csv", newline="") as f:
+                    rows = {int(r["session"]): r for r in csv.DictReader(f)}
+                last, tr = None, []
+                for s in range(6):
+                    last = rows.get(s, last)
+                    tr.append(100 * float(last["validation_mean_robust_BA"]))
+                    if s in rows and s > 0:
+                        eps[s].append(float(rows[s]["selected_control_epsilon_255"]))
+                traj.append(tr)
+            traj = np.array(traj); mu, sd = traj.mean(0), traj.std(0, ddof=1); x = np.arange(6)
+            if band:
+                top.fill_between(x, mu - sd, mu + sd, color=color, alpha=.12, lw=0, zorder=1)
+            top.plot(x, mu, ls=ls, color=color, lw=2, marker=mk, ms=5, mec=SURFACE, mew=1, zorder=3)
+            test = np.array(list(values(runs, arm, model, "robust_test_BA").values())) * 100
+            xk = xt + (k - 1) * .75
+            top.errorbar(xk, test.mean(), yerr=test.std(ddof=1), fmt=mk, ms=5.5, color=color, mec=SURFACE, mew=1,
+                         elinewidth=1.4, capsize=0, zorder=4)
+            top.text(xk + .12, test.mean(), f"{test.mean():.1f}", fontsize=6.5, color=INK, ha="left", va="center", zorder=5,
+                     bbox=dict(facecolor=SURFACE, edgecolor="none", pad=.2, alpha=.85))
+            es = [s for s in range(1, 6) if eps[s]]
+            bot.plot(es, [np.mean(eps[s]) for s in es], ls=ls, color=color, lw=2, marker=mk, ms=5, mec=SURFACE, mew=1)
+        base = np.array(list(values(runs, "baseline_D0", model, "robust_test_BA").values())) * 100
+        top.axhline(base.mean(), xmin=0, xmax=1, color=ROLE["none"][0], lw=1, ls=":", zorder=2)
+        top.text(-.25, base.mean() + .4, f"untrained D0 on the test: {base.mean():.1f}", fontsize=6.8, color=INK2, va="bottom")
+        top.axvline(5.8, color=INK2, lw=.8, ls=":")
+        top.set_title(title, pad=16); top.grid(axis="y", color=GRID, lw=.8); bot.grid(axis="y", color=GRID, lw=.8)
+        top.set_axisbelow(True); bot.set_axisbelow(True)
+        bot.set_xticks(list(range(6)) + [xt]); bot.set_xticklabels(["D0", "1", "2", "3", "4", "5", "final\ntest"])
+        bot.set_xlim(-.4, xt + 1.35); bot.set_ylim(0, 5.6); bot.set_xlabel("Gym session")
+        top.text(2.5, 1.0, "during training: validation, Gym's own attack", transform=top.get_xaxis_transform(),
+                 ha="center", va="bottom", fontsize=7, color=INK2)
+        top.text(xt + .2, 1.0, "strong test", transform=top.get_xaxis_transform(), ha="center", va="bottom", fontsize=7, color=INK2)
+    axes[0, 0].set_ylabel("Robust balanced accuracy (%)")
+    axes[1, 0].set_ylabel("Attack strength chosen\n(ε × 1/255)")
+    fig.suptitle("The Gym in action: the original Gym stops after one session, Guard-Aware keeps learning (5 seeds, mean ± SD)", fontsize=9.5, y=1.0)
+    handles = [plt.Line2D([], [], color=c, ls=ls, marker=mk, lw=2, mec=SURFACE, label=l) for _, l, c, ls, mk, _ in show]
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(.5, -.05), fontsize=8)
+    fig.tight_layout(rect=(0, .02, 1, .97))
+    save(fig, out, "gym_in_action")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--root", type=Path, required=True)
@@ -249,7 +303,7 @@ def main():
     a = ap.parse_args()
     style(); runs = load(a.root)
     out = a.out or a.root / "figures"; out.mkdir(parents=True, exist_ok=True)
-    robustness_by_arm(runs, out); tradeoff(runs, out); paired_effects(runs, out); budget_curves(a.root, runs, out); classwise(runs, out)
+    gym_in_action(a.root, runs, out); robustness_by_arm(runs, out); tradeoff(runs, out); paired_effects(runs, out); budget_curves(a.root, runs, out); classwise(runs, out)
     print("wrote", sorted(p.name for p in out.glob("*.png")))
 
 
