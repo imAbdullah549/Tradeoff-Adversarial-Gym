@@ -28,7 +28,7 @@ Faculty of Information Technology, University of Jyväskylä
 </p>
 
 - **Why the original Gym stops:** its full-size first update never passed the guards in any run, and every rejected update failed the 1-point training-accuracy guard. It therefore improves in session 1 at most (on ResNet-18, in only 2 of 5 seeds) and then stalls.
-- **Guard-Aware keeps going for all 5 sessions**, and the controller automatically raises the attack strength as the defender gets stronger (bottom row).
+- **Guard-Aware keeps going:** it accepts 3.2 (CNN) and 4.2 (ResNet-18) of 5 sessions on average, against 1.0 and 0.4 for the original Gym, and the controller automatically raises the attack strength as the defender gets stronger (bottom row).
 - **The cost** is some clean accuracy: −0.8 points (CNN) and −3.7 points (ResNet-18).
 
 *How to read the numbers:* robust accuracy is the balanced accuracy on all 624 test images under the strongest of three attacks (APGD-CE, margin PGD, Square), averaged over budgets 0.5–4/255 and over 5 seeds. The session curves show progress during training on validation images with the Gym's own, weaker attack, so they are higher than the final test values.

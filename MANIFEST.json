@@ -73,13 +73,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2454,
-      "sha256": "e347ff3b48dfdebff12abf2e1147a1f0f4c07f31025960060f8a58fbcdaf389e"
+      "bytes": 2764,
+      "sha256": "007b9c3fa6e82509156a9ff84465a10fb34ab50c764dadfd6d90837ed74aa752"
     },
     {
       "path": "CITATION.cff",
       "bytes": 1258,
-      "sha256": "b6d3f884ee0ca38eabef2693ff8c8cec038645deebb3ba76a8140d89794b1d8f"
+      "sha256": "7131cbf704833f84f2bca3c31006ae67f43900be3a36d604a6c4d15ec528abcc"
     },
     {
       "path": "LICENSE",
@@ -93,8 +93,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14693,
-      "sha256": "6fa1faed70414d791cd379792018fabdb698ef94ef59c849659e16b7b6d8758d"
+      "bytes": 14783,
+      "sha256": "3a8f4fee69738bf20166f1e1841d7713b9e1c53a53f6a060655565e345cb6c45"
     },
     {
       "path": "code/download_data.py",
@@ -12487,6 +12487,11 @@
       "sha256": "5304d1c73ff13ba2e38aff763230129b2c83936b64f4f53bbd184ce927dd9c1f"
     },
     {
+      "path": "experiments/multiseed_v1/figures/gym_in_action_paper.pdf",
+      "bytes": 31516,
+      "sha256": "5924938cc23a406350553c79791b83d9706e6df0ce3957efe09dbeadb9bdf5f5"
+    },
+    {
       "path": "experiments/multiseed_v1/figures/paired_effects.png",
       "bytes": 311608,
       "sha256": "a63132f5c7bc3d3e9896e1dfffe50489dbbfe03f72f39e53dff9cdbfaf009a98"
@@ -15443,8 +15448,8 @@
     },
     {
       "path": "runner/plot_matrix.py",
-      "bytes": 18880,
-      "sha256": "17fa31614ad21f532230e5c0e4f829373d7671619a962ecdc0a08a200c2f8394"
+      "bytes": 19536,
+      "sha256": "cfa63413a7378ecc4a21186602ad22b6723ddf70789f2a277b9507cb7194b810"
     },
     {
       "path": "runner/run_matrix.py",
