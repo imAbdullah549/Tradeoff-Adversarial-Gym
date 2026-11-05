@@ -51,6 +51,23 @@ jobs:
           sys.exit(1 if failed else 0)
           EOF
 
+      - name: Verify the per-session test evaluation (against its files and the frozen evaluation)
+        run: python runner/check_session_eval.py --root experiments/multiseed_v1
+
+      - name: Regenerate the per-session trajectory figure and compare with the committed copy
+        run: |
+          python runner/plot_trajectory.py --root experiments/multiseed_v1 --arm apgd80_guard --seed 42 --out .reproduction/trajectory
+          python - <<'EOF'
+          import sys
+          import matplotlib.image as mpimg
+          import numpy as np
+          a = mpimg.imread(".reproduction/trajectory/trajectory_apgd80_guard_seed42.png")
+          b = mpimg.imread("experiments/multiseed_v1/figures/trajectory_apgd80_guard_seed42.png")
+          same = a.shape == b.shape and np.array_equal(a, b)
+          print(("OK      " if same else "DIFFERS ") + "trajectory_apgd80_guard_seed42.png")
+          sys.exit(0 if same else 1)
+          EOF
+
       - name: Check the common-test launcher resolves every input
         run: |
           python smart_gym/reproduce_common_eval.py compare_guardD5_common_apgd --data /dev/null --out /tmp/x --dry-run 2>&1 | grep -q "missing checkpoint" && echo "Launcher OK (checkpoints are release artifacts, not in git)"

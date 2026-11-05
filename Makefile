@@ -30,9 +30,11 @@ verify-experiments: install
 
 verify-matrix: install
 	$(PYTHON) runner/verify_matrix.py --root experiments/multiseed_v1
+	$(PYTHON) runner/check_session_eval.py --root experiments/multiseed_v1
 
 matrix-figures:
 	$(PYTHON) runner/plot_matrix.py --root experiments/multiseed_v1 --out $(OUT)/multiseed_figures
+	$(PYTHON) runner/plot_trajectory.py --root experiments/multiseed_v1 --arm apgd80_guard --seed 42 --out $(OUT)/multiseed_figures
 
 smoke:
 	$(PYTHON) tests/smoke.py --work $(OUT)/smoke

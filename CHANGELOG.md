@@ -2,6 +2,14 @@
 
 All notable changes to this repository. Research evidence already committed is never edited; new results are added in new folders.
 
+## 0.4.0-draft (2026-11-05)
+
+### Added
+- `experiments/multiseed_v1/_evaluation_sessions`: test results (three-attack protocol) for every accepted checkpoint of the ten Guard-Aware (`apgd80_guard`) runs, 47 checkpoints, run on CSC Roihu with `evaluate.py --all-sessions`. Report only; selection unchanged.
+- `runner/plot_trajectory.py`: per-session trajectory figure in the design of the pilot figure, used in the manuscript (`figures/trajectory_apgd80_guard_seed42.*`).
+- `runner/check_session_eval.py`: verifies the per-session results against their files and the frozen evaluation (4,055 checks; 1 of 49,920 worst-case decisions differs, GPU non-determinism on ResNet-18).
+- CI runs the new checker and redraws the trajectory figure pixel for pixel; `make verify-matrix` and `make matrix-figures` include them.
+
 ## 0.3.2-draft (2026-11-05)
 
 ### Added
