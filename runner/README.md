@@ -6,7 +6,7 @@ Code for the controlled, multi-seed experiments of the paper. The archived singl
 |---|---|
 | [`gym.py`](gym.py) | One Gym run: one model, one training seed, one experimental arm. Imports the Original Gym (`code/run_gym.py`) unchanged and overrides only the parts that differ between arms. |
 | [`run_matrix.py`](run_matrix.py) | Runs every arm × model × seed, several in parallel on one GPU, resumable; then optionally the common test and the summary. |
-| [`evaluate.py`](evaluate.py) | Frozen common test on all 624 test images with three attacks (APGD-CE multi-restart, the Original Gym's margin PGD, gradient-free Square). Saves per-image results. |
+| [`evaluate.py`](evaluate.py) | Frozen common test on all 624 test images with three attacks (APGD-CE multi-restart, the Original Gym's margin PGD, gradient-free Square). Saves per-image results. With `--all-sessions` it also tests every accepted checkpoint D1..Dk (report only; the selection is already fixed by validation). |
 | [`aggregate.py`](aggregate.py) | Mean ± SD over seeds per arm, and paired comparisons between arms (same seed = same D0). |
 | [`verify_matrix.py`](verify_matrix.py) | CPU, NumPy-only check of a finished results folder: recomputes every guard decision, accuracy, selection, controller choice, the per-image worst case and the summary tables from the saved logits. |
 | [`plot_matrix.py`](plot_matrix.py) | Publication figures (PNG 300 dpi + SVG, deterministic) from a finished results folder into `<root>/figures/`. |
