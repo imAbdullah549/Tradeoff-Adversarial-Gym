@@ -1,0 +1,513 @@
+{
+  "settings": {
+    "attacks": [
+      "apgd",
+      "pgd",
+      "square"
+    ],
+    "apgd_iters": 100,
+    "apgd_restarts": 3,
+    "pgd_steps": 100,
+    "square_queries": 1000,
+    "batch_size": 128,
+    "budgets_255": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ]
+  },
+  "seed_base": 20261028,
+  "n_test": 624,
+  "dataset_sha256": "a03c2ecea389a0ee449ebffe1e07171ca3dab488f6e04919f94ac83f5e7af25b",
+  "checkpoints": {
+    "baseline|compact_cnn|seed1|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed1/checkpoints/compact_cnn_D0.pt",
+      "sha256": "32c502c1865f6a11b3f65badb2243d1b725b384942c3f57074902f5764502d68"
+    },
+    "apgd80_guard|compact_cnn|seed1|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed1/checkpoints/compact_cnn_D1.pt",
+      "sha256": "d0542851ca796dce9ab0436e95133106d7cc0d6a751eaf7e91fda1ad3d53bff2"
+    },
+    "apgd80_guard|compact_cnn|seed1|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed1/checkpoints/compact_cnn_D2.pt",
+      "sha256": "fdbbaa4398f0265ac2377657eddc77341e0cb6ea87ceeb741339642b36ad1555"
+    },
+    "baseline|compact_cnn|seed2|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed2/checkpoints/compact_cnn_D0.pt",
+      "sha256": "04a2113305fc91af2fc4c62ed17530afaf47b99e00ec2627f16e17cf30f59517"
+    },
+    "apgd80_guard|compact_cnn|seed2|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed2/checkpoints/compact_cnn_D1.pt",
+      "sha256": "3c0834e72a5fd3042050556d37ccbf0e3282ff1e100d9f3ebac3e295f78f4a75"
+    },
+    "apgd80_guard|compact_cnn|seed2|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed2/checkpoints/compact_cnn_D2.pt",
+      "sha256": "73ed134b39269e3dacdeb15779a488175d8c4c75fb60d7a348355185d91d7f1a"
+    },
+    "apgd80_guard|compact_cnn|seed2|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed2/checkpoints/compact_cnn_D3.pt",
+      "sha256": "4763b6f7454d16a8b59bb23df584af181c02582188a6193444ed4dba78951e0d"
+    },
+    "baseline|compact_cnn|seed3|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed3/checkpoints/compact_cnn_D0.pt",
+      "sha256": "5da6686941f5a9b36be2ed408a0ca59e5c6182dd86ac68c8f32ec33c1ab29823"
+    },
+    "apgd80_guard|compact_cnn|seed3|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed3/checkpoints/compact_cnn_D1.pt",
+      "sha256": "6642ffaa3d48769e3ab34b36009744377683c469ac4371bfe1d2a494a907ff05"
+    },
+    "apgd80_guard|compact_cnn|seed3|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed3/checkpoints/compact_cnn_D2.pt",
+      "sha256": "9e3cf2dad6f7905d91355ebd93b8a14caee3c1e998f92b87122de1a6814d3af2"
+    },
+    "apgd80_guard|compact_cnn|seed3|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed3/checkpoints/compact_cnn_D3.pt",
+      "sha256": "faf8c2955f2760e0e1eba6bd1098ae4f2418edf5eb9b0a5e050cf93ae5ef7f26"
+    },
+    "baseline|compact_cnn|seed4|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed4/checkpoints/compact_cnn_D0.pt",
+      "sha256": "0f08435ce915c1d25e3f285182bdbb7e3c2124769c760bbd2cf5af45e5c97643"
+    },
+    "apgd80_guard|compact_cnn|seed4|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed4/checkpoints/compact_cnn_D1.pt",
+      "sha256": "42ae90b664f71e4f2aafc72f741e5c60e882e382ddf8d613bf53be6da64868e6"
+    },
+    "apgd80_guard|compact_cnn|seed4|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed4/checkpoints/compact_cnn_D2.pt",
+      "sha256": "c22270c148c8ed95898e15975b4f3206d6b54d8443cbb63194f43d6704f3c554"
+    },
+    "apgd80_guard|compact_cnn|seed4|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed4/checkpoints/compact_cnn_D3.pt",
+      "sha256": "f890e7a58f06a3b0f56e1cd069eaad8e556fd79cd527da5801440bce10fe5ca1"
+    },
+    "baseline|compact_cnn|seed42|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed42/checkpoints/compact_cnn_D0.pt",
+      "sha256": "de8747ee49ec3807b28d3ab203521df0581eaed0f61dab70f0d28f4b8f4f3291"
+    },
+    "apgd80_guard|compact_cnn|seed42|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed42/checkpoints/compact_cnn_D1.pt",
+      "sha256": "b51b3b22f20373cc6d33d4ad0dc239bfcc7fe97acfb793af9eb7e30397b2214a"
+    },
+    "apgd80_guard|compact_cnn|seed42|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed42/checkpoints/compact_cnn_D2.pt",
+      "sha256": "7a7d66f944926b78701c39545ff67c033e95eaebc7076696329a282091f556ae"
+    },
+    "apgd80_guard|compact_cnn|seed42|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed42/checkpoints/compact_cnn_D3.pt",
+      "sha256": "986955d0f89af89220dc7e429211d7fc76b3f433c80c2ac686dc51ef52adba9d"
+    },
+    "apgd80_guard|compact_cnn|seed42|D4": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed42/checkpoints/compact_cnn_D4.pt",
+      "sha256": "a9557a22ea305130c59a0911ed3f082ede77d281863e3ff89167fdcc5ba0fc31"
+    },
+    "apgd80_guard|compact_cnn|seed42|D5": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/compact_cnn/seed42/checkpoints/compact_cnn_D5.pt",
+      "sha256": "0815b3cb9d56d3c613576d2c9d45ba36b423b0adeb7401abbc98344e487f947e"
+    },
+    "baseline|resnet18|seed1|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed1/checkpoints/resnet18_D0.pt",
+      "sha256": "59f00f33b0f84ca2704e97a24520b5c9697e6f837f9a985b57dec9d655ce9262"
+    },
+    "apgd80_guard|resnet18|seed1|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed1/checkpoints/resnet18_D1.pt",
+      "sha256": "08946db57469337940fcf57872b12918c76a6bca50638ef13fa6602ba28ff06d"
+    },
+    "apgd80_guard|resnet18|seed1|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed1/checkpoints/resnet18_D2.pt",
+      "sha256": "88aec098863fb8c3962264a37294ca7b6f4b4b8a61df6aeb49ee2e1b05e043f6"
+    },
+    "apgd80_guard|resnet18|seed1|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed1/checkpoints/resnet18_D3.pt",
+      "sha256": "6c69dd733a627335cd6cfa1a272e227d78031186ac2f37bdfe750b02fd47bc40"
+    },
+    "apgd80_guard|resnet18|seed1|D4": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed1/checkpoints/resnet18_D4.pt",
+      "sha256": "eafefeea770df04caff8ab0f67f9af2b113205baf5aac5ad34e110f65847dc9a"
+    },
+    "apgd80_guard|resnet18|seed1|D5": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed1/checkpoints/resnet18_D5.pt",
+      "sha256": "610b09c1e01f3f9feac71520dfd6cf8957fb1db2137746d0f952a42654563c36"
+    },
+    "baseline|resnet18|seed2|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed2/checkpoints/resnet18_D0.pt",
+      "sha256": "c8fd433c17d600f052ad3a2b801e747afe04ccdce3e924d70c8e4ab6fe5069f9"
+    },
+    "apgd80_guard|resnet18|seed2|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed2/checkpoints/resnet18_D1.pt",
+      "sha256": "40a13b5086a80024df350d1fa168277eb263f1304ce6d74c4e6bc9323c778928"
+    },
+    "apgd80_guard|resnet18|seed2|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed2/checkpoints/resnet18_D2.pt",
+      "sha256": "dc1ec08ccd6f6f463802dafa5d5598ce62329ead105cde4cc5b55c9ef91a7192"
+    },
+    "apgd80_guard|resnet18|seed2|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed2/checkpoints/resnet18_D3.pt",
+      "sha256": "f56d04522f91a935317e6f29764292e2d0f4a1bbcbceb18b17f7e0a0b1c1789f"
+    },
+    "baseline|resnet18|seed3|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed3/checkpoints/resnet18_D0.pt",
+      "sha256": "ee3c520b8cd4bb3e2dab6fce019e2ef9a5756953fd0b18445aaf3a32199b3693"
+    },
+    "apgd80_guard|resnet18|seed3|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed3/checkpoints/resnet18_D1.pt",
+      "sha256": "e5a0cda38ee08f477de2127ba9c253c44b7468928eca20692d907abeca0bf334"
+    },
+    "apgd80_guard|resnet18|seed3|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed3/checkpoints/resnet18_D2.pt",
+      "sha256": "87a059d5d6f3b1d1a1fba752a96876e3f37c7a9f47f7454d7716575221f9578b"
+    },
+    "apgd80_guard|resnet18|seed3|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed3/checkpoints/resnet18_D3.pt",
+      "sha256": "cec935d962f4aeb8297ad8b8bfeaefeb0e27c7a1d389cdeb2e1f1c8e7e4329a7"
+    },
+    "apgd80_guard|resnet18|seed3|D4": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed3/checkpoints/resnet18_D4.pt",
+      "sha256": "495ce945ac7ed7b89ad7fbe79ad5c2e9329f3cef109cecfafde5287f50a33636"
+    },
+    "apgd80_guard|resnet18|seed3|D5": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed3/checkpoints/resnet18_D5.pt",
+      "sha256": "23c72051fbd9f2139424d74398da8dea7aafa50e46e53c22acda6cc555a4c057"
+    },
+    "baseline|resnet18|seed4|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed4/checkpoints/resnet18_D0.pt",
+      "sha256": "f6b1e7c32a9a5599c7808f9047117c2775e7064ba5ec1dad1a4644293c38307b"
+    },
+    "apgd80_guard|resnet18|seed4|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed4/checkpoints/resnet18_D1.pt",
+      "sha256": "4fc64218d7d928ae7008672ae173b3bc3d53856bd091fd4082c15b137b063787"
+    },
+    "apgd80_guard|resnet18|seed4|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed4/checkpoints/resnet18_D2.pt",
+      "sha256": "b7e16a3005d0d91ee60d8a07681c6a8bc8fc76f9bf92d0c8c1e921dc8203d46c"
+    },
+    "apgd80_guard|resnet18|seed4|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed4/checkpoints/resnet18_D3.pt",
+      "sha256": "b3b44281c1e898710313b05fdd73f6d570e4c0fcde7e172b8995c26c07b20e6e"
+    },
+    "baseline|resnet18|seed42|D0": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed42/checkpoints/resnet18_D0.pt",
+      "sha256": "d64cc1e321ca2a6799ef7369f341930d5d097fee0e1dd18d6a74e3f30e3fcc8b"
+    },
+    "apgd80_guard|resnet18|seed42|D1": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed42/checkpoints/resnet18_D1.pt",
+      "sha256": "c0b5905dd690ff21385185d2ba6f4cdd4790ac9b88f5631bfeb17e7348c68ecd"
+    },
+    "apgd80_guard|resnet18|seed42|D2": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed42/checkpoints/resnet18_D2.pt",
+      "sha256": "b133db10356f3844bd3a9133a9aff40425f42442ae5e719cd26e4715d70e9b8e"
+    },
+    "apgd80_guard|resnet18|seed42|D3": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed42/checkpoints/resnet18_D3.pt",
+      "sha256": "44695ab32a72dab5b4b05ae66b3ecffa3b32153b1881bebaea9a9c1c7f3c874f"
+    },
+    "apgd80_guard|resnet18|seed42|D4": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed42/checkpoints/resnet18_D4.pt",
+      "sha256": "e68f92306c49dcdbf8119088f0b2dafa1d0b367f2574db5646173ead9efde1fa"
+    },
+    "apgd80_guard|resnet18|seed42|D5": {
+      "path": "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/apgd80_guard/resnet18/seed42/checkpoints/resnet18_D5.pt",
+      "sha256": "46148697fd3f3862f4baa1502a99abb0f99a804081e9ed58e805eda59dd76d2a"
+    }
+  },
+  "script_sha256": {
+    "runner/evaluate.py": "598c8f1f244027c0a118ad81cde15c93ca1bfce248c65eb92fe148425ba8f817",
+    "code/run_study.py": "2cd5598ece27b7a3ffbede2ce7f681e68e46d092ff1c29a4252fc3922bcb40bf",
+    "smart_gym/code/smart_attack.py": "f675e61c8dc4370f9d0e7112ce6d057d09e4028b5f9a52074f8efd9fe3162727",
+    "autoattack/autopgd_base.py": "6d18fa7da2c23a86046872a9bed82b1eb9f7a6519829cd3d797189759a7c2b37",
+    "autoattack/square.py": "587bbbf846f4ff9d5f643c6c732e2786188cb6baee65ae97a7dcf97c916cdb6e"
+  },
+  "checkpoint_scope": "every accepted session (report only; selection fixed by validation)",
+  "robust_definition": "image robust at a budget only if correct under every attack (worst case per image, clean mistakes stay mistakes)",
+  "warning": "Official test split was examined in earlier exploration; do not tune methods or checkpoint choices on these results.",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.13.0+cu130",
+    "numpy": "2.5.2",
+    "gpu": "NVIDIA GH200 120GB"
+  },
+  "timing_seconds": {
+    "baseline|compact_cnn|seed1|D0": {
+      "apgd": 17.120893882005475,
+      "pgd": 13.14619701198535,
+      "square": 41.17271472996799,
+      "total_seconds": 72.02234825800406
+    },
+    "apgd80_guard|compact_cnn|seed1|D1": {
+      "apgd": 16.840440930973273,
+      "pgd": 13.089640285004862,
+      "square": 41.41032191697741,
+      "total_seconds": 71.35472878394648
+    },
+    "apgd80_guard|compact_cnn|seed1|D2": {
+      "apgd": 17.432182891003322,
+      "pgd": 12.92297839204548,
+      "square": 41.17293570499169,
+      "total_seconds": 71.54538138699718
+    },
+    "baseline|compact_cnn|seed2|D0": {
+      "apgd": 15.814945793012157,
+      "pgd": 13.117422579030972,
+      "square": 40.87381130398717,
+      "total_seconds": 69.82031227700645
+    },
+    "apgd80_guard|compact_cnn|seed2|D1": {
+      "apgd": 17.561673968972173,
+      "pgd": 13.129882740031462,
+      "square": 41.74784743000055,
+      "total_seconds": 72.4537861419958
+    },
+    "apgd80_guard|compact_cnn|seed2|D2": {
+      "apgd": 17.850472072022967,
+      "pgd": 13.141164508007932,
+      "square": 41.625728430983145,
+      "total_seconds": 72.63334665703587
+    },
+    "apgd80_guard|compact_cnn|seed2|D3": {
+      "apgd": 19.004026960988995,
+      "pgd": 13.12175303697586,
+      "square": 41.0346239489736,
+      "total_seconds": 73.1775125740096
+    },
+    "baseline|compact_cnn|seed3|D0": {
+      "apgd": 16.574735881993547,
+      "pgd": 13.10512533999281,
+      "square": 41.11673068400705,
+      "total_seconds": 70.81090200797189
+    },
+    "apgd80_guard|compact_cnn|seed3|D1": {
+      "apgd": 18.76554087101249,
+      "pgd": 13.074492166982964,
+      "square": 41.03166279103607,
+      "total_seconds": 72.887320394977
+    },
+    "apgd80_guard|compact_cnn|seed3|D2": {
+      "apgd": 19.364415399963036,
+      "pgd": 13.099635660997592,
+      "square": 41.153087842976674,
+      "total_seconds": 73.63434676197357
+    },
+    "apgd80_guard|compact_cnn|seed3|D3": {
+      "apgd": 18.505155688035302,
+      "pgd": 12.98963696899591,
+      "square": 41.3498785260017,
+      "total_seconds": 72.86036208295263
+    },
+    "baseline|compact_cnn|seed4|D0": {
+      "apgd": 15.921538304013666,
+      "pgd": 12.986641067021992,
+      "square": 41.030952630972024,
+      "total_seconds": 69.95616629603319
+    },
+    "apgd80_guard|compact_cnn|seed4|D1": {
+      "apgd": 16.147997700958513,
+      "pgd": 12.99603111599572,
+      "square": 41.667397184995934,
+      "total_seconds": 70.82809502398595
+    },
+    "apgd80_guard|compact_cnn|seed4|D2": {
+      "apgd": 16.74926164804492,
+      "pgd": 13.040168073028326,
+      "square": 41.312003426020965,
+      "total_seconds": 71.11578260804527
+    },
+    "apgd80_guard|compact_cnn|seed4|D3": {
+      "apgd": 16.925329613033682,
+      "pgd": 13.036439958028495,
+      "square": 41.177368315984495,
+      "total_seconds": 71.1563736780081
+    },
+    "baseline|compact_cnn|seed42|D0": {
+      "apgd": 16.85289640398696,
+      "pgd": 13.092403749993537,
+      "square": 41.68497024697717,
+      "total_seconds": 71.64603947597789
+    },
+    "apgd80_guard|compact_cnn|seed42|D1": {
+      "apgd": 17.045235069992486,
+      "pgd": 13.138975291978568,
+      "square": 41.653874117997475,
+      "total_seconds": 71.85722070699558
+    },
+    "apgd80_guard|compact_cnn|seed42|D2": {
+      "apgd": 16.912148108007386,
+      "pgd": 13.067612522980198,
+      "square": 41.37413529999321,
+      "total_seconds": 71.37096385500627
+    },
+    "apgd80_guard|compact_cnn|seed42|D3": {
+      "apgd": 18.006248966034036,
+      "pgd": 13.079703424009494,
+      "square": 41.30713744397508,
+      "total_seconds": 72.40837933495641
+    },
+    "apgd80_guard|compact_cnn|seed42|D4": {
+      "apgd": 18.59428557002684,
+      "pgd": 13.070862238004338,
+      "square": 41.20024676196044,
+      "total_seconds": 72.88214861101005
+    },
+    "apgd80_guard|compact_cnn|seed42|D5": {
+      "apgd": 18.466553221980575,
+      "pgd": 13.104110099026002,
+      "square": 41.212793729966506,
+      "total_seconds": 72.79766558198025
+    },
+    "baseline|resnet18|seed1|D0": {
+      "apgd": 35.8618796839728,
+      "pgd": 25.821926116012037,
+      "square": 81.95700189500349,
+      "total_seconds": 143.9029842420132
+    },
+    "apgd80_guard|resnet18|seed1|D1": {
+      "apgd": 36.881248428020626,
+      "pgd": 26.130201773019508,
+      "square": 83.66894992999732,
+      "total_seconds": 146.86637443699874
+    },
+    "apgd80_guard|resnet18|seed1|D2": {
+      "apgd": 37.11389860097552,
+      "pgd": 25.995184239989612,
+      "square": 83.66513062902959,
+      "total_seconds": 146.98525227501523
+    },
+    "apgd80_guard|resnet18|seed1|D3": {
+      "apgd": 42.01709955197293,
+      "pgd": 25.890188307967037,
+      "square": 83.99182525801007,
+      "total_seconds": 152.06866519601317
+    },
+    "apgd80_guard|resnet18|seed1|D4": {
+      "apgd": 43.6567165160086,
+      "pgd": 26.048158538003918,
+      "square": 83.90921321697533,
+      "total_seconds": 153.79239103599684
+    },
+    "apgd80_guard|resnet18|seed1|D5": {
+      "apgd": 44.207701906969305,
+      "pgd": 25.268979707034305,
+      "square": 83.90737612900557,
+      "total_seconds": 153.56632326002
+    },
+    "baseline|resnet18|seed2|D0": {
+      "apgd": 37.279671567026526,
+      "pgd": 26.307544975948986,
+      "square": 83.83957747300155,
+      "total_seconds": 147.5747466289904
+    },
+    "apgd80_guard|resnet18|seed2|D1": {
+      "apgd": 41.51435585098807,
+      "pgd": 24.639271673979238,
+      "square": 84.68145138799446,
+      "total_seconds": 150.9762445689994
+    },
+    "apgd80_guard|resnet18|seed2|D2": {
+      "apgd": 42.04779984103516,
+      "pgd": 24.572735510999337,
+      "square": 83.95641367102508,
+      "total_seconds": 150.74299597297795
+    },
+    "apgd80_guard|resnet18|seed2|D3": {
+      "apgd": 44.04832347499905,
+      "pgd": 25.092961367976386,
+      "square": 84.3618754229974,
+      "total_seconds": 153.69848110800376
+    },
+    "baseline|resnet18|seed3|D0": {
+      "apgd": 35.93200260301819,
+      "pgd": 26.05152077099774,
+      "square": 83.71607393503655,
+      "total_seconds": 145.85921283898642
+    },
+    "apgd80_guard|resnet18|seed3|D1": {
+      "apgd": 40.98133365204558,
+      "pgd": 24.64448465104215,
+      "square": 85.17476215300849,
+      "total_seconds": 150.99814252497163
+    },
+    "apgd80_guard|resnet18|seed3|D2": {
+      "apgd": 42.02292078000028,
+      "pgd": 24.648921793035697,
+      "square": 84.22211025195429,
+      "total_seconds": 151.03587192302803
+    },
+    "apgd80_guard|resnet18|seed3|D3": {
+      "apgd": 42.71442895999644,
+      "pgd": 24.53444501903141,
+      "square": 84.96205462701619,
+      "total_seconds": 152.39949383103522
+    },
+    "apgd80_guard|resnet18|seed3|D4": {
+      "apgd": 42.41563570400467,
+      "pgd": 24.746108771010768,
+      "square": 82.25861321098637,
+      "total_seconds": 149.58471383998403
+    },
+    "apgd80_guard|resnet18|seed3|D5": {
+      "apgd": 43.213874949957244,
+      "pgd": 24.60915362200467,
+      "square": 83.59236352000153,
+      "total_seconds": 151.6283167140209
+    },
+    "baseline|resnet18|seed4|D0": {
+      "apgd": 37.64238313701935,
+      "pgd": 24.85088535398245,
+      "square": 84.75933615700342,
+      "total_seconds": 147.3952965339995
+    },
+    "apgd80_guard|resnet18|seed4|D1": {
+      "apgd": 44.05531838902971,
+      "pgd": 24.685206309019122,
+      "square": 84.76312304503517,
+      "total_seconds": 153.68370938603766
+    },
+    "apgd80_guard|resnet18|seed4|D2": {
+      "apgd": 43.30148118297802,
+      "pgd": 25.518503794970457,
+      "square": 84.08318618597696,
+      "total_seconds": 153.0777631990495
+    },
+    "apgd80_guard|resnet18|seed4|D3": {
+      "apgd": 43.80762006097939,
+      "pgd": 24.569744144042488,
+      "square": 84.14696830802131,
+      "total_seconds": 152.70314799295738
+    },
+    "baseline|resnet18|seed42|D0": {
+      "apgd": 36.490348768013064,
+      "pgd": 25.145011674962007,
+      "square": 84.1116663730354,
+      "total_seconds": 145.93718114303192
+    },
+    "apgd80_guard|resnet18|seed42|D1": {
+      "apgd": 37.554299401002936,
+      "pgd": 24.61359765898669,
+      "square": 85.09709738200763,
+      "total_seconds": 147.40772288898006
+    },
+    "apgd80_guard|resnet18|seed42|D2": {
+      "apgd": 42.01091652101604,
+      "pgd": 25.468822202004958,
+      "square": 84.69181203900371,
+      "total_seconds": 152.36898600996938
+    },
+    "apgd80_guard|resnet18|seed42|D3": {
+      "apgd": 43.00551763502881,
+      "pgd": 25.306553721020464,
+      "square": 85.35612776700873,
+      "total_seconds": 153.86167646903777
+    },
+    "apgd80_guard|resnet18|seed42|D4": {
+      "apgd": 42.42041534296004,
+      "pgd": 24.59107851603767,
+      "square": 83.84378122596536,
+      "total_seconds": 151.0200114189647
+    },
+    "apgd80_guard|resnet18|seed42|D5": {
+      "apgd": 42.39383520500269,
+      "pgd": 24.632828873000108,
+      "square": 84.04480700095883,
+      "total_seconds": 151.26165563904215
+    }
+  }
+}

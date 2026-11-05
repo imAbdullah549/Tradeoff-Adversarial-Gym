@@ -90,12 +90,16 @@ Two kinds of robustness number appear in this folder. `sessions.csv` and `attemp
 
 Seed 42 reproduces the earlier single-seed Guard-Aware runs exactly: `classaware_guard` selects D5 with 62.05% validation robust BA on the Compact CNN (E05) and D4 with 74.03% on ResNet-18 (E06). The other four seeds reach 55–62% (CNN) and 71–74% (ResNet-18), so the five-seed mean is the figure to cite.
 
+**Per-session test evaluation** (`_evaluation_sessions/`, added 2026-11-05). For the manuscript's trajectory figure, every accepted checkpoint of the ten `apgd80_guard` runs (D0 to the last accepted session, 47 checkpoints) was also tested with the same three-attack protocol (`runner/evaluate.py --all-sessions`, same GPU type, NVIDIA GH200, and the same software). The checkpoint selection was fixed by validation before this run; these results are reported only. Checkpoints tested in both folders have identical hashes and identical clean predictions; the worst-case decision differs for 1 of 49,920 image-budget pairs (ResNet-18 seed 1, D0: 30.43% vs 30.48% robust BA), because GPU gradient computations for ResNet-18 are not bitwise repeatable. In all ten runs, test robust BA rises with every accepted session. Figure: [`figures/trajectory_apgd80_guard_seed42.png`](multiseed_v1/figures/trajectory_apgd80_guard_seed42.png) (seed 42, the pilot seed).
+
 Check and redraw everything from the committed files (CPU, no data):
 
 ```sh
 python runner/verify_matrix.py --root experiments/multiseed_v1     # guards, selections, controller choices, worst case, summary tables
 python runner/aggregate.py     --root experiments/multiseed_v1     # rebuild summary/
 python runner/plot_matrix.py   --root experiments/multiseed_v1     # rebuild figures/
+python runner/check_session_eval.py --root experiments/multiseed_v1 # per-session test results
+python runner/plot_trajectory.py --root experiments/multiseed_v1   # per-session trajectory figure
 ```
 
 The results and figures are summarised in the [main README](../README.md#final-result).

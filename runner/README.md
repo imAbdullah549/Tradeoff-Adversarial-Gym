@@ -10,6 +10,8 @@ Code for the controlled, multi-seed experiments of the paper. The archived singl
 | [`aggregate.py`](aggregate.py) | Mean ± SD over seeds per arm, and paired comparisons between arms (same seed = same D0). |
 | [`verify_matrix.py`](verify_matrix.py) | CPU, NumPy-only check of a finished results folder: recomputes every guard decision, accuracy, selection, controller choice, the per-image worst case and the summary tables from the saved logits. |
 | [`plot_matrix.py`](plot_matrix.py) | Publication figures (PNG 300 dpi + SVG, deterministic) from a finished results folder into `<root>/figures/`. |
+| [`plot_trajectory.py`](plot_trajectory.py) | Per-session trajectory of one run (clean fitting, validation and test BA with the guard floors; validation and test robust BA), in the design of the pilot figure `code/plot_gym.py`. |
+| [`check_session_eval.py`](check_session_eval.py) | Checks an `evaluate.py --all-sessions` folder against its per-image files and against the frozen evaluation of the same study. |
 
 ## Experimental arms
 
