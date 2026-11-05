@@ -21,6 +21,11 @@ these results.
 
 Usage:
     python runner/evaluate.py --runs RESULTS/*/*/seed* --data DATA.npz --out RESULTS/_evaluation
+
+With --all-sessions, every accepted checkpoint D1..Dk of each run is evaluated as
+well (as in the pilot's per-session test curves). Use a separate --out folder: the
+selection is already fixed by validation, and these extra results are reported
+only, never used to choose a checkpoint.
 Existing per-image files in --out are reused, so an interrupted evaluation resumes.
 """
 from pathlib import Path
@@ -74,6 +79,8 @@ def main():
     ap.add_argument("--batch-size", type=int, default=128)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--original-study", type=Path, default=REPO / "code", help="folder containing run_study.py (default: code/)")
+    ap.add_argument("--all-sessions", action="store_true",
+                    help="also evaluate every accepted checkpoint D1..Dk, not only the validation-selected one (report only)")
     a = ap.parse_args()
     if a.device == "cuda" and not torch.cuda.is_available():
         ap.error("CUDA unavailable (pass --device cpu for testing only)")
@@ -107,8 +114,13 @@ def main():
             seen_d0.add((model, cfg["seed"]))
             jobs.append({"label": f"baseline|{model}|seed{cfg['seed']}|D0", "arm": "baseline_D0", "model": model, "seed": cfg["seed"],
                          "session": 0, "run": str(run), "checkpoint": run / "checkpoints" / f"{model}_D0.pt"})
-        jobs.append({"label": f"{cfg['arm']}|{model}|seed{cfg['seed']}|D{sel}", "arm": cfg["arm"], "model": model, "seed": cfg["seed"],
-                     "session": sel, "run": str(run), "checkpoint": run / "checkpoints" / f"{model}_D{sel}.pt"})
+        sessions = [sel]
+        if a.all_sessions:
+            with (run / "sessions.csv").open(newline="") as f:
+                sessions = sorted({int(r["session"]) for r in csv.DictReader(f) if int(r["session"]) > 0} | {sel} - {0}) or [sel]
+        for s in sessions:
+            jobs.append({"label": f"{cfg['arm']}|{model}|seed{cfg['seed']}|D{s}", "arm": cfg["arm"], "model": model, "seed": cfg["seed"],
+                         "session": s, "run": str(run), "checkpoint": run / "checkpoints" / f"{model}_D{s}.pt"})
 
     timing = {}
     done_by_hash = {}            # identical checkpoints (e.g. an arm that accepted no session = its D0) are evaluated once
@@ -197,6 +209,8 @@ def main():
              "script_sha256": {"runner/evaluate.py": sha256(__file__), "code/run_study.py": sha256(REPO / "code" / "run_study.py"),
                                "smart_gym/code/smart_attack.py": sha256(REPO / "smart_gym" / "code" / "smart_attack.py"),
                                "autoattack/autopgd_base.py": sha256(aa / "autopgd_base.py"), "autoattack/square.py": sha256(aa / "square.py")},
+             "checkpoint_scope": "every accepted session (report only; selection fixed by validation)" if a.all_sessions
+                                 else "validation-selected checkpoint and D0",
              "robust_definition": "image robust at a budget only if correct under every attack (worst case per image, clean mistakes stay mistakes)",
              "warning": "Official test split was examined in earlier exploration; do not tune methods or checkpoint choices on these results.",
              "environment": {"python": platform.python_version(), "torch": torch.__version__, "numpy": np.__version__,

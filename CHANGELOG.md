@@ -2,6 +2,11 @@
 
 All notable changes to this repository. Research evidence already committed is never edited; new results are added in new folders.
 
+## 0.3.2-draft (2026-11-05)
+
+### Added
+- `runner/evaluate.py --all-sessions`: also evaluates every accepted checkpoint D1..Dk on the test set, for per-session test curves as in the pilot. Written to a separate output folder; the validation-based selection and the existing results are unchanged. The protocol file records the checkpoint scope.
+
 ## 0.3.1-draft (2026-11-04)
 
 ### Added
