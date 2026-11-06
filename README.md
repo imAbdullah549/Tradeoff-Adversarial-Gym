@@ -6,7 +6,7 @@ Faculty of Information Technology, University of Jyväskylä
 [![Status](https://img.shields.io/badge/status-research%20draft-orange)](paper/Adversarial-Gym.pdf)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12-informational)](docs/REPRODUCIBILITY.md)
-[![Evidence check](https://img.shields.io/badge/evidence%20check-14%2C000%2B%20checks-success)](#quick-start-cpu-no-data-needed)
+[![Evidence check](https://img.shields.io/badge/evidence%20check-6%2C800%2B%20checks-success)](#quick-start-cpu-no-data-needed)
 
 > An adversary can act as a **coach**: it supplies images that fool the classifier, labelled with their **original true labels**, and the classifier learns from them, without being allowed to lose its original task.
 
