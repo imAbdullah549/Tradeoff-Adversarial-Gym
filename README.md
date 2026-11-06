@@ -29,7 +29,7 @@ Faculty of Information Technology, University of Jyväskylä
 
 - **Why the original Gym stops:** its full-size first update never passed the guards in any run, and every rejected update failed the 1-point training-accuracy guard. It therefore improves in session 1 at most (on ResNet-18, in only 2 of 5 seeds) and then stalls.
 - **Guard-Aware keeps going:** it accepts 3.2 (CNN) and 4.2 (ResNet-18) of 5 sessions on average, against 1.0 and 0.4 for the original Gym, and the controller automatically raises the attack strength as the defender gets stronger (bottom row).
-- **The cost** is some clean accuracy: −0.8 points (CNN) and −3.7 points (ResNet-18).
+- **The cost** is some clean accuracy: −0.9 points (CNN) and −3.6 points (ResNet-18), compared with the same APGD controller without retries.
 
 *How to read the numbers:* robust accuracy is the balanced accuracy on all 624 test images under the strongest of three attacks (APGD-CE, margin PGD, Square), averaged over budgets 0.5–4/255 and over 5 seeds. The session curves show progress during training on validation images with the Gym's own, weaker attack, so they are higher than the final test values.
 
@@ -53,13 +53,13 @@ Every arm changes **one** thing relative to its neighbour, and all arms with the
 | Arm | What it changes | Compact CNN: clean / robust BA (%) | ResNet-18: clean / robust BA (%) |
 |---|---|---:|---:|
 | No Gym training (D0) | starting point | 83.9 / 33.3 | 83.6 / 32.2 |
-| Original Gym (PGD) | the published method | 86.4 / 42.3 | 84.8 / 40.2 ± 10.4 |
+| Original Gym (PGD) | the original method | 86.4 / 42.3 | 84.8 / 40.2 ± 10.4 |
 | APGD | stronger attack (APGD-CE) | 86.5 / 42.4 | 85.9 / 44.0 ± 10.2 |
 | APGD + Smart | + class-aware controller rule | 86.2 / 42.4 | 86.0 / 43.9 ± 10.1 |
 | APGD + Smart + small steps | every update uses small fixed steps | 83.6 / 43.9 | 83.3 / 55.4 |
 | APGD + Guard-Aware | + two gentler retries after a rejected update | 85.6 / 44.3 | 82.3 / **57.8** |
 | APGD + Smart + Guard-Aware | both | 85.4 / **44.4** | 82.3 / 57.6 |
-| Guard-Aware on clean images | control: same updates, no adversarial images | 84.1 / 34.6 | 84.2 / 33.3 |
+| Guard-Aware on clean images | control: same retry rule (class-aware), no adversarial images; clean updates always pass, so about 5× more accepted steps | 84.1 / 34.6 | 84.2 / 33.3 |
 
 Mean over 5 seeds; ± SD is shown only where it exceeds 3 points (all values: [`by_arm.csv`](experiments/multiseed_v1/summary/by_arm.csv)).
 
@@ -70,10 +70,10 @@ Mean over 5 seeds; ± SD is shown only where it exceeds 3 points (all values: [`
 **What the five seeds show**
 
 - **The Gym works, but its guards make it unreliable on ResNet-18.** The original Gym accepts an update in only 2 of 5 ResNet-18 seeds; in the other 3 it keeps D0, hence the ±10-point spread.
-- **Gentle retries fix this in every seed.** Guard-Aware retries raise robust BA in 5 of 5 seeds on both models: +2.0 points on the CNN and +13.8 on ResNet-18 (95% bootstrap CI +6.3 to +21.5). The price is clean accuracy: −0.8 and −3.7 points.
-- **The gain comes from the adversarial images.** The same retries on clean images give almost no robustness (+9.8 and +24.3 points less, 5 of 5 seeds).
+- **Gentle retries fix this in every seed.** Compared with the same APGD controller without retries, Guard-Aware retries raise robust BA in 5 of 5 seeds on both models: +1.9 points on the CNN (95% bootstrap CI +1.0 to +2.8) and +13.8 on ResNet-18 (+6.0 to +21.6). The price is clean accuracy: −0.9 and −3.6 points.
+- **The gain comes from the adversarial images.** The same retry rule on clean images gives almost no robustness (9.8 and 24.3 points less than with adversarial images, 5 of 5 seeds), even though it accepts about 5× more optimizer steps.
 - **The class-aware rule and the attack type make no measurable difference** (all paired differences within 0.3 points, except APGD vs PGD on ResNet-18, where the difference comes from which seeds accept an update).
-- **The gain is uneven across classes.** At 2/255, ResNet-18 with Guard-Aware keeps about 28% of Normal images correct but about 87% of Pneumonia images ([class figure](experiments/multiseed_v1/figures/classwise_2.png)).
+- **The gain is uneven across classes.** At 2/255, ResNet-18 with Guard-Aware keeps about 28% of Normal images correct but about 88% of Pneumonia images ([class figure](experiments/multiseed_v1/figures/classwise_2.png)).
 
 <p align="center">
   <img src="experiments/multiseed_v1/figures/paired_effects.png" width="760" alt="Paired differences in robust test balanced accuracy between arms, each seed shown, with 95% bootstrap intervals">
