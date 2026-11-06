@@ -43,7 +43,8 @@ def main():
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none",
-                         "svg.hashsalt": "evolearn-gym"})
+                         "svg.hashsalt": "evolearn-gym",
+                         "pdf.fonttype": 42, "ps.fonttype": 42})
     fig, axes = plt.subplots(2, 2, figsize=(6.1, 5.0), sharex="col", constrained_layout=True)
     max_session = 0
     for col, (model, title) in enumerate(MODELS):

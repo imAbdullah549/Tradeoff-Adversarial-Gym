@@ -73,8 +73,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3923,
-      "sha256": "ced5a96ddaedef8cfaf3262ce3afedc2bcd685974b50d58de96fb14bbd4483fc"
+      "bytes": 4140,
+      "sha256": "e728f574d25e94594e5edaff1460407cc9946de0f3e9c9da5a3032f9038d0fbd"
     },
     {
       "path": "CITATION.cff",
@@ -12733,8 +12733,8 @@
     },
     {
       "path": "experiments/multiseed_v1/figures/gym_in_action_paper.pdf",
-      "bytes": 31516,
-      "sha256": "5924938cc23a406350553c79791b83d9706e6df0ce3957efe09dbeadb9bdf5f5"
+      "bytes": 28069,
+      "sha256": "db6303e502dff63ea5c221a49a4850040242e002e15faca677cce225108c3e9f"
     },
     {
       "path": "experiments/multiseed_v1/figures/paired_effects.png",
@@ -12768,8 +12768,8 @@
     },
     {
       "path": "experiments/multiseed_v1/figures/trajectory_apgd80_guard_seed42.pdf",
-      "bytes": 22134,
-      "sha256": "8bfcafa58c3e3026edbe696b2f83fc9647eadd2f402555fdc0b430459cca0604"
+      "bytes": 19190,
+      "sha256": "927e8189ef9015f9ffbdbe85211d74295a304aac020bef95087b456a74064b17"
     },
     {
       "path": "experiments/multiseed_v1/figures/trajectory_apgd80_guard_seed42.png",
@@ -15713,13 +15713,13 @@
     },
     {
       "path": "runner/plot_matrix.py",
-      "bytes": 19536,
-      "sha256": "cfa63413a7378ecc4a21186602ad22b6723ddf70789f2a277b9507cb7194b810"
+      "bytes": 19600,
+      "sha256": "1106fe5121d401d193dc3e511e30962ac7b221c555a2153dc8d42ec2f06f3ce4"
     },
     {
       "path": "runner/plot_trajectory.py",
-      "bytes": 4499,
-      "sha256": "a06342e822811d2ccdd6ab7cc0fabec86bda3af523e92339f191e7a816777886"
+      "bytes": 4563,
+      "sha256": "8684d5b897689109d113a4b528058531b4591f1b088ffbf0904e77da4f353557"
     },
     {
       "path": "runner/run_matrix.py",

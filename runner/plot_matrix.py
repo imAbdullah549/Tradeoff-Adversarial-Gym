@@ -54,7 +54,8 @@ def style():
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": INK2, "axes.labelcolor": INK,
                          "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.titlesize": 10,
                          "axes.titleweight": "bold", "figure.facecolor": SURFACE, "axes.facecolor": SURFACE,
-                         "axes.spines.top": False, "axes.spines.right": False, "svg.hashsalt": "gym", "svg.fonttype": "none"})
+                         "axes.spines.top": False, "axes.spines.right": False, "svg.hashsalt": "gym", "svg.fonttype": "none",
+                         "pdf.fonttype": 42, "ps.fonttype": 42})
 
 
 def save(fig, out, name):
