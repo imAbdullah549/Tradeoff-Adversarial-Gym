@@ -59,7 +59,7 @@ python code/plot_refinement.py --data results/refinement --coarse results/refine
 
 To regenerate figures from a new Gym run, replace `--study results` with `--study .reproduction/gym`. The plotting script writes its derived `analysis_summary.csv` to the output directory along with the figures. Input evidence is unchanged. The PNG/SVG files in `paper/figures/` are the publication copies. With the pinned plotting stack, regenerating from `results/` reproduces them pixel-identically (SVG files differ only in random internal element IDs). To intentionally update them, rerun with `--out paper/figures` after reviewing the scientific changes.
 
-`paper/figures/pneumonia_regional_shap.png` is reused with provenance from the **earlier frozen-defender study**, not a cross-round Gym explanation. Its medical training, attacks, exact-region SHAP and plotting commands are provided in the companion paper's [reproduction instructions](https://github.com/emmerichmtm/AICCO/tree/main/EVOLEARN-Explaining-Adversarial-Attacks/REPRODUCIBILITY.md). Regenerate that study there before replacing the borrowed figure. This pilot does not claim new cross-round SHAP computation.
+`paper/figures/pneumonia_regional_shap.png` is reused with provenance from the **earlier frozen-defender study**, not a cross-round Gym explanation. Its medical training, attacks, exact-region SHAP and plotting commands belong to that earlier study and are not part of this repository. Regenerate that study before replacing the borrowed figure. This pilot does not claim new cross-round SHAP computation.
 
 ## 5. Optional: reproduce the earlier threshold illustration
 
