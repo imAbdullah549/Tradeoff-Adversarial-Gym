@@ -72,29 +72,9 @@
       "sha256": "0d3f114180103e64852aa2b5cb11ea932fe461372f0dfab8d356a10daa02f252"
     },
     {
-      "path": ".pytest_cache/.gitignore",
-      "bytes": 37,
-      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
-    },
-    {
-      "path": ".pytest_cache/CACHEDIR.TAG",
-      "bytes": 191,
-      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
-    },
-    {
-      "path": ".pytest_cache/README.md",
-      "bytes": 302,
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
-    },
-    {
-      "path": ".pytest_cache/v/cache/nodeids",
-      "bytes": 2,
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    },
-    {
       "path": "CHANGELOG.md",
-      "bytes": 4362,
-      "sha256": "d8356e1c44e2a8fdb483e432f8c9f0898148d51328c6ea1459d72cc145f30858"
+      "bytes": 4364,
+      "sha256": "5fdd38385a0261dd09fdd5583de642f71ebc39ef910a45d6a857992a9f6730c1"
     },
     {
       "path": "CITATION.cff",

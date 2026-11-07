@@ -11,7 +11,7 @@ All notable changes to this repository. Research evidence already committed is n
 - CI runs the new checker and redraws the trajectory figure pixel for pixel; `make verify-matrix` and `make matrix-figures` include them.
 
 ### Changed
-- Removed references to the earlier AICCO programme and its repository from the README, docs and the A4 report sources; this repository is self-contained. Recorded run paths in logs and configs are unchanged.
+- Removed references to an earlier research programme and its repository from the README, docs and the A4 report sources; this repository is self-contained. Recorded run paths in logs and configs are unchanged.
 
 ### Fixed
 - Figure PDFs (`trajectory_apgd80_guard_seed42.pdf`, `gym_in_action_paper.pdf`) now embed TrueType (Type 42) fonts instead of Type 3 fonts, as required for Springer LNCS. PNG and SVG outputs are unchanged.
