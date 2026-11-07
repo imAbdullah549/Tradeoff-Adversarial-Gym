@@ -173,10 +173,6 @@ Full GPU reruns, data download, figure regeneration and the LaTeX build are desc
 
 Excluded from git: the dataset archive (downloaded by `code/download_data.py`), virtual environments and reruns (written to the ignored `.reproduction/` folder). The Roihu model checkpoints and feedback tensors (≈0.8 GB) are attached to the GitHub Release and listed with SHA-256 checksums in `experiments/ARTIFACTS_SHA256.txt`.
 
-## Related work in the AICCO programme
-
-This project is part of **AICCO** (Adversarial Image Classification Co-Evolutionary Optimizer), which frames adversarial robustness as a multi-objective, co-evolutionary problem. The Gym is a working single-attacker, single-defender instance of that idea. The companion project, *Explaining Adversarial Attacks in Binary Image Classification*, studies frozen defenders, strength–success fronts and regional SHAP explanations. `code/run_study.py` is a byte-identical copy of its shared model/PGD script, so this repository runs on its own.
-
 ## Citation
 
 If you use this work, please cite it as described in [CITATION.cff](CITATION.cff) (GitHub's **"Cite this repository"** button).

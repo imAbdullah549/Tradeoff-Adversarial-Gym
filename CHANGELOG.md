@@ -10,6 +10,9 @@ All notable changes to this repository. Research evidence already committed is n
 - `runner/check_session_eval.py`: verifies the per-session results against their files and the frozen evaluation (4,055 checks; 1 of 49,920 worst-case decisions differs, GPU non-determinism on ResNet-18).
 - CI runs the new checker and redraws the trajectory figure pixel for pixel; `make verify-matrix` and `make matrix-figures` include them.
 
+### Changed
+- Removed references to an earlier research programme and its repository from the README, docs and the A4 report sources; this repository is self-contained. Recorded run paths in logs and configs are unchanged.
+
 ### Fixed
 - Figure PDFs (`trajectory_apgd80_guard_seed42.pdf`, `gym_in_action_paper.pdf`) now embed TrueType (Type 42) fonts instead of Type 3 fonts, as required for Springer LNCS. PNG and SVG outputs are unchanged.
 

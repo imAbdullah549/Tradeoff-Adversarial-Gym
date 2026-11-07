@@ -56,7 +56,7 @@ pip install --user "autoattack @ git+https://github.com/fra31/auto-attack.git@a3
 
 **3. Data.** Reuse the verified file from earlier runs:
 ```sh
-DATA=/scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Adversarial-Gym/.reproduction/data/pneumoniamnist_128.npz
+DATA=<your-project-dir>/EVOLEARN-Adversarial-Gym/.reproduction/data/pneumoniamnist_128.npz
 ```
 
 **4. Two-minute smoke test** (checks that everything works on the GPU; results are meaningless and go to a throw-away folder):
