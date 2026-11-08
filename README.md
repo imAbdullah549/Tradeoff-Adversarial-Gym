@@ -24,14 +24,15 @@ Faculty of Information Technology, University of Jyväskylä
 | ResNet-18 | 32.2 | 40.2 | **57.8** |
 
 <p align="center">
-  <img src="experiments/multiseed_v1/figures/gym_in_action.png" width="780" alt="Robustness after each Gym session and the attack strength chosen per session for the original Gym, fixed small steps and Guard-Aware, for the compact CNN and ResNet-18, with the final strong-test result at the right">
+  <img src="experiments/multiseed_v1/figures/trajectory_apgd80_guard_seed42.png" width="760" alt="Clean and robust balanced accuracy across accepted Guard-Aware sessions for seed 42, for the compact CNN and ResNet-18">
 </p>
+<p align="center"><em>Guard-Aware sessions for seed 42. Top: clean balanced accuracy and the guard floors. Bottom: robust balanced accuracy on validation and test.</em></p>
 
 - **Why the original Gym stops:** its full-size first update never passed the guards in any run, and every rejected update failed the 1-point training-accuracy guard. It therefore improves in session 1 at most (on ResNet-18, in only 2 of 5 seeds) and then stalls.
-- **Guard-Aware keeps going:** it accepts 3.2 (CNN) and 4.2 (ResNet-18) of 5 sessions on average, against 1.0 and 0.4 for the original Gym, and the controller automatically raises the attack strength as the defender gets stronger (bottom row).
+- **Guard-Aware keeps going:** it accepts 3.2 (CNN) and 4.2 (ResNet-18) of 5 sessions on average, against 1.0 and 0.4 for the original Gym, and the controller automatically raises the attack strength as the defender gets stronger.
 - **The cost** is some clean accuracy: −0.9 points (CNN) and −3.6 points (ResNet-18), compared with the same APGD controller without retries.
 
-*How to read the numbers:* robust accuracy is the balanced accuracy on all 624 test images under the strongest of three attacks (APGD-CE, margin PGD, Square), averaged over budgets 0.5–4/255 and over 5 seeds. The session curves show progress during training on validation images with the Gym's own, weaker attack, so they are higher than the final test values.
+*How to read the numbers:* robust accuracy is the balanced accuracy on all 624 test images under the strongest of three attacks (APGD-CE, margin PGD, Square), averaged over budgets 0.5–4/255 and over 5 seeds. In the figure, the validation curve uses the Gym's own, weaker attack, so it is higher than the test curve.
 
 ## Overview
 
@@ -41,10 +42,6 @@ Adversarial Gym is an iterative training loop with two separate controls:
 2. **How much original performance may be lost — clean-performance guards.** An update is accepted only if clean balanced accuracy stays within **1 point** on the original fitting set and **2 points** on validation, both measured against the *original* model. A failed update is rolled back and retried once at half strength; a second failure stops the run.
 
 In each session, the current defender is attacked on original clean fitting images. Only attacks that actually flip a correct prediction become feedback, always with the original ground-truth label. All accepted feedback is kept, and earlier attacks are replayed during training but never re-attacked.
-
-<p align="center">
-  <img src="paper/figures/gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
-</p>
 
 ## All versions compared (5 seeds, 2 models, 8 arms)
 
@@ -63,10 +60,6 @@ Every arm changes **one** thing relative to its neighbour, and all arms with the
 
 Mean over 5 seeds; ± SD is shown only where it exceeds 3 points (all values: [`by_arm.csv`](experiments/multiseed_v1/summary/by_arm.csv)).
 
-<p align="center">
-  <img src="experiments/multiseed_v1/figures/robustness_by_arm.png" width="760" alt="Robust test balanced accuracy per arm, five seeds per arm, mean and standard deviation, for the compact CNN and ResNet-18">
-</p>
-
 **What the five seeds show**
 
 - **The Gym works, but its guards make it unreliable on ResNet-18.** The original Gym accepts an update in only 2 of 5 ResNet-18 seeds; in the other 3 it keeps D0, hence the ±10-point spread.
@@ -75,11 +68,7 @@ Mean over 5 seeds; ± SD is shown only where it exceeds 3 points (all values: [`
 - **The class-aware rule and the attack type make no measurable difference** (all paired differences within 0.3 points, except APGD vs PGD on ResNet-18, where the difference comes from which seeds accept an update).
 - **The gain is uneven across classes.** At 2/255, ResNet-18 with Guard-Aware keeps about 28% of Normal images correct but about 88% of Pneumonia images ([class figure](experiments/multiseed_v1/figures/classwise_2.png)).
 
-<p align="center">
-  <img src="experiments/multiseed_v1/figures/paired_effects.png" width="760" alt="Paired differences in robust test balanced accuracy between arms, each seed shown, with 95% bootstrap intervals">
-</p>
-
-More figures: [the Gym in action](experiments/multiseed_v1/figures/gym_in_action.png) · [clean vs robust trade-off](experiments/multiseed_v1/figures/tradeoff.png) · [accuracy over the attack budget](experiments/multiseed_v1/figures/budget_curves.png) · [per class](experiments/multiseed_v1/figures/classwise_2.png). Every number above is recomputed from the committed logits by `python runner/verify_matrix.py --root experiments/multiseed_v1` (about 14,000 checks, CPU, seconds), and the figures are regenerated and compared pixel by pixel on every push. Run details: [experiments/multiseed_v1](experiments/README.md#multiseed_v1-five-seed-study).
+Further figures, not used in the paper, are in [`experiments/multiseed_v1/figures/`](experiments/multiseed_v1/figures). Every number above is recomputed from the committed logits by `python runner/verify_matrix.py --root experiments/multiseed_v1` (about 14,000 checks, CPU, seconds), and the figures are regenerated and compared pixel by pixel on every push. Run details: [experiments/multiseed_v1](experiments/README.md#multiseed_v1-five-seed-study).
 
 **Scope.** One dataset, two architectures, five seeds, a fixed attack suite; not a comparison with other adversarial-training methods, and not certified or clinical robustness.
 
@@ -93,6 +82,10 @@ More figures: [the Gym in action](experiments/multiseed_v1/figures/gym_in_action
 - The robust mean uses the fixed budgets `{0.5, 1, 2, 4}/255` on all 624 test images.
 - For the CNN, the controller's chosen budget rose from **2.25/255 → 3.25/255 → 3.75/255** as the defender improved, an automatic curriculum.
 - CNN session 3 and both ResNet-18 attempts failed the guards and were rolled back. All rejected attempts are reported, not hidden.
+
+<p align="center">
+  <img src="paper/figures/gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
+</p>
 
 **Scope.** This is a one-seed PGD pilot. It does not establish superiority over other adversarial-training methods, clinical validity, certified robustness, a globally minimal attack, or a co-evolutionary equilibrium. The dataset has no patient identifiers, so exact-pixel grouping does not guarantee patient-disjoint splits, and the test set was used in earlier exploratory work. The `results/refinement/` evidence is an earlier retrospective test sweep on different frozen checkpoints, not a Gym training run.
 

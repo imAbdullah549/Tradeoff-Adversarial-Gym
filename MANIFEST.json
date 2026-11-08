@@ -93,8 +93,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14491,
-      "sha256": "0415fa171ca0836c0d8e940c3c3dc66d85489b3ad2d026f9d355ae73bdf2938f"
+      "bytes": 13873,
+      "sha256": "17a0ae900fade81a81d1bd81911ca2e42cb8be18867514f57010192bbbef4f27"
     },
     {
       "path": "code/download_data.py",
