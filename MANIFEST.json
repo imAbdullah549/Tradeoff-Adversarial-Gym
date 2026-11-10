@@ -73,8 +73,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4364,
-      "sha256": "5fdd38385a0261dd09fdd5583de642f71ebc39ef910a45d6a857992a9f6730c1"
+      "bytes": 4579,
+      "sha256": "835f92804cfa9eb6beb7150ffee59bac40a463895e91d93f0d631c6fb3c7f8da"
     },
     {
       "path": "CITATION.cff",
@@ -12768,18 +12768,18 @@
     },
     {
       "path": "experiments/multiseed_v1/figures/trajectory_apgd80_guard_seed42.pdf",
-      "bytes": 19190,
-      "sha256": "927e8189ef9015f9ffbdbe85211d74295a304aac020bef95087b456a74064b17"
+      "bytes": 19350,
+      "sha256": "d3026ad8afe76bb1fd75f75c398999efdd2dcf6ec9a41b837db429f02958b753"
     },
     {
       "path": "experiments/multiseed_v1/figures/trajectory_apgd80_guard_seed42.png",
-      "bytes": 231804,
-      "sha256": "33b70ac2b2e2403e5181e4a68eb89dce3a4e9a2c2f0cd719813de5e40c03c17f"
+      "bytes": 227242,
+      "sha256": "f3de8424877977aadd04a995d9683d574c1f448c04e0d67cdea74ce8b767f69b"
     },
     {
       "path": "experiments/multiseed_v1/figures/trajectory_apgd80_guard_seed42.svg",
-      "bytes": 51033,
-      "sha256": "b846a64e6a77d96f5a21d75b1216a19d74130868fdacc1351bd2fd2a730bedaf"
+      "bytes": 51127,
+      "sha256": "a78faf399bf492dd41c016ea40d81577de548011917a4aab9701cb56b9f7ffb0"
     },
     {
       "path": "experiments/multiseed_v1/logs/apgd80_compact_cnn_seed1.log",
@@ -15718,8 +15718,8 @@
     },
     {
       "path": "runner/plot_trajectory.py",
-      "bytes": 4563,
-      "sha256": "8684d5b897689109d113a4b528058531b4591f1b088ffbf0904e77da4f353557"
+      "bytes": 4638,
+      "sha256": "0f14f925ede8b4c345832b9dc0018139c3519e59a5cc3b3030eed464989c06cc"
     },
     {
       "path": "runner/run_matrix.py",
