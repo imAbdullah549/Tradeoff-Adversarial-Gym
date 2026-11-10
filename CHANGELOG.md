@@ -15,6 +15,7 @@ All notable changes to this repository. Research evidence already committed is n
 
 ### Fixed
 - Figure PDFs (`trajectory_apgd80_guard_seed42.pdf`, `gym_in_action_paper.pdf`) now embed TrueType (Type 42) fonts instead of Type 3 fonts, as required for Springer LNCS. PNG and SVG outputs are unchanged.
+- `trajectory_apgd80_guard_seed42.*` now uses the same line width (0.9) and marker size (3.1) as the pilot attack-curve figure, so the two manuscript figures share one style. Data, colours and layout are unchanged.
 
 ## 0.3.2-draft (2026-11-05)
 

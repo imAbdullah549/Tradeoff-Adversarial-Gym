@@ -52,14 +52,14 @@ def main():
             rows = sorted(csv.DictReader(f), key=lambda r: int(r["session"]))
         s = [int(r["session"]) for r in rows]; max_session = max(max_session, max(s))
         top, bot = axes[:, col]
-        top.plot(s, [100 * float(r["T_balanced_accuracy"]) for r in rows], "o-", color="#1a6f86", label="Original fitting data")
-        top.plot(s, [100 * float(r["V_balanced_accuracy"]) for r in rows], "s-", color="#9a5e25", label="Validation")
-        top.plot(s, [test(model, k, "clean") for k in s], "^-", color="#805a99", label="Test")
+        top.plot(s, [100 * float(r["T_balanced_accuracy"]) for r in rows], "o-", lw=.9, ms=3.1, color="#1a6f86", label="Original fitting data")
+        top.plot(s, [100 * float(r["V_balanced_accuracy"]) for r in rows], "s-", lw=.9, ms=3.1, color="#9a5e25", label="Validation")
+        top.plot(s, [test(model, k, "clean") for k in s], "^-", lw=.9, ms=3.1, color="#805a99", label="Test")
         top.axhline(100 * float(rows[0]["T_balanced_accuracy"]) - 1, color="#1a6f86", linestyle=":", linewidth=.9)   # fitting guard floor
         top.axhline(100 * float(rows[0]["V_balanced_accuracy"]) - 2, color="#9a5e25", linestyle=":", linewidth=.9)   # validation guard floor
         top.set_title(title); top.grid(alpha=.2); top.legend(fontsize=7.2, frameon=False)
-        bot.plot(s, [100 * float(r["validation_mean_robust_BA"]) for r in rows], "s-", color="#9a5e25", label="Validation")
-        bot.plot(s, [test(model, k, "worst_case") for k in s], "^-", color="#805a99", label="Test")
+        bot.plot(s, [100 * float(r["validation_mean_robust_BA"]) for r in rows], "s-", lw=.9, ms=3.1, color="#9a5e25", label="Validation")
+        bot.plot(s, [test(model, k, "worst_case") for k in s], "^-", lw=.9, ms=3.1, color="#805a99", label="Test")
         bot.grid(alpha=.2); bot.legend(fontsize=8, frameon=False)
     for ax in axes[1]:
         ax.set(xlabel="Accepted Gym session", xticks=list(range(max_session + 1)), xlim=(-.15, max_session + .15))
