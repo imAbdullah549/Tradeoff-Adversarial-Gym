@@ -10,7 +10,9 @@ Faculty of Information Technology, University of Jyväskylä
 
 > An adversary can act as a **coach**: it supplies images that fool the classifier, labelled with their **original true labels**, and the classifier learns from them, without being allowed to lose its original task.
 
-📄 **Paper draft:** [Adversarial-Gym.pdf](paper/Adversarial-Gym.pdf) · 🔁 **Reproduce:** [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)
+📄 **Early technical report (draft):** [Adversarial-Gym.pdf](paper/Adversarial-Gym.pdf) · 🔁 **Reproduce:** [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)
+
+> **Terminology in the paper:** a *session* here is an *iteration* in the paper; *Smart Gym* is the *class-aware controller*; *robust accuracy* means *robust balanced accuracy (BA)*.
 
 ---
 
