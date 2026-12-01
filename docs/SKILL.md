@@ -1,9 +1,9 @@
 ---
-name: evolearn-adversarial-gym
-description: Maintain, reproduce, or extend the EVOLEARN Trade-off Controlled Adversarial Gym Technical Report (Draft). Use for true-label adversarial coaching, repeated defender updates, attack-strength control, clean-performance guards, session curves, and the Gym manuscript. Frozen-defender SHAP belongs to the companion explanation project.
+name: tradeoff-adversarial-gym
+description: Maintain, reproduce, or extend the Trade-off Controlled Adversarial Gym. Use for true-label adversarial coaching, repeated defender updates, attack-strength control, clean-performance guards, session curves, and the Gym manuscript. Frozen-defender SHAP belongs to the companion explanation project.
 ---
 
-# EVOLEARN: Trade-off Controlled Adversarial Gym
+# Trade-off Controlled Adversarial Gym
 
 Run all commands from the repository root (the parent of this `docs/` folder). The shared model/PGD code is bundled as `code/run_study.py`, copied from the companion explanation project.
 
