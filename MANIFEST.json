@@ -93,8 +93,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 13873,
-      "sha256": "17a0ae900fade81a81d1bd81911ca2e42cb8be18867514f57010192bbbef4f27"
+      "bytes": 14076,
+      "sha256": "796cbb03e38012f3fca6ced13051a16133aa421d4b8facd42b96ce5a015da277"
     },
     {
       "path": "code/download_data.py",
@@ -163,8 +163,8 @@
     },
     {
       "path": "docs/SKILL.md",
-      "bytes": 9447,
-      "sha256": "aad81f28775bc5d16557c3db13eafa83f91f41647776bcd079e564ef8f03c069"
+      "bytes": 9403,
+      "sha256": "596d92d378234d4c3fcfddeb9714e4c1a2b559b7e23a8cfd8fc7609b73cc72bd"
     },
     {
       "path": "experiments/ARTIFACTS_SHA256.txt",
