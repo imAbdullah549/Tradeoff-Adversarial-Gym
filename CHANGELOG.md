@@ -2,6 +2,15 @@
 
 All notable changes to this repository. Research evidence already committed is never edited; new results are added in new folders.
 
+## 0.5.0-draft (2026-12-04)
+
+### Added
+- GitHub Release `multiseed-v1-artifacts`: all checkpoints (initial and every saved accepted checkpoint) and feedback tensors of the five-seed study, exported from CSC Roihu without retraining (262 checkpoints, 239 feedback files, 15 archives, none missing), with per-file and per-archive SHA-256 checksums; all 127 evaluated-checkpoint hashes match both evaluation protocols.
+- `runner/export_release_artifacts.py` (packaging, hash checks against both evaluation protocols) and `runner/verify_release_artifacts.py` (download verification).
+
+### Changed
+- README, `experiments/README.md`, `docs/REPRODUCIBILITY.md` and `runner/README.md`: download, extraction, verification, contents and licensing of the new Release; replaces the note that these artifacts remain on Roihu.
+
 ## 0.4.0-draft (2026-11-05)
 
 ### Added

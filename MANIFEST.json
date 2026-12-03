@@ -73,8 +73,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4579,
-      "sha256": "835f92804cfa9eb6beb7150ffee59bac40a463895e91d93f0d631c6fb3c7f8da"
+      "bytes": 5393,
+      "sha256": "8e84e35925a41b8654f2024d5f5c0a105625240fadef7fd2d90607225d58a3d4"
     },
     {
       "path": "CITATION.cff",
@@ -93,8 +93,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 14076,
-      "sha256": "796cbb03e38012f3fca6ced13051a16133aa421d4b8facd42b96ce5a015da277"
+      "bytes": 15116,
+      "sha256": "3435fdc0a899af37ccc418d52c8601c386e0b22e7a40f1d70870cea36ab44a2a"
     },
     {
       "path": "code/download_data.py",
@@ -158,8 +158,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 14458,
-      "sha256": "fa020b630b36c3fb037ba65d9d6463b76dc79dac9f79c75b88b3077857b2ad42"
+      "bytes": 15559,
+      "sha256": "c96823f0b6f8f2420b1659cb3caeda7a0404d54c3ea24b9c27516b3ebc5f3f01"
     },
     {
       "path": "docs/SKILL.md",
@@ -173,8 +173,8 @@
     },
     {
       "path": "experiments/README.md",
-      "bytes": 20057,
-      "sha256": "c4c3f13b798c0c7acec5ba5b45cd85ffee70e0b124129b61643ae12dc05448d1"
+      "bytes": 24125,
+      "sha256": "8b5face9e20fa3b9822f70913a63f96f74582bdbbbdca42c5b09d283d8a6b9a0"
     },
     {
       "path": "experiments/common_apgd_original_smart_guardD5_seed42/evaluation_protocol.json",
@@ -15688,8 +15688,8 @@
     },
     {
       "path": "runner/README.md",
-      "bytes": 8121,
-      "sha256": "9c074deb5ac76bd28329465de33248f2d80c1d88fd9c9d9f77050b1c303db63b"
+      "bytes": 8650,
+      "sha256": "6c1ecb1a51405883414c6b10b324446d89de3fc472b6bdb0bfbd01ef06a42a67"
     },
     {
       "path": "runner/aggregate.py",
@@ -15705,6 +15705,11 @@
       "path": "runner/evaluate.py",
       "bytes": 13440,
       "sha256": "598c8f1f244027c0a118ad81cde15c93ca1bfce248c65eb92fe148425ba8f817"
+    },
+    {
+      "path": "runner/export_release_artifacts.py",
+      "bytes": 5911,
+      "sha256": "6318bd48ae54c742d546272c2eedb493e3fb27310dcfe1555f289e9d4e7f36d2"
     },
     {
       "path": "runner/gym.py",
@@ -15730,6 +15735,11 @@
       "path": "runner/verify_matrix.py",
       "bytes": 9591,
       "sha256": "a9a48bc231f749f3d040db602ea00f8d45205b4345f702b98cee9fbc865832b8"
+    },
+    {
+      "path": "runner/verify_release_artifacts.py",
+      "bytes": 4871,
+      "sha256": "a981b01404421a16b7d76a7f397735917aa2a6cd1643d80b115ac6fea387688d"
     },
     {
       "path": "smart_gym/README.md",
