@@ -76,7 +76,9 @@ python runner/run_matrix.py --root $RESULTS --status        # progress, any time
 cd /scratch/project_2021781/adversarial-gym-research
 tar czf multiseed_v1.tar.gz --exclude='*.pt' --exclude='feedback/*.npz' multiseed_v1
 ```
-Download `multiseed_v1.tar.gz` (Jupyter file browser) for checking and adding to `experiments/`. Checkpoints and feedback tensors stay on Roihu for the next Release.
+Download `multiseed_v1.tar.gz` (Jupyter file browser) for checking and adding to `experiments/`.
+
+**7. Release the checkpoints and feedback tensors.** `python runner/export_release_artifacts.py --src $RESULTS --out <new folder>` hashes every checkpoint and feedback file, checks the hashes recorded in both evaluation protocols, lists anything missing and writes `.tar` archives (each below 2 GB) plus `ARTIFACTS_SHA256.txt`, `RELEASE_ASSETS_SHA256.txt` and `export_report.json`. Attach the archives and these files to a GitHub Release. For `multiseed_v1` this is Release [`multiseed-v1-artifacts`](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/multiseed-v1-artifacts).
 
 ## Cost
 

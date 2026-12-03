@@ -114,7 +114,17 @@ Their GPU stack is pinned separately in [`smart_gym/requirements-roihu.txt`](../
 
 ## 8. Multi-seed experiments
 
-New experiments use [`runner/`](../runner/README.md), which runs every experimental arm × model × seed (several in parallel on one GPU, resumable), evaluates the selected checkpoints with a stronger common test that saves per-image results, and summarises across seeds with paired comparisons. Step-by-step instructions for CSC Roihu are in the runner README. Two CPU tests guard the code:
+New experiments use [`runner/`](../runner/README.md), which runs every experimental arm × model × seed (several in parallel on one GPU, resumable), evaluates the selected checkpoints with a stronger common test that saves per-image results, and summarises across seeds with paired comparisons. Step-by-step instructions for CSC Roihu are in the runner README.
+
+**Checkpoints and feedback tensors of the five-seed study.** All initial classifiers, every saved accepted checkpoint (262 `.pt` files) and every saved feedback tensor (239 `.npz` files) of `experiments/multiseed_v1/` are attached to the GitHub Release [`multiseed-v1-artifacts`](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/multiseed-v1-artifacts) as `.tar` archives that extract at the repository root into `experiments/multiseed_v1/<arm>/<model>/seed<k>/`. Download, extraction, licensing (feedback images: CC BY 4.0, PneumoniaMNIST+/Kermany et al.) and the full list of contents are in [`experiments/README.md`](../experiments/README.md#downloading-the-checkpoints-and-feedback-tensors). After extracting:
+
+```sh
+python runner/verify_release_artifacts.py --root experiments/multiseed_v1 --manifest .reproduction/release/ARTIFACTS_SHA256.txt --assets .reproduction/release  # sizes, SHA-256, evaluated-checkpoint hashes
+python runner/verify_matrix.py           --root experiments/multiseed_v1
+python runner/check_session_eval.py      --root experiments/multiseed_v1
+```
+
+Two CPU tests guard the code:
 
 ```sh
 python -m pip install -r tests/requirements-cpu.txt --extra-index-url https://download.pytorch.org/whl/cpu

@@ -166,7 +166,10 @@ Full GPU reruns, data download, figure regeneration and the LaTeX build are desc
 └── LICENSE
 ```
 
-Excluded from git: the dataset archive (downloaded by `code/download_data.py`), virtual environments and reruns (written to the ignored `.reproduction/` folder). The Roihu model checkpoints and feedback tensors (≈0.8 GB) are attached to the GitHub Release and listed with SHA-256 checksums in `experiments/ARTIFACTS_SHA256.txt`.
+Excluded from git: the dataset archive (downloaded by `code/download_data.py`), virtual environments and reruns (written to the ignored `.reproduction/` folder). Model checkpoints and feedback tensors are attached to GitHub Releases, not stored in git:
+
+- **Five-seed study** (`experiments/multiseed_v1/`, all 7 arms × 2 models × seeds 42, 1, 2, 3, 4): Release [`multiseed-v1-artifacts`](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/multiseed-v1-artifacts). Every initial classifier (D0) and every saved accepted checkpoint, plus every saved feedback tensor; per-file and per-archive SHA-256 checksums are attached to the Release (`ARTIFACTS_SHA256.txt`, `RELEASE_ASSETS_SHA256.txt`). Download and verification steps: [experiments/README.md](experiments/README.md#downloading-the-checkpoints-and-feedback-tensors).
+- **Earlier single-seed runs** (E01–E06, ≈0.8 GB): Release [`roihu-seed42-artifacts-v1`](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/roihu-seed42-artifacts-v1); checksums in `experiments/ARTIFACTS_SHA256.txt`.
 
 ## Citation
 
@@ -174,4 +177,4 @@ If you use this work, please cite it as described in [CITATION.cff](CITATION.cff
 
 ## License
 
-Code is released under the [MIT License](LICENSE). The PneumoniaMNIST+ dataset is not included and remains under its own license from the MedMNIST authors. The manuscript text and figures are a research draft by the authors.
+Code is released under the [MIT License](LICENSE). The PneumoniaMNIST+ dataset is not included and remains under its own license from the MedMNIST authors. The feedback tensors attached to the Releases contain PneumoniaMNIST+ images and are redistributed under CC BY 4.0 with attribution to Yang et al. (MedMNIST+) and Kermany et al. (2018); see [experiments/README.md](experiments/README.md#downloading-the-checkpoints-and-feedback-tensors). The manuscript text and figures are a research draft by the authors.

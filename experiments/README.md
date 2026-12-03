@@ -84,7 +84,34 @@ This study answers the two open points above: it repeats every comparison over f
 
 Test protocol (`_evaluation/evaluation_protocol.json`): all 624 test images, budgets 0.5, 1, 2, 4/255; an image counts as robust only if it is correct under every attack (APGD-CE 100 iterations × 3 restarts, margin PGD-100, Square-1000). Each evaluated checkpoint is identified by its SHA-256; identical D0 checkpoints are evaluated once.
 
-What is in git: every run's per-session JSON/CSV records, clean logits for every attempt, logs, per-image test results (`_evaluation/per_image/*.npz`), the summary tables (`summary/`) and the figures (`figures/`). What is not: model checkpoints and feedback tensors. They remain on CSC Roihu and will be archived with the final release; their hashes are recorded in `_evaluation/evaluation_protocol.json`.
+What is in git: every run's per-session JSON/CSV records, clean logits for every attempt, logs, per-image test results (`_evaluation/per_image/*.npz`), the summary tables (`summary/`) and the figures (`figures/`). What is not: model checkpoints and feedback tensors. They are attached to the GitHub Release [`multiseed-v1-artifacts`](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/multiseed-v1-artifacts) (see below) together with SHA-256 checksums of every file; the hashes of all evaluated checkpoints are also recorded in `_evaluation/` and `_evaluation_sessions/evaluation_protocol.json`.
+
+### Downloading the checkpoints and feedback tensors
+
+**What is included.** For all 70 runs (7 arms × 2 models × seeds 42, 1, 2, 3, 4): the initial classifier `checkpoints/<model>_D0.pt` and every saved accepted checkpoint `<model>_D1.pt` … `<model>_D<k>.pt` (262 checkpoints), and every saved feedback tensor `feedback/<model>_session<s>.npz` (239 files; arrays `attacked`, `shown_to_defender`, `labels`, `official_train_indices`, `original_clean_uint8`, `clean_predictions`, `attacked_predictions`). The files are the original Roihu outputs, exported without retraining and with the original `<arm>/<model>/seed<k>/` structure. Any file that could not be recovered is listed in the Release notes. The runs' JSON/CSV records, logits and per-image test results are already in git.
+
+**Download and extract.** The Release has one archive per arm and model (`multiseed_v1_<arm>_<model>.tar`, uncompressed because the files are already compressed; split into `_part1`, `_part2` … where needed to stay below 2 GB), plus `RELEASE_ASSETS_SHA256.txt` (archive checksums) and `ARTIFACTS_SHA256.txt` (per-file checksums). Archive members are stored as `experiments/multiseed_v1/...`, so extract them **at the repository root**:
+
+```sh
+gh release download multiseed-v1-artifacts --repo imAbdullah549/Tradeoff-Adversarial-Gym --dir .reproduction/release
+(cd .reproduction/release && awk '{print $1"  "$3}' RELEASE_ASSETS_SHA256.txt | sha256sum -c -)   # archive checksums
+for f in .reproduction/release/multiseed_v1_*.tar; do tar -xf "$f"; done
+```
+
+(Without the GitHub CLI, download the assets from the [Release page](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/multiseed-v1-artifacts).) Extracted files are ignored by git.
+
+**Verify.**
+
+```sh
+grep -v '^#' .reproduction/release/ARTIFACTS_SHA256.txt | awk '{print $1"  "$3}' | sha256sum -c --quiet - && echo "all 501 files OK"
+python runner/verify_release_artifacts.py --root experiments/multiseed_v1 --manifest .reproduction/release/ARTIFACTS_SHA256.txt --assets .reproduction/release
+python runner/verify_matrix.py           --root experiments/multiseed_v1
+python runner/check_session_eval.py      --root experiments/multiseed_v1
+```
+
+`verify_release_artifacts.py` checks every file's size and SHA-256 against `ARTIFACTS_SHA256.txt`, the archives against `RELEASE_ASSETS_SHA256.txt`, that every expected checkpoint and feedback file of every committed run is present, and that each checkpoint evaluated in `_evaluation/` and `_evaluation_sessions/` has exactly the recorded hash (all 127 match). The archives were produced on CSC Roihu with [`runner/export_release_artifacts.py`](../runner/export_release_artifacts.py); a fresh download, extraction and the commands above were tested on 2026-12-03 (all 501 files OK; `verify_matrix.py`: 0 failures; `check_session_eval.py`: 0 problems, with the known 1/49,920 worst-case difference). No expected file is missing.
+
+**Licences and attribution.** Checkpoints are released under the repository's MIT License. The feedback tensors (`feedback/*_session*.npz`) contain perturbed (or, for `classaware_guard_clean`, unmodified) PneumoniaMNIST+ images and are redistributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): MedMNIST+ / PneumoniaMNIST+ by Yang et al. ([Zenodo 10519652](https://zenodo.org/records/10519652)), derived from the chest radiographs of Kermany et al., *Labeled Optical Coherence Tomography (OCT) and Chest X-Ray Images for Classification*, Mendeley Data (2018), CC BY 4.0. Changes: images were resized by MedMNIST+ and adversarially perturbed by the Gym. Research use only; not for clinical use.
 
 Two kinds of robustness number appear in this folder. `sessions.csv` and `attempts.csv` hold **validation** robustness under the Gym's own attack, used during training and for checkpoint selection. `_evaluation/` and `summary/` hold the **final test** robustness under the stronger three-attack protocol above; these are the reported results. Validation values are therefore higher than test values.
 
@@ -182,4 +209,4 @@ Across platforms it is **not** bit-reproducible. The original pilot run (RTX 306
 
 ## Folder contents
 
-Each training run contains `protocol.json` (settings, script and data hashes, environment), `split.json`, `sessions.csv` (accepted checkpoints), `attempts.csv` (every update attempt and guard decision), `control_queries.csv` and, for Smart runs, `smart_control/` (controller traces), `feedback_sessions.csv` and `feedback/*_history_D*.json` (source index and true label of every feedback example), `validation_curves.csv`, `clean_logits/` and `validation_logits/` (NPZ logits for every attempt), `*_selection.json`, `costs.json` and `COMPLETE.json`. [`logs/`](logs) holds console logs and [`provenance/`](provenance) holds the Roihu session notebook, package list and export inventory. Checkpoints (`checkpoints/*.pt`) and feedback image tensors (`feedback/*_session*.npz`) are in the GitHub Release [`roihu-seed42-artifacts-v1`](https://github.com/imAbdullah549/EVOLEARN-Adversarial-Gym/releases/tag/roihu-seed42-artifacts-v1) and listed with SHA-256 checksums in [`ARTIFACTS_SHA256.txt`](ARTIFACTS_SHA256.txt).
+Each training run contains `protocol.json` (settings, script and data hashes, environment), `split.json`, `sessions.csv` (accepted checkpoints), `attempts.csv` (every update attempt and guard decision), `control_queries.csv` and, for Smart runs, `smart_control/` (controller traces), `feedback_sessions.csv` and `feedback/*_history_D*.json` (source index and true label of every feedback example), `validation_curves.csv`, `clean_logits/` and `validation_logits/` (NPZ logits for every attempt), `*_selection.json`, `costs.json` and `COMPLETE.json`. [`logs/`](logs) holds console logs and [`provenance/`](provenance) holds the Roihu session notebook, package list and export inventory. Checkpoints (`checkpoints/*.pt`) and feedback image tensors (`feedback/*_session*.npz`) of these single-seed runs are in the GitHub Release [`roihu-seed42-artifacts-v1`](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/roihu-seed42-artifacts-v1); those of `multiseed_v1/` are in [`multiseed-v1-artifacts`](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/multiseed-v1-artifacts). The single-seed files are listed with SHA-256 checksums in [`ARTIFACTS_SHA256.txt`](ARTIFACTS_SHA256.txt).
