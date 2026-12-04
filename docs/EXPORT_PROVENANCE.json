@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "source_repository": "imAbdullah549/Tradeoff-Adversarial-Gym",
+  "source_commit": "ffa21899f3f5c868255cb59c386f8f758d4435bb",
+  "scope": "Path-label cleanup of historical source and metadata. Original execution hashes in protocols are preserved. Numerical records, binary evidence and release assets are unchanged.",
+  "files": [
+    {
+      "path": "experiments/logs/baseline_seed42.log",
+      "original_sha256": "36677ad3fa5ee4636b9de18b1c0e8d282868e25332fd38bc4db57e8e27bf33b1",
+      "export_sha256": "6246cb82ee027545a96257149fc7298a2e847756267dac6ca2acb214b3b5b14b",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/logs/shared_apgd_comparison_seed42.log",
+      "original_sha256": "557f8175e0e5e240a04ca5746d218140dd3b5e964b0a1a2f024b0769fb0d2c33",
+      "export_sha256": "6903c3e618f7be550eec258301b2a3c78f76d1f545493f806717b1db949872d3",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/compact_cnn/seed1/run_config.json",
+      "original_sha256": "c47ce1f4490ea851a6a02c05b537cfbf35f896ab0ffd13fb00fc864e695413e5",
+      "export_sha256": "b4f1d39fd6da3a3e010102c5528e59ec846ad96d7355d807af1528ae88ab9bf4",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/compact_cnn/seed2/run_config.json",
+      "original_sha256": "1012622bfbe363ab27144eeaa5bcc71205a7902b4e4f1d3abb2d39adc5acb846",
+      "export_sha256": "6f97e9e21e93ebb2cfad72a56d8cb0bd3d634d656643849dbf97f2326b34c5ef",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/compact_cnn/seed3/run_config.json",
+      "original_sha256": "c57b11ca7105e3ffb75463b6043b67c681d0b17cf19d926364b499d2848ede34",
+      "export_sha256": "efa352634201e49bef715bd72a070ed25fc010f341af798f5c0b1baeac596a32",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/compact_cnn/seed4/run_config.json",
+      "original_sha256": "dac0b9f0cf242917d4f54249f6e7a21023530188174230eb31bc097638a47973",
+      "export_sha256": "2389d92fb450c5d529418146875cff51fbae75c8cafd12b8f19fd8e1d21fda44",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/compact_cnn/seed42/run_config.json",
+      "original_sha256": "06f3f7ca0071ec9fdd586e0d9fb53288b79c190224151756908d8f19c6179635",
+      "export_sha256": "d38a4429b0e4f41a532d4f46b54e6824a36c01f6fc24fa6bf7990e0bc785ae80",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/resnet18/seed1/run_config.json",
+      "original_sha256": "9fa2ec2f37cef9e29d2443970fa67e7a0c555fce2c33b8875d69bf2581856d34",
+      "export_sha256": "de173c3bf71c92d178e31101fb7b48cc64a3776c470b43f24df4cd96dabd845a",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/resnet18/seed2/run_config.json",
+      "original_sha256": "2196c3564e7382ff94bb4a8fe628f26f932666df7198a9cdee64f97d42cec3f5",
+      "export_sha256": "8774868f921843785ddd7c795d52637ade1986183119a867af1edbcdab992675",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/resnet18/seed3/run_config.json",
+      "original_sha256": "dd112865a061b24bd8e3db6bc2a879292affafef5f0d5ebd588a691e32d4693c",
+      "export_sha256": "75358831d63fc352270537e17e4a489ba6dd5be2eeb6ad8a77de6c0c50a2d58e",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/resnet18/seed4/run_config.json",
+      "original_sha256": "1981ff572dfe04871c694c2b4266a9a5b533923dc93c7ffbdfe97aa458833d01",
+      "export_sha256": "af346572156fd0e146755a9777b8ac04c64d78d83d966a8343e25092980da3cc",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80/resnet18/seed42/run_config.json",
+      "original_sha256": "5c3ef63a1c52e77110c90eee3aa061b5897e5396f534c58dd7b1d763cc174805",
+      "export_sha256": "7c91652049e0a61b728e323807210c111513907c4d5bcbdb03fa436b90d3cc5d",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/compact_cnn/seed1/run_config.json",
+      "original_sha256": "f45a4142c602bc7d6b0f87f624f8bc1570b1beaedbd0cdd4307fa575a66b0bed",
+      "export_sha256": "8a0da32b7900dbd5255cc6b501b05e654732c4649f3e274d63ae5b7e20553954",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/compact_cnn/seed2/run_config.json",
+      "original_sha256": "e8a308a3c3948caebd4952f118656adae3fe093e20938ce0fc46f8c7c418f4db",
+      "export_sha256": "fa97c2737b36580b374d5e577b8a22e4f079c5b2e4ad3556cdfa4c1e9e66cca5",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/compact_cnn/seed3/run_config.json",
+      "original_sha256": "c7f4dc61abcc4d7a598ab36b3a3a08b59aea31e2c6091b119868cc7a8cf4d5a2",
+      "export_sha256": "91cc3302b87250a71a119bed39269b067e7940be096b8fed87410f2d239be0c1",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/compact_cnn/seed4/run_config.json",
+      "original_sha256": "d0ba9854222d5fecec20e8a0c5d122c0e723175bbdff3916a5893888a10d74ca",
+      "export_sha256": "b820bdcd57fd6488ed8fc7efe8bbca60b5489ea9f158bba8d5b73adb82023e0f",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/compact_cnn/seed42/run_config.json",
+      "original_sha256": "f44f8de88f52aff6e5084c9fdf4bc649a7d2b3faa0cc2e3c62941bb64bafc616",
+      "export_sha256": "34769b175d6f0f88fa905339e31750bb46772e734d6f9e7e2eea7beb2a75ad0b",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/resnet18/seed1/run_config.json",
+      "original_sha256": "064935f1e674c47c36399942c57c13e13cf5911d0be3df68ffa8f4434c2fb323",
+      "export_sha256": "4956a34d58037e998812ba8adb09f08dff28660640051f5338b0355dcecb780e",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/resnet18/seed2/run_config.json",
+      "original_sha256": "ba00e8ed60cd05dde6004b391ca89da599b30da40ce3d4bffbb50bfe394493d6",
+      "export_sha256": "9d1b682a1e563ead4982fc99dd4dbbfa365ae704c5714abcada14373d70b62b5",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/resnet18/seed3/run_config.json",
+      "original_sha256": "800e3852ff32a88a6040689e57fe1f78f1ccf140e2a096a1e9b92b32d5b3a487",
+      "export_sha256": "fca3d3bf35ec460352e7bd8f79203261b1df128d295a712078057f7df958fe78",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/resnet18/seed4/run_config.json",
+      "original_sha256": "1df421cace4201b7c95194ba88695c2e7d4c3503674c1ade248519c91d50ccc2",
+      "export_sha256": "7d7a5aeaeb50703f3aa89ad1b3b9d6a9edc890e7dd924af198a73e6728c785a0",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/apgd80_guard/resnet18/seed42/run_config.json",
+      "original_sha256": "50a9bf29451f9bf24079c8b098edbbdae7975fcaf1fc1ca4680b8b18aecbe21b",
+      "export_sha256": "4b629c74096698f29f9e20e084f64a2bce259fce0394bea00a68f4ae0ddcebae",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/compact_cnn/seed1/run_config.json",
+      "original_sha256": "3dfa367e686b5f6b639f1380f7d3abff6b62a72b696fa2af4b640dba80b5c592",
+      "export_sha256": "0d19d3fa02e29b1f577f63ffa54e4ea4e9a6fbb9e99db6e0f17a5b18434035ff",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/compact_cnn/seed2/run_config.json",
+      "original_sha256": "6153da34cc2bc42fabf24b816e39a00e7e4c33cf9fc79521442bd6fdf555a24a",
+      "export_sha256": "5810860de36e5aa7865995a18140af7ae42128dc189883b19e4e07393a0e7387",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/compact_cnn/seed3/run_config.json",
+      "original_sha256": "c02e3ec034044ea940ca81b49f3da9f773ce1aeb90e50c1becc8c72ec92303c0",
+      "export_sha256": "4cd1847d498bd62aa810a76797d219d84441dcdbb3f48b3e62ca43c135106256",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/compact_cnn/seed4/run_config.json",
+      "original_sha256": "cbeb7afb9a4eb4f46870072fa2ef02556b3e17a7c29e6e69e3294280bf17181b",
+      "export_sha256": "1c4fb04781b32545c23ba4e7815ffabc1c402c47d3db6f72ec06eea11607723b",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/compact_cnn/seed42/run_config.json",
+      "original_sha256": "11c644e67cd4a0a2cc0c40bdc10c163374f58b8169f22f973da6b064b6265b8c",
+      "export_sha256": "ad79d84b178b88f86d6e09c5300e0fb4fca914cd93abfe8de92dc79875310b91",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/resnet18/seed1/run_config.json",
+      "original_sha256": "624cc9d1a3e39b1a8cabcdb6e9317db33d1fb749226cf9dc8ef8613d310c446b",
+      "export_sha256": "72499dd85c9ca14c38f848a06786b601a289c6c0833860b446efc4e8fac17733",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/resnet18/seed2/run_config.json",
+      "original_sha256": "22c81c5835441827289f31d9656339fbf142b7b7002523556f8132a07c625509",
+      "export_sha256": "ca8fcd01edf758f9243c6be4553252d6ef854aa3309867b37a31fa6ec3fc3c77",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/resnet18/seed3/run_config.json",
+      "original_sha256": "cb19843962f865ef1d10df8cd30ac06520bce5993300a4f026af07caff0b5686",
+      "export_sha256": "8d765401fafd9bee4abec18d76a8f924940c02f531919329673c8e97a096092b",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/resnet18/seed4/run_config.json",
+      "original_sha256": "c55e9b2467946428b32cc40381023c59f67303a00a0e4966e2bcca40a3d71666",
+      "export_sha256": "09e4d8900357b3d7ea0cde10a63a897565261cc09aa07fe5ec0406bbb399021f",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware/resnet18/seed42/run_config.json",
+      "original_sha256": "acffc32b3b9d5860f8d4067aa71742128a92fca21f4267283a368d3c6d349e11",
+      "export_sha256": "c49dab5152ba9bb465e11acfc8117f8ef1e0533261803accce117a1cf027d6d1",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/compact_cnn/seed1/run_config.json",
+      "original_sha256": "a4b0772ed118434b3f8ba55247aa302f8d47ac9b3e69a49eae71b384f4eaf950",
+      "export_sha256": "c435d17e82ed3ba32640c54a8a821ee29a5c748dd6c718f1267c11c41662f929",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/compact_cnn/seed2/run_config.json",
+      "original_sha256": "bbac3df1e11ed40b82f2145c39c22a8d25cfb0cc30467f8c5107aa32eecb3c7b",
+      "export_sha256": "b237f6ee1f3ac736ec19e51aae2f5d27968c2529dcd8551693938c028e5c4f4a",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/compact_cnn/seed3/run_config.json",
+      "original_sha256": "9b5e17d4827f8bee752d6cdc5f20b7ec897eef214c1a2caaa237b54f422051a4",
+      "export_sha256": "4c365447376dabba543ebb1ae325dd212f8179beef23a2689b58a4e4b42518c8",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/compact_cnn/seed4/run_config.json",
+      "original_sha256": "57773bcbeb4878633c2547c1f9eb3a83c12692db32b526eef39e3a4e55388d1a",
+      "export_sha256": "f95a7f5320b187b493098989bb0cceba6efecd378b22ddadda184ff7583630bb",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/compact_cnn/seed42/run_config.json",
+      "original_sha256": "635845f38168b909cc7104a3046a14c0933ca5ff566fe971605cc11c32b791cb",
+      "export_sha256": "2891fcd2d5eec8f42c5dc6a5da9d2a8f192023916b883c8b387fa578783ed612",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/resnet18/seed1/run_config.json",
+      "original_sha256": "5c014b9e16f9d32833d6096fe1b20ef09e335e2b688193c4ddb0ab33b0bfa2df",
+      "export_sha256": "a69667d9f35590072729aec57a67855c83fa7a756713b5e678ee0ebae150fd7b",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/resnet18/seed2/run_config.json",
+      "original_sha256": "7aab61a88fb066ca7d7634c099efa8ab1e4be604bba07cf4fd364d3208f2cb90",
+      "export_sha256": "f8e1965ef7293dbd24e5c11a0db4785bde15c30cc5cb9754035e563c879f614c",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/resnet18/seed3/run_config.json",
+      "original_sha256": "c0a5e3317bf3c972a1bea54ce7ec8693c67b4817f3c11ceabe3011f82ed8e1f4",
+      "export_sha256": "9e74285e9c98a72a076d6e7bcf1df9ebf09337b30ee6a17f2baa8f655b989ab9",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/resnet18/seed4/run_config.json",
+      "original_sha256": "f02b7c5e26e930706e6928328c29d7b9013b0cb2ea5244be8955f81614f5c9b0",
+      "export_sha256": "53e53b5a572846fa7038284bd51e3efc5b9651861a055f14dbd370740b2c92d8",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard/resnet18/seed42/run_config.json",
+      "original_sha256": "3b6d01ab1a1fff8e0b355b1251432bd4bd7d0dfc4a9f604b119d64f95cafcaa6",
+      "export_sha256": "2efd4a5f0a665965f6d09f7d1b9aafc1950f3e4e0027bf2be496f25f1cab13f3",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/compact_cnn/seed1/run_config.json",
+      "original_sha256": "a35d13515227d2b8fd393d749d1dc6c8069a236091fb0cd06f356df6bfa35220",
+      "export_sha256": "2875457acc97ff1e9e952b02dc7b258ae70f366723097dcad02ccbdbad9bd421",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/compact_cnn/seed2/run_config.json",
+      "original_sha256": "986f21a0cf790843b22f94d5bd440494e885064995bd7d1259188f2f45a36195",
+      "export_sha256": "013dd448585475211fa35e9a3d85bb141d6232e6f48003d3dec8afab67c6be98",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/compact_cnn/seed3/run_config.json",
+      "original_sha256": "44a6007f6262972b153c6f7a51b3a548fa964d564b21e75535c57e5d5d261184",
+      "export_sha256": "bc07e98f4d31ed36d64b73149ca6a60e290e3cf4afd718a6b3d7a5c6c1a34a9a",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/compact_cnn/seed4/run_config.json",
+      "original_sha256": "6b819327263d8a6fea4dc6ec9c48da51936e75d53c720581fa20498c913149b7",
+      "export_sha256": "6e69e1be86970122758858136548b33b239f6a00da852bf52ffa152f85a1db9d",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/compact_cnn/seed42/run_config.json",
+      "original_sha256": "9b999a359895e98f46becedff11a3372e2c0c3c0615f1ba49497fc7d11dd85f1",
+      "export_sha256": "4f6cfed1d981dae109f0dcfe85ebd9f418b64250142683b800cc0a52d0b5d220",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/resnet18/seed1/run_config.json",
+      "original_sha256": "00ece9a8218c0cc98cd4852d3e730e3d27c255848fb31e5e878a527c5db7fd7d",
+      "export_sha256": "51feacfd282d038072169ff874dced8dbe2e0de84cd5eeed3e046866d7e76c3b",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/resnet18/seed2/run_config.json",
+      "original_sha256": "0e39b1f60845ba6eb1a90177d51182599658659563c8073e8cc1546696c0c4aa",
+      "export_sha256": "508fe283a055e5d1c7849ba473a71f12d2b2847b3af83531fe74ca60ad1b7db5",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/resnet18/seed3/run_config.json",
+      "original_sha256": "1ddd0519fa48798dd7bdb6d33d5a2dde09bfd698a26ef76d606cdf94215ea62b",
+      "export_sha256": "fef5db9dce8d6abf3ea1435276535f5d28de05778b1a03a381fa5e1c5f886bee",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/resnet18/seed4/run_config.json",
+      "original_sha256": "943201790e4728ed17f1d725ae8c9df44b4b1cfec8140da80e779923962aeefa",
+      "export_sha256": "ff3925f3ff6b059cc2d560478536533204849f24cbe597af47a419bfc5fc520e",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_guard_clean/resnet18/seed42/run_config.json",
+      "original_sha256": "aa0d15707e602ff1ab16fb502e428ce374c7874f44d14ada1a9ba0e3c617db0f",
+      "export_sha256": "3c8f6c79534db459b4ee85144f13e90facf3b242452d8076a5aebb4267cca901",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/compact_cnn/seed1/run_config.json",
+      "original_sha256": "9fc57a8e58e5b3d66bff44a0db84a4f96f8f9db1f3effc9c0093c70dafc641c9",
+      "export_sha256": "d73647a2929be460bf3bd887fe4e0b57f5d3bf7c4b7d682df6f0e2007714a800",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/compact_cnn/seed2/run_config.json",
+      "original_sha256": "99a53f12373d5a4828ded74049225d330f9090a8406befe4c88b27389796d743",
+      "export_sha256": "62adb62b683f72845c6b2514206eee2662834f8cc28e8a4dd14a131be7899ac4",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/compact_cnn/seed3/run_config.json",
+      "original_sha256": "2e3c4668f161560d239ed5035a211b2351a5bfcaab4794a25fb81fb6bcf4215b",
+      "export_sha256": "817b5b0459aff10338a193c0b55c14f0607e1882fcb5e3503762dc9945c64f11",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/compact_cnn/seed4/run_config.json",
+      "original_sha256": "b8f6971f3ccc6b275217cf72f9b549e5efd9d124c4924f17b67c5c6b356adaa4",
+      "export_sha256": "8ac763f4f26acdb0689421fa6fe3f4007c59e18883276e58511065f53af645bd",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/compact_cnn/seed42/run_config.json",
+      "original_sha256": "f00ecf78ba24e25ba4840ea5178ac44e37b7b148c0490baf2bdec5ed87d5b576",
+      "export_sha256": "b8efdbb7ad1bb95a57c8a2505e70a868c0afa8e930971f8859fcbb250ec09264",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/resnet18/seed1/run_config.json",
+      "original_sha256": "60d806d228414db30836c0696b0ba0ea7053a708980f2d467d2f53e354df84cc",
+      "export_sha256": "21df7e896b503b3cd11ae137ce7c5e068ca1d066a7ca72c94b12d767eb018dd1",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/resnet18/seed2/run_config.json",
+      "original_sha256": "5a610d1fe7a909fb16a312fac48417bd6395e245554b4ebc8e48d3c0746d6dbc",
+      "export_sha256": "9efa2b5c356a78938c2a9eea96d1573e63e1ff3d68694ae6632e9dad3a356cd3",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/resnet18/seed3/run_config.json",
+      "original_sha256": "d37cba90b398eed3e63fd85c7286a398201eb8d49920cdf14c9f4bd3ba10c3f6",
+      "export_sha256": "04fa36b8f85d5120b5a36750cd574ceb3680a8c815decef8271b633055abd965",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/resnet18/seed4/run_config.json",
+      "original_sha256": "a69c612273e660787e7767a7cca4df4942740250a6d75075fc141907979cb57a",
+      "export_sha256": "e51f04b7e151b07394103b32460670bbae220f92ade2ac6b8a251635a32addc9",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/classaware_small/resnet18/seed42/run_config.json",
+      "original_sha256": "e92987551840ca890949a8c1270f6ad95b4998d94c081aa5456cf22bb405c461",
+      "export_sha256": "82b2977f99fbbad5e26293e20272ca07f6468dcc86a536b9aadc5374ef171200",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/compact_cnn/seed1/run_config.json",
+      "original_sha256": "c5c1f86f19dc8dd26d9e9661a897aa0563037e8df3d9c7dae1def7bacc83abd9",
+      "export_sha256": "a48bfaa3babfbac223541cf1724b7f6227f6a1490361a98727addd9d93d4bf45",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/compact_cnn/seed2/run_config.json",
+      "original_sha256": "0df85e64e40f274cab7871954642c386f389d0f89b22b97659b062605c7b9f46",
+      "export_sha256": "8c25fa7cc1433ce9ee609524516d6f40b5bfd3997323c647da13574bce2347c8",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/compact_cnn/seed3/run_config.json",
+      "original_sha256": "134e44ce22eb2064e2b0559616aa3d52020738508e2ef6d857318a7bbe228712",
+      "export_sha256": "ad5153b016575fcf31780fc2e23e3781cc811a2cea68ec331ec344abee9c0996",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/compact_cnn/seed4/run_config.json",
+      "original_sha256": "2b9a2bd5d1e06e2478a35aa8c2daae7189f52bbf98f1a42475598a8bc59fb8cd",
+      "export_sha256": "1bf424ec7ade0ede9df16a0130d145021e7502d2a4363635dd4e18a0714a27d8",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/compact_cnn/seed42/run_config.json",
+      "original_sha256": "f97f5d390abd0002e17882bf23be3763b8f9df7d8e64f0393e92cd44cddc08d3",
+      "export_sha256": "7c3a8c4082ac41336f77f7a739be91e84c630320ee4aec76e07ed93a928f50c3",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/resnet18/seed1/run_config.json",
+      "original_sha256": "197da30de2a60c8c7b3e8bc69bf1bd537d8a928cd0fb58a30eaae13aa0017e95",
+      "export_sha256": "5949414e8b4e322a572fdf667f98808630b5cb446d50002b2b37f9f3645d60d9",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/resnet18/seed2/run_config.json",
+      "original_sha256": "04c135404bdae8e1d037e328d28c292bfccd91d422194234d3531f89db012e54",
+      "export_sha256": "c18b32dd7bff47d7417ae3334b305465faabc8f1f48fcc3444d57a671355b58f",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/resnet18/seed3/run_config.json",
+      "original_sha256": "4f86291c3dc3447fde5911e289ee59cdd060aa49bffa3f1acfabaa7eece6e5c1",
+      "export_sha256": "9432b5a9237d905f64f42a69790a9806469029f93310929784abfa5402b0d7c2",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/resnet18/seed4/run_config.json",
+      "original_sha256": "724561babf9e788ffe8f16f5ed1df00ebc85c82e6dcaa0573c1e5aa5dc9c1087",
+      "export_sha256": "d2ea3a10c93038d92a4045bb1207949919ebfc9a02f50fddbec628d593c98647",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/multiseed_v1/original_gym/resnet18/seed42/run_config.json",
+      "original_sha256": "b42491bdb06695ea33c9de1db4db302bbfb9f4ae6dd8c705f0d2439dffda9009",
+      "export_sha256": "5b6bad5a6870a27367865df22be9ef288f8252b98257e290785d739e75fd7184",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/provenance/roihu_export_inventory.txt",
+      "original_sha256": "8191707026c744c5e8879e40641ce553c75c01e5ee6ca420c4504f23b78a1bbd",
+      "export_sha256": "4b7b096dd3b956c051e2c73db32653b3c1908bb3ac45f5f904c24bfbea380ca4",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "experiments/provenance/roihu_session_notebook.ipynb",
+      "original_sha256": "38dd7d8f172c8ccf4daf189f2de0c8cdbf12840a530d5e00451db99777fb9f5a",
+      "export_sha256": "14e24f393179b169d796ca648b2aea3fca895d51808cea7c7b997e2a037ae1fb",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "smart_gym/code/compare_guardD5_common_apgd.py",
+      "original_sha256": "5144ddf009f007689a4d7719e1d4ca81a435021b9c9abaed3f74cf2ef2e25f45",
+      "export_sha256": "ee42cec6f308f17617e7b580a8ce0392f655b11a01ce1bdaa91887a43c761c8a",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "smart_gym/code/compare_independent_apgd.py",
+      "original_sha256": "60c2938aba6c9ae1c46c465e2f306c630ba5b2f56a0e0157ad5265358816c2d8",
+      "export_sha256": "58ca85b26dc8ea4ae9b667e9e00d0f7e18ad039103d376f363d454a9c4d47f7c",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "smart_gym/code/compare_independent_apgd_fixed.py",
+      "original_sha256": "201c117d9f1b6c2222d2ba321c620afe20bbdaaf55f8a830a340109b0474afd2",
+      "export_sha256": "3b310cb8acf251e8b5ba42a494b25346eff540d68853c4821d9d9fdbb9514e41",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "smart_gym/code/compare_resnet_D0_D4_common_apgd.py",
+      "original_sha256": "0a37b25469ff63f3590a3f695435122667ae5bba1c2f86bcc4ae0435b27fce10",
+      "export_sha256": "74149376211e13310da1ef4c09acf3edd94a0a5b9e4331d2ac20d24f668a7a61",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "smart_gym/code/run_smart_controller.py",
+      "original_sha256": "cd9c555cafadd719e49e495700c7244c5c8181f3b19fad33985eb434599a3f1a",
+      "export_sha256": "2d1f631a3c038eb0319d0c261733a52bbf1dc0f78e1f83e1da1e27857b26efee",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "smart_gym/code/test_apgd_real.py",
+      "original_sha256": "1ac1dfb9a021d9a079a44948fb25ed37bfb1ecefbd4adb78dc02fe22269788d0",
+      "export_sha256": "ad3d4af04754cfc717184e7ee89e10fd1242f41e5a047d90205aafd0975c7121",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    },
+    {
+      "path": "smart_gym/code/train_baseline.py",
+      "original_sha256": "200d2dff56200e4b6987ce6692c4910dc8a69ef6d9ae48799debf3bc980cee10",
+      "export_sha256": "4119dccdebda835ec2f79e1e5d763656d0cb03ef9bb69e713b86cbc761a1da51",
+      "change": "Legacy directory labels in paths/help text replaced; no scientific parameters, measurements or algorithms changed."
+    }
+  ]
+}

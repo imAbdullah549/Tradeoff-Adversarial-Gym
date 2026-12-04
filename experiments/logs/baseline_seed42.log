@@ -11,6 +11,6 @@ compact_cnn baseline epoch 9 VBA 0.9694
 compact_cnn baseline epoch 10 VBA 0.9694
 
 BASELINE FINISHED
-Checkpoint: /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/baseline_seed42/checkpoints/compact_cnn_D0.pt
+Checkpoint: /scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research/Smart-Adversarial-Gym/results/baseline_seed42/checkpoints/compact_cnn_D0.pt
 Validation balanced accuracy: 0.9726742490522018
-Summary: /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/baseline_seed42/baseline_summary.json
+Summary: /scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research/Smart-Adversarial-Gym/results/baseline_seed42/baseline_summary.json

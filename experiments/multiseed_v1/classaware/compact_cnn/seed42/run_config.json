@@ -59,7 +59,7 @@
     "--max-sessions",
     "5",
     "--data",
-    "/scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Adversarial-Gym/.reproduction/data/pneumoniamnist_128.npz",
+    "/scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research/Adversarial-Gym/.reproduction/data/pneumoniamnist_128.npz",
     "--out",
     "/scratch/project_2021781/adversarial-gym-research/multiseed_v1/classaware/compact_cnn/seed42",
     "--device",

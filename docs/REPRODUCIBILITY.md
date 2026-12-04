@@ -1,6 +1,6 @@
 # Reproducing the Adversarial Gym paper
 
-Run the commands below from the repository root. The [Makefile](../Makefile) wraps the most common ones (`make verify`, `make figures`, `make paper`); every command is also given here in full so it works without `make`, for example on Windows. They use portable relative paths. `.reproduction/` is ignored by Git and holds downloads, checkpoints, raw tensors and reruns; it is not part of the shallow committed directory layout. Use a new output directory for each scientific rerun. No training command is needed to inspect the committed evidence or build the existing manuscript.
+Run the commands below from the repository root. The [Makefile](../Makefile) wraps the most common ones (`make verify`, `make figures`, `make verify-matrix`); every command is also given here in full so it works without `make`, for example on Windows. They use portable relative paths. `.reproduction/` is ignored by Git and holds downloads, checkpoints, raw tensors and reruns. Use a new output directory for each scientific rerun. No training command is needed to inspect the committed evidence or regenerate its plots.
 
 ## 1. Environment and compact evidence
 
@@ -57,9 +57,7 @@ python code/plot_gym.py --study results --out .reproduction/figures
 python code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out .reproduction/figures
 ```
 
-To regenerate figures from a new Gym run, replace `--study results` with `--study .reproduction/gym`. The plotting script writes its derived `analysis_summary.csv` to the output directory along with the figures. Input evidence is unchanged. The PNG/SVG files in `paper/figures/` are the publication copies. With the pinned plotting stack, regenerating from `results/` reproduces them pixel-identically (SVG files differ only in random internal element IDs). To intentionally update them, rerun with `--out paper/figures` after reviewing the scientific changes.
-
-`paper/figures/pneumonia_regional_shap.png` is reused with provenance from the **earlier frozen-defender study**, not a cross-round Gym explanation. Its medical training, attacks, exact-region SHAP and plotting commands belong to that earlier study and are not part of this repository. Regenerate that study before replacing the borrowed figure. This pilot does not claim new cross-round SHAP computation.
+To regenerate figures from a new Gym run, replace `--study results` with `--study .reproduction/gym`. The plotting script writes its derived `analysis_summary.csv` to the output directory along with the figures. Input evidence is unchanged. The PNG/SVG files in `figures/pilot/` are the publication copies. With the pinned plotting stack, regenerating from `results/` reproduces them pixel-identically (SVG files differ only in random internal element IDs). To intentionally update them, rerun with `--out figures/pilot` after reviewing the scientific changes.
 
 ## 5. Optional: reproduce the earlier threshold illustration
 
@@ -74,21 +72,17 @@ python code/plot_refinement.py --data .reproduction/refinement --coarse .reprodu
 
 The refinement script expects the recorded 534-case common clean-correct cohort (149 normal,385 pneumonia), reproduces the original grid, and explicitly fails if this fixed protocol is not reproduced. Changed training outcomes need a separately declared experiment, not relabelling as reproduction. Full verification uses regenerated selected attack tensors and optional CPU checkpoint forwards. The committed compact verifier instead recomputes historical scores from the included 11,232 per-image query rows. `execution_audit.json` separately records the earlier debugging overhead; the private traceback and raw selected tensors are excluded.
 
-## 6. Build the manuscript
+## 6. Repository scope
 
-The manuscript is an **A4, 12-point Technical Report (Draft)** using the standard LaTeX `article` class and the `plainurl` BibTeX bibliography style, which preserves linked DOI and URL fields. The local `report_style.tex` provides the draft title page, table of contents and report typography, using `geometry`, `fancyhdr`, `setspace`, `caption`, `titlesec` and `lmodern`. Use a LaTeX distribution with `latexmk`, BibTeX and `plainurl.bst`, plus those packages and `amsmath`, `amssymb`, `graphicx`, `xcolor`, `algorithm`, `algpseudocode`, TikZ, `placeins`, `xurl`, `microtype`, `booktabs`, `tabularx` and `hyperref`. These are standard TeX distribution packages; Springer LNCS class/style files are no longer dependencies. From the repository root:
-
-```sh
-latexmk -pdf -interaction=nonstopmode -halt-on-error -cd paper/main.tex
-```
-
-This produces `paper/main.pdf`. Inspect its A4 pages, 12-point body text, title page, table of contents, figures and tables before replacing the reviewed `paper/Adversarial-Gym.pdf` snapshot. For Overleaf, upload the contents of `paper/` (keeping its `sections/` and `figures/` subfolders) and select `main.tex` as the main document. All manuscript assets are local to `paper/`: `main.tex` and `report_style.tex` at its top, section files in `sections/`, and figures plus the generated session table in `figures/`. The technical-report conversion preserves the scientific prose, measured data and figure assets.
+This repository distributes reproducibility materials only. The manuscript, its LaTeX sources, bibliography and publisher templates are maintained separately. Data-derived plots remain in `figures/pilot/` and `experiments/multiseed_v1/figures/`.
 
 ## Provenance and package scope
 
+The path-only cleanup is documented in [EXPORT_PROVENANCE.json](EXPORT_PROVENANCE.json): each affected historical file has an original and an exported SHA-256. Recorded commands use neutral directory labels, so these copies are not byte-identical logs of the original path strings. Original protocol hashes remain unchanged; the verifier validates the exported script hash before associating it with its recorded original hash. Numerical records, binary evidence, checkpoints and feedback tensors are unchanged.
+
 `MANIFEST.json` hashes the normalized committed copies and explicitly separates them from historical execution hashes in protocol/audit JSON files. Full old manifests referring to excluded artifacts are not used as the committed-folder manifest. Saved historical audit hashes, including provenance CSV hashes, may differ from Git-normalized text bytes; they describe the original execution snapshot. The current manifest describes this package.
 
-Data images, checkpoints, raw coach tensors, old selected-refinement tensors, environments and caches are excluded because they are large or reproducible inputs/intermediates. All required computation code is supplied. The original pilot (`code/`, `results/`, `paper/`) needs no private absolute paths, and its committed files stay at most three directory levels below the repository root. The CSC Roihu extension evidence in `experiments/` keeps the exact folder structure the runs produced (up to four levels), and the scripts in `smart_gym/code/` keep the absolute CSC paths they were executed with; [`smart_gym/reproduce_common_eval.py`](../smart_gym/reproduce_common_eval.py) redirects those paths without editing the scripts. Full reruns belong in the ignored directory or another user-chosen location, not in the compact evidence tree.
+Data images, checkpoints, raw coach tensors, old selected-refinement tensors, environments and caches are excluded because they are large or reproducible inputs/intermediates. All required computation code is supplied. The original pilot (`code/`, `results/`, `figures/pilot/`) needs no private absolute paths, and its committed files stay at most three directory levels below the repository root. The CSC Roihu extension evidence in `experiments/` retains the recorded run directory structure, and the scripts in `smart_gym/code/` retain archived path constants with neutral directory labels; [`smart_gym/reproduce_common_eval.py`](../smart_gym/reproduce_common_eval.py) redirects those paths without changing their scientific computation. Full reruns belong in the ignored directory or another user-chosen location, not in the compact evidence tree.
 
 ## 7. CSC Roihu extension experiments
 
@@ -135,7 +129,7 @@ python tests/equivalence.py all --data .reproduction/synthetic.npz --work .repro
 
 The smoke test also runs on GitHub whenever runner, test or model code changes.
 
-The completed five-seed study is committed in `experiments/multiseed_v1` (all records, logits and per-image test results; checkpoints and feedback tensors stay on CSC Roihu). It is checked and its figures redrawn without data or a GPU:
+The completed five-seed study is committed in `experiments/multiseed_v1` (all records, logits and per-image test results; checkpoints and feedback tensors are available in the linked GitHub Releases). It is checked and its figures redrawn without data or a GPU:
 
 ```sh
 python runner/verify_matrix.py --root experiments/multiseed_v1                               # ~14,000 checks, seconds

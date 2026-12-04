@@ -1,16 +1,17 @@
-# Trade-off Controlled Adversarial Gym for Binary Image Classification
+# Adversarial Gym: reproducibility materials
 
 **Abdullah Wasim, Bekir Afsar, Michael Emmerich**
 Faculty of Information Technology, University of Jyväskylä
 
-[![Status](https://img.shields.io/badge/status-research%20draft-orange)](paper/Adversarial-Gym.pdf)
+This repository contains the implementation, recorded experiments, supplementary results, plots and verification tools for the Trade-off Controlled Adversarial Gym. Manuscripts and their LaTeX sources are maintained separately and are not distributed here.
+
+**Start here:** [reproduction guide](docs/REPRODUCIBILITY.md) · [experiment registry and artifact downloads](experiments/README.md) · [five-seed results](experiments/multiseed_v1/summary/) · [plots](experiments/multiseed_v1/figures/)
+
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12-informational)](docs/REPRODUCIBILITY.md)
 [![Evidence check](https://img.shields.io/badge/evidence%20check-6%2C800%2B%20checks-success)](#quick-start-cpu-no-data-needed)
 
 > An adversary can act as a **coach**: it supplies images that fool the classifier, labelled with their **original true labels**, and the classifier learns from them, without being allowed to lose its original task.
-
-📄 **Early technical report (draft):** [Adversarial-Gym.pdf](paper/Adversarial-Gym.pdf) · 🔁 **Reproduce:** [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)
 
 > **Terminology in the paper:** a *session* here is an *iteration* in the paper; *Smart Gym* is the *class-aware controller*; *robust accuracy* means *robust balanced accuracy (BA)*.
 
@@ -47,7 +48,7 @@ In each session, the current defender is attacked on original clean fitting imag
 
 ## All versions compared (5 seeds, 2 models, 8 arms)
 
-Every arm changes **one** thing relative to its neighbour, and all arms with the same seed start from the identical untrained model D0, so differences are paired by seed. Test robustness is measured on all 624 test images under the strongest of three attacks per image (APGD-CE with 3 restarts, margin PGD-100, Square-1000) at budgets 0.5, 1, 2 and 4/255.
+Every arm changes **one** thing relative to its neighbour, and all arms with the same seed start from the identical trained baseline D0, so differences are paired by seed. Test robustness is measured on all 624 test images under the strongest of three attacks per image (APGD-CE with 3 restarts, margin PGD-100, Square-1000) at budgets 0.5, 1, 2 and 4/255.
 
 | Arm | What it changes | Compact CNN: clean / robust BA (%) | ResNet-18: clean / robust BA (%) |
 |---|---|---:|---:|
@@ -86,7 +87,7 @@ Further figures, not used in the paper, are in [`experiments/multiseed_v1/figure
 - CNN session 3 and both ResNet-18 attempts failed the guards and were rolled back. All rejected attempts are reported, not hidden.
 
 <p align="center">
-  <img src="paper/figures/gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
+  <img src="figures/pilot/gym_attack_curves.png" width="720" alt="Fresh test attacks against the baseline and accepted Gym sessions">
 </p>
 
 **Scope.** This is a one-seed PGD pilot. It does not establish superiority over other adversarial-training methods, clinical validity, certified robustness, a globally minimal attack, or a co-evolutionary equilibrium. The dataset has no patient identifiers, so exact-pixel grouping does not guarantee patient-disjoint splits, and the test set was used in earlier exploratory work. The `results/refinement/` evidence is an earlier retrospective test sweep on different frozen checkpoints, not a Gym training run.
@@ -126,38 +127,31 @@ If you have `make`, the common tasks are one command each:
 | Command | What it does |
 |---|---|
 | `make verify` | Install the pinned CPU stack and run the evidence check |
-| `make figures` | Regenerate all figures from `results/` into `.reproduction/figures` (pixel-identical to `paper/figures/`) |
-| `make paper` | Build `paper/main.pdf` with `latexmk` |
+| `make figures` | Regenerate all figures from `results/` into `.reproduction/figures` (pixel-identical to `figures/pilot/`) |
 | `make manifest` | Re-hash committed files into `MANIFEST.json`, then re-verify |
 | `make verify-experiments` | Recompute every Roihu experiment result from committed files (`smart_gym/verify_experiments.py`) |
 | `make verify-matrix` | Recompute every result of the multi-seed study (`runner/verify_matrix.py`) |
 | `make matrix-figures` | Regenerate the multi-seed figures into `.reproduction/multiseed_figures` |
-| `make clean` | Remove LaTeX build files and `.reproduction/` |
+| `make clean` | Remove generated `.reproduction/` outputs |
 
-Full GPU reruns, data download, figure regeneration and the LaTeX build are described in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+Full GPU reruns, data download, and plot regeneration are described in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
 ## Repository layout
 
 ```
 .
-├── paper/                    Manuscript (LaTeX) and compiled draft
-│   ├── main.tex              Entry point
-│   ├── sections/             Related work, Gym pilot, threshold refinement
-│   ├── figures/              Publication figures (PNG + SVG) and generated session table
-│   ├── references.bib
-│   ├── report_style.tex      Title page and report typography
-│   └── Adversarial-Gym.pdf   Reviewed compiled snapshot
+├── figures/pilot/            Data-derived pilot plots and generated session table
 ├── code/                     Gym runner, shared model/PGD code, verifiers, plotting, download
 ├── results/                  Recorded evidence of the original pilot: CSV/JSON summaries and compact logit arrays
-├── smart_gym/                Smart and Guard-Aware extensions: executed code (byte-identical), verifier, launcher
+├── smart_gym/                Smart and Guard-Aware extensions: archived scientific code (path labels cleaned), verifier, launcher
 ├── runner/                   Multi-seed experiment runner, strong common test, cross-seed summary
 ├── tests/                    Equivalence test (runner = archived scripts) and end-to-end smoke test (CPU)
 ├── experiments/              Every CSC Roihu run, including multiseed_v1/: results, logits, logs, figures; registry in its README
 ├── docs/
-│   ├── REPRODUCIBILITY.md    Full reproduction guide (CPU checks, GPU reruns, figures, LaTeX)
+│   ├── REPRODUCIBILITY.md    Full reproduction guide (CPU checks, GPU reruns and plots)
 │   └── SKILL.md              Project workflow and scientific invariants
 ├── .github/workflows/        Automatic evidence check on every push
-├── Makefile                  Shortcuts for verify / figures / paper / manifest
+├── Makefile                  Shortcuts for verify / figures / manifest
 ├── MANIFEST.json             SHA-256 hashes of every committed file
 ├── requirements-evidence.txt Pinned CPU stack (verification and figures)
 ├── requirements-gpu.txt      Pinned GPU stack (full reruns)
@@ -177,4 +171,4 @@ If you use this work, please cite it as described in [CITATION.cff](CITATION.cff
 
 ## License
 
-Code is released under the [MIT License](LICENSE). The PneumoniaMNIST+ dataset is not included and remains under its own license from the MedMNIST authors. The feedback tensors attached to the Releases contain PneumoniaMNIST+ images and are redistributed under CC BY 4.0 with attribution to Yang et al. (MedMNIST+) and Kermany et al. (2018); see [experiments/README.md](experiments/README.md#downloading-the-checkpoints-and-feedback-tensors). The manuscript text and figures are a research draft by the authors.
+Code is released under the [MIT License](LICENSE). The PneumoniaMNIST+ dataset is not included and remains under its own license from the MedMNIST authors. The feedback tensors attached to the Releases contain PneumoniaMNIST+ images and are redistributed under CC BY 4.0 with attribution to Yang et al. (MedMNIST+) and Kermany et al. (2018); see [experiments/README.md](experiments/README.md#downloading-the-checkpoints-and-feedback-tensors).

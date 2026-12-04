@@ -28,9 +28,9 @@ def main():
     a = p.parse_args()
 
     root = a.root.resolve()
-    smart = root / "EVOLEARN-Smart-Adversarial-Gym"
-    original = root / "EVOLEARN-Adversarial-Gym"
-    companion = root / "EVOLEARN-Explaining-Adversarial-Attacks" / "code"
+    smart = root / "Smart-Adversarial-Gym"
+    original = root / "Adversarial-Gym"
+    companion = root / "Shared-Classifier-Models" / "code"
     cp_file = smart / "results/baseline_seed42/checkpoints/compact_cnn_D0.pt"
     split_file = smart / "results/baseline_seed42/split.json"
     data_file = original / ".reproduction/data/pneumoniamnist_128.npz"

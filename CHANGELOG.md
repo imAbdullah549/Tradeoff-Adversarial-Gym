@@ -1,6 +1,12 @@
 # Changelog
 
-All notable changes to this repository. Research evidence already committed is never edited; new results are added in new folders.
+All notable changes to this repository. Measured evidence is preserved; new results are added in new folders. Documented path-only exports retain original execution hashes.
+
+## Reproducibility-only cleanup (2026-12-04)
+
+- Remove manuscript PDFs, LaTeX sources, bibliography and publisher-specific build instructions. Retain generated plots in `figures/pilot/`.
+- Replace legacy directory labels and record affected historical file hashes in `docs/EXPORT_PROVENANCE.json`. Preserve all scientific values, checkpoint hashes and release assets.
+- Update public clone and dataset-download instructions, plot paths and continuous verification.
 
 ## 0.5.0-draft (2026-12-04)
 

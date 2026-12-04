@@ -1,8 +1,8 @@
 """Portable launcher for the frozen common APGD-CE test evaluators.
 
-The evaluators in smart_gym/code/ are kept byte-identical to the versions that
-produced the recorded results, so they still contain the absolute CSC Roihu
-paths they were run with. This launcher imports an evaluator unchanged and only
+The evaluators in smart_gym/code/ preserve the recorded algorithms, with
+neutral directory labels in archived path constants (see docs/EXPORT_PROVENANCE.json).
+This launcher imports an evaluator and only
 redirects those path constants to this repository before calling its main():
 
     SMART      -> smart_gym/                (contains code/smart_attack.py)

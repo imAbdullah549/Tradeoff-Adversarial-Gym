@@ -62,7 +62,7 @@ def scores(z,y,base_correct):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--root',type=Path,required=True,help='AICCO project root')
+    ap.add_argument('--root',type=Path,required=True,help='Adversarial-Gym-Research project root')
     ap.add_argument('--out',type=Path,required=True,help='NEW output directory; will not overwrite')
     ap.add_argument('--models',nargs='+',choices=['compact_cnn','resnet18'],default=['compact_cnn','resnet18'])
     ap.add_argument('--epsilons',nargs='+',type=float,default=[0,1,2,4],help='epsilon in pixel /255 units')
@@ -72,8 +72,8 @@ def main():
     ap.add_argument('--check-only',action='store_true',help='Check available checkpoints without GPU execution')
     args=ap.parse_args()
     if args.steps<1 or args.batch_size<1 or any(b<0 or b>255 for b in args.epsilons):ap.error('Invalid attack settings')
-    original=args.root/'EVOLEARN-Adversarial-Gym'
-    smart=args.root/'EVOLEARN-Smart-Adversarial-Gym'
+    original=args.root/'Adversarial-Gym'
+    smart=args.root/'Smart-Adversarial-Gym'
     experiments={
         'Original Gym':original/'results',
         'Smart Gym Compact':smart/'results'/'smart_gym_compact_seed42_full',
@@ -101,7 +101,7 @@ def main():
     if args.out.exists() and any(args.out.iterdir()):
         raise RuntimeError(f'Output directory must be empty/new: {args.out}')
     args.out.mkdir(parents=True,exist_ok=True)
-    study=load_study(args.root/'EVOLEARN-Explaining-Adversarial-Attacks'/'code')
+    study=load_study(args.root/'Shared-Classifier-Models'/'code')
     data_path=original/'.reproduction'/'data'/'pneumoniamnist_128.npz'
     data=study.load_data(data_path)
     images,labels=data['test'];x=torch.from_numpy(images[:,None].astype(np.float32)/255.)

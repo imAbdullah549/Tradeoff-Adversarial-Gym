@@ -27,6 +27,9 @@ jobs:
       - name: Verify committed evidence and file hashes
         run: python code/verify_evidence.py
 
+      - name: Verify public package scope and path-only export hashes
+        run: python code/verify_public_package.py
+
       - name: Verify CSC Roihu experiments (guards, metrics, selections, provenance)
         run: python smart_gym/verify_experiments.py
 
@@ -77,14 +80,14 @@ jobs:
           python code/plot_gym.py --study results --out .reproduction/figures
           python code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out .reproduction/figures
 
-      - name: Check regenerated figures match the publication copies
+      - name: Check regenerated figures match the recorded plots
         run: |
           python - <<'EOF'
           from pathlib import Path
           import sys
           import matplotlib.image as mpimg
           import numpy as np
-          new, ref = Path(".reproduction/figures"), Path("paper/figures")
+          new, ref = Path(".reproduction/figures"), Path("figures/pilot")
           failed = []
           for f in sorted(new.glob("*.png")):
               a, b = mpimg.imread(f), mpimg.imread(ref / f.name)

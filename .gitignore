@@ -22,3 +22,11 @@ main.log
 # Large experiment artifacts live in the GitHub Release (see experiments/ARTIFACTS_SHA256.txt)
 experiments/**/checkpoints/
 experiments/**/feedback/*.npz
+
+# Manuscripts are maintained outside this public reproducibility repository.
+/paper/
+/manuscript/
+main*.tex
+main*.pdf
+Adversarial-Gym.pdf
+technical-report.*
