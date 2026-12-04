@@ -3,14 +3,16 @@
 **Abdullah Wasim, Bekir Afsar, Michael Emmerich**
 Faculty of Information Technology, University of Jyväskylä
 
-[![Status](https://img.shields.io/badge/status-research%20draft-orange)](paper/Adversarial-Gym.pdf)
+[![Status](https://img.shields.io/badge/status-IDA%202027%20submission-blue)](paper/Adversarial-Gym.pdf)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12-informational)](docs/REPRODUCIBILITY.md)
 [![Evidence check](https://img.shields.io/badge/evidence%20check-6%2C800%2B%20checks-success)](#quick-start-cpu-no-data-needed)
 
 > An adversary can act as a **coach**: it supplies images that fool the classifier, labelled with their **original true labels**, and the classifier learns from them, without being allowed to lose its original task.
 
-📄 **Early technical report (draft):** [Adversarial-Gym.pdf](paper/Adversarial-Gym.pdf) · 🔁 **Reproduce:** [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md)
+📄 **IDA 2027 submission (12 pages):** [Adversarial-Gym.pdf](paper/Adversarial-Gym.pdf) · **Current LaTeX source:** [main-ida-submission-ready.tex](paper/main-ida-submission-ready.tex)
+
+**Supplementary material:** [five-seed results and plots](experiments/multiseed_v1/), [checkpoints and feedback tensors](https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym/releases/tag/multiseed-v1-artifacts), and the [earlier technical report](paper/technical-report.pdf). [Reproduction and build instructions](docs/REPRODUCIBILITY.md).
 
 > **Terminology in the paper:** a *session* here is an *iteration* in the paper; *Smart Gym* is the *class-aware controller*; *robust accuracy* means *robust balanced accuracy (BA)*.
 
@@ -140,13 +142,16 @@ Full GPU reruns, data download, figure regeneration and the LaTeX build are desc
 
 ```
 .
-├── paper/                    Manuscript (LaTeX) and compiled draft
-│   ├── main.tex              Entry point
+├── paper/                    IDA submission and retained supplementary report
+│   ├── main.tex              Build entry point for the IDA submission
+│   ├── main-ida-submission-ready.tex  Current Overleaf source
+│   ├── technical-report.tex  Earlier supplementary report
+│   ├── technical-report.pdf  Earlier compiled report
 │   ├── sections/             Related work, Gym pilot, threshold refinement
 │   ├── figures/              Publication figures (PNG + SVG) and generated session table
 │   ├── references.bib
 │   ├── report_style.tex      Title page and report typography
-│   └── Adversarial-Gym.pdf   Reviewed compiled snapshot
+│   └── Adversarial-Gym.pdf   Submitted 12-page IDA 2027 snapshot
 ├── code/                     Gym runner, shared model/PGD code, verifiers, plotting, download
 ├── results/                  Recorded evidence of the original pilot: CSV/JSON summaries and compact logit arrays
 ├── smart_gym/                Smart and Guard-Aware extensions: executed code (byte-identical), verifier, launcher

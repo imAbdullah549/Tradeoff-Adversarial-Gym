@@ -2,6 +2,12 @@
 
 All notable changes to this repository. Research evidence already committed is never edited; new results are added in new folders.
 
+## IDA 2027 manuscript update (2026-12-04)
+
+- Replace the main paper snapshot with the 12-page IDA submission, including the slim workflow illustration and its AI credit, corrected corresponding-author email, and explicit repository link in the conclusion.
+- Include the matching Overleaf source, LNCS support files and all six figure assets. Retain the earlier technical report and bibliography as supplementary material.
+- Update the reader links and build instructions, verify all 22 cited references against primary records, and refresh the package manifest. Recorded experiments and scientific computation are unchanged.
+
 ## 0.5.0-draft (2026-12-04)
 
 ### Added

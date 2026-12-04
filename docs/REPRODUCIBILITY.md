@@ -76,13 +76,19 @@ The refinement script expects the recorded 534-case common clean-correct cohort 
 
 ## 6. Build the manuscript
 
-The manuscript is an **A4, 12-point Technical Report (Draft)** using the standard LaTeX `article` class and the `plainurl` BibTeX bibliography style, which preserves linked DOI and URL fields. The local `report_style.tex` provides the draft title page, table of contents and report typography, using `geometry`, `fancyhdr`, `setspace`, `caption`, `titlesec` and `lmodern`. Use a LaTeX distribution with `latexmk`, BibTeX and `plainurl.bst`, plus those packages and `amsmath`, `amssymb`, `graphicx`, `xcolor`, `algorithm`, `algpseudocode`, TikZ, `placeins`, `xurl`, `microtype`, `booktabs`, `tabularx` and `hyperref`. These are standard TeX distribution packages; Springer LNCS class/style files are no longer dependencies. From the repository root:
+The current manuscript is the **12-page IDA 2027 submission** in Springer LNCS format. Its editable source is [`paper/main-ida-submission-ready.tex`](../paper/main-ida-submission-ready.tex); `paper/main.tex` is a small build entry point. The reviewed PDF [`paper/Adversarial-Gym.pdf`](../paper/Adversarial-Gym.pdf) is the Overleaf export used for submission. The source retains `\michael{new text}{old text}` revision history and prints the new text in the submission version.
+
+The LNCS class and bibliography style are included as `llncs.cls` and `splncs04.bst`, with the Springer readme. A normal TeX distribution also needs `amsmath`, `amssymb`, `graphicx`, `booktabs`, `tabularx`, `algorithm`, `algpseudocode`, `xurl`, `microtype`, `hyperref` and `xcolor`. From the repository root:
 
 ```sh
 latexmk -pdf -interaction=nonstopmode -halt-on-error -cd paper/main.tex
 ```
 
-This produces `paper/main.pdf`. Inspect its A4 pages, 12-point body text, title page, table of contents, figures and tables before replacing the reviewed `paper/Adversarial-Gym.pdf` snapshot. For Overleaf, upload the contents of `paper/` (keeping its `sections/` and `figures/` subfolders) and select `main.tex` as the main document. All manuscript assets are local to `paper/`: `main.tex` and `report_style.tex` at its top, section files in `sections/`, and figures plus the generated session table in `figures/`. The technical-report conversion preserves the scientific prose, measured data and figure assets.
+This produces `paper/main.pdf`. Confirm 12 pages, resolved references and readable plots before replacing the submitted snapshot. For Overleaf, upload `paper/` and select `main-ida-submission-ready.tex`. All required images are included. The workflow illustration is AI-generated (Codex Astra), as disclosed in its caption and the paper's assistance statement.
+
+The earlier A4 technical report remains available as [`technical-report.pdf`](../paper/technical-report.pdf). Its source is `technical-report.tex`, with `technical-report-references.bib`, `report_style.tex`, `sections/` and `figures/`. To rebuild it, use `latexmk -pdf -interaction=nonstopmode -halt-on-error -cd paper/technical-report.tex`; it requires the original `article`/`plainurl` setup and report-style packages. Its measured evidence is unchanged.
+
+The 22 references cited by the IDA submission were checked against publisher, proceedings, dataset and author records on 4 December 2026; sources and scope are listed in [`REFERENCE_AUDIT.csv`](REFERENCE_AUDIT.csv).
 
 ## Provenance and package scope
 

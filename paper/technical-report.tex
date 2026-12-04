@@ -1,0 +1,235 @@
+% Adversarial Gym research report, 11 October 2026.
+% Measured frozen-model threshold analysis and an executed one-seed Gym pilot.
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,xcolor}
+\usepackage{algorithm,algpseudocode,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{placeins,xurl,microtype}
+\usepackage[hidelinks]{hyperref}
+\input{report_style}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\BA}{\operatorname{BA}}
+\newcommand{\BASR}{\operatorname{BASR}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\E}{\mathbb{E}}
+\begin{document}
+\reportfrontmatter
+  {Trade-off Controlled Adversarial Gym\\for Binary Image Classification}
+  {Trade-off Controlled Adversarial Gym}
+  {Abdullah Wasim\\Bekir Afsar\\Michael Emmerich}
+\begin{abstract}
+An adversary can act as a coach by supplying fooling images with their original true labels. We implement Trade-off Controlled Adversarial Gym: each session attacks original fitting images, augments the defender's training pool with correctly labelled successful attacks, updates the defender, and evaluates fresh attacks. A controller selects the weakest evaluated budget attaining 80\% class-balanced attack success on a separate control panel. Clean-performance guards constrain loss relative to the original defender on unchanged fitting and validation data. All accepted feedback is retained. In a one-seed PneumoniaMNIST+ pilot, the compact CNN completes two accepted sessions, adding 824 adversarial examples. Mean test robust balanced accuracy over four fixed perturbation budgets rises from 36.67\% to 50.06\%, while original fitting balanced accuracy drops by 0.86 percentage points and clean test balanced accuracy by 0.68 points. A third session is rejected after rollback and a smaller retry. ResNet-18 improves validation robustness during attempted updates but fails the one-point fitting-performance limit, so its baseline is retained. The results expose both the benefit and the cost of coaching under this PGD protocol. They do not establish superiority over other adversarial-training methods or robustness certification. The report provides the feedback algorithm, original-label provenance, session trajectories, attack trade-off curves, rejected updates, and extensions toward cross-round explanations and population co-evolution.
+\end{abstract}
+\paragraph*{Keywords.} Adversarial training; Multiobjective optimization; Feedback control; Binary image classification; SHAP.
+
+\section{Direction and Research Questions}
+A successful adversarial example is both a failure case and a possible training example. Adversarial Gym repeatedly turns such failures into supervised feedback: attack a defender, retain the original labels, update the defender, then generate new attacks against the updated model. The central design question is how much attack strength to apply at each round without sacrificing the classifier's original task.
+
+We adopt an operational 20/80 rule: choose the smallest evaluated attack budget that destroys 80\% of the initially correct decisions, balanced across the two classes. The target sets a level of challenge. It is a chosen control parameter, not a universal empirical law or a claim that exactly 20\% of effort produces 80\% of damage. The full trade-off curve matters because the same strength can challenge two defenders very differently, and the required strength can change as the defender learns.
+
+This defines two complementary papers. The first, \emph{Explaining Adversarial Attacks in Binary Image Classification}, studies frozen defenders, strength--success fronts and regional SHAP explanations. The second, developed here, studies adaptation driven by those fronts, with controls on the original data. Natural-image and medical baselines can be shared with explicit provenance. This report includes an initial iterative Gym experiment; comparative claims require the broader experiments described later.
+
+Three research questions guide the second paper:
+\begin{enumerate}
+\item \textbf{RQ1: Trade-off control.} Does selecting the weakest evaluated budget reaching 80\% attack success improve robustness per training update or added example compared with fixed-strength adversarial training?
+\item \textbf{RQ2: Original-task preservation.} How much robust improvement is possible while maintaining clean performance on the original training set and held-out validation set within prespecified tolerances?
+\item \textbf{RQ3: Adaptation and forgetting.} Do gains withstand fresh attacks and historical attacks, and how do regional explanations of old and newly successful attacks change through training?
+\end{enumerate}
+Section~\ref{sec:gym-sessions} reports an executed one-seed feedback-training pilot, with original-label provenance, accepted and rejected updates, and fresh attack curves. Section~\ref{sec:evidence} retains earlier frozen-defender stress tests and threshold refinement as separate evidence. Comparisons with other training methods, seed replication, and cross-round SHAP analysis remain future work.
+
+\input{sections/related_work}
+
+\section{The 20/80 Attack Controller}
+\subsection{Binary Decisions and a Fixed Within-Round Cohort}
+Let $D_t$ be the defender accepted at round $t$, returning a scalar logit $z_t(x)$ and prediction $\hat y_t(x)=\ind\{z_t(x)\ge0\}$. The threshold is fixed before experiments. Inputs $x\in[0,1]^d$ are geometrically preprocessed images before classifier normalization. An additive attack produces $x'=\clip_{[0,1]}(x+\delta)$ under a raw-pixel $\ell_\infty$ budget $\epsilon$. Class labels remain those of the original examples, under the experiment's label-preserving perturbation assumption.
+
+A controller panel $P$ is drawn from the development data and is separate from final testing. At the start of a round, define
+\begin{equation}
+C_{t,c}=\{(x,y)\in P:y=c,\hat y_t(x)=y\},\qquad c\in\{0,1\}.
+\end{equation}
+Freeze these eligible sets while attacking $D_t$. Both must be nonempty. The measured balanced attack success is
+\begin{equation}\label{eq:success}
+A_t(a)=\frac12\sum_{c=0}^{1}\frac{1}{|C_{t,c}|}
+\sum_{(x,y)\in C_{t,c}}\ind\{\hat y_t(x'_a)\ne y\}.
+\end{equation}
+We also retain sample-weighted ASR, both class-wise success rates and all denominators. An average of 80\% across classes need not mean 80\% in each class; a stricter per-class target is a separate ablation.
+
+\subsection{Selecting an Operating Point from the Front}
+Attack candidates have objectives $f_1(a)=\epsilon(a)$ and $f_2(a)=1-A_t(a)$, both minimized. Let $\mathcal A_t$ contain evaluated candidates and their feasible perturbations. The controller selects
+\begin{equation}\label{eq:controller}
+\epsilon_t^*=\min\{\epsilon(a):a\in\mathcal A_t,\ A_t(a)\ge q\},
+\qquad q=0.80.
+\end{equation}
+Ties at the same budget are resolved by higher measured success and then a fixed candidate identifier. A dominated candidate cannot improve this decision. At the ideal target, the class-balanced fraction of correct decisions retained on $C_{t,0}\cup C_{t,1}$ is $1-A_t=0.20$. With finite evaluations the selected point may overshoot; record $A_t(a^*)-q$ and refine the grid when the overshoot is large.
+
+This rule selects an explicit preference on the empirical Pareto front. It does not assume a geometric knee, interpolate unmeasured success, or guarantee a global minimum perturbation. If the target is unattained within $\epsilon_{\max}$ and the search budget, record an unattained target and stop or invoke a prespecified stronger search. Do not silently exceed the allowed strength or call the defender certified robust.
+
+If ``80\% deterioration'' instead meant an 80\% relative loss of full-cohort accuracy, it would be a different criterion: attacked accuracy at most $0.2$ times clean accuracy. We use Eq.~\eqref{eq:success} throughout to avoid mixing that alternative with class-balanced, clean-correct attack success.
+
+\subsection{Refinement and Individual Examples}
+A coarse sweep first locates evaluated points below and above the target. Additional budgets are evaluated between them, retaining the lowest observed passing budget. Feasible lower-budget attack tensors remain available at larger budgets, so already discovered errors are not lost. The exact attack algorithm, restarts, seeds and query budget are fixed and logged. Because a failed heuristic search does not prove that no attack exists, the apparent lower endpoint is only a search observation, not a certified lower bound.
+
+The cohort budget also differs from the smallest perturbation for an individual image. After choosing a budget, successful training examples can optionally be refined toward the decision boundary, while retaining the best successful candidate. Such a tensor provides an upper bound on that image's minimum adversarial distance. A small declared negative true-class margin can reduce numerical ambiguity near the boundary; it must not be confused with the cohort's 80\% target. The individual-refinement variant should be compared with direct use of the selected-budget examples.
+
+\section{Preserving Performance on the Original Dataset}\label{sec:preserve}
+The attack controller determines the challenge; a second controller decides whether the defender's response is acceptable. Let $T$ be the unchanged original clean fitting set and $V$ a fixed clean validation set. Define
+\begin{equation}
+T_t=\BA(D_t;T),\qquad C_t=\BA(D_t;V),
+\end{equation}
+where balanced accuracy averages the two class recalls. Accept a candidate update only if
+\begin{equation}\label{eq:guards}
+T_{t+1}\ge T_0-\tau_T,\qquad C_{t+1}\ge C_0-\tau_V.
+\end{equation}
+The reference is the original defender $D_0$, not the previous round: otherwise many small permitted drops could accumulate into severe deterioration. The original samples, labels and evaluation preprocessing remain unchanged. Augmented training data do not replace these reference cohorts.
+
+Monitoring $T$ respects the proposed control on the original dataset; monitoring $V$ additionally tests whether performance generalizes. Training accuracy alone can remain high despite robust overfitting~\cite{Rice2020}. Tolerances are practical loss limits specified in percentage points, not automatically statistical significance. The executed exploratory pilot uses $\tau_T=0.01$ and $\tau_V=0.02$; these values require development-only sensitivity analysis before the main comparison. Class-specific recalls are reported to reveal damage hidden by an average.
+
+An update violating either guard is rejected, and both model and optimizer state are restored to the preceding accepted checkpoint. One prespecified retry may halve the learning rate and the number of update steps, using the same examples. The retry undergoes the same fresh evaluation and both guards before acceptance; a second violation restores the preceding checkpoint and terminates the run. This adjustment changes defender learning intensity, not the definition of the 80\% attack target. All attempted updates count toward the computational budget.
+
+\section{The Gym Feedback Loop}
+\subsection{Feedback Samples and Replay}
+Given $\epsilon_t^*$, generate attacks on original fitting images in $T$. Return successful examples with their original ground-truth labels. Balance their sampling across classes with replacement and retain an archive $H_t$ of attacks from earlier rounds. The current attack set is $B_t$. Original clean examples remain in every training phase, and the finite pilot retains all accepted feedback. Record the realized fitting-set success and class coverage: attaining 80\% on the separate control panel does not guarantee the same success on fitting images. If $B_t$ is empty, stop without updating and report a no-feedback outcome. The pilot also stops if a class has no successful feedback; a future variant could sample from the available class while maintaining clean coverage of both classes.
+
+A proposed update minimizes
+\begin{equation}\label{eq:trainloss}
+L_t(\theta)=\alpha\E_T\ell(D_\theta(x),y)
++\beta\E_{B_t}\ell(D_\theta(x'),y)
++\gamma\E_{H_t}\ell(D_\theta(x'),y),
+\end{equation}
+with nonnegative weights summing to one. The pilot setting is $(\alpha,\beta,\gamma)=(0.5,0.25,0.25)$. When the history is empty, its weight is assigned to current attacks. Class balancing is specified once and kept consistent across all methods. The pilot samples its complete historical archive by class. Bounded retention stratified by strength and round, replay size, and selection policies are future ablations for longer runs. No attack-derived label replaces the trusted original label.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=5mm,>=Latex,
+ box/.style={draw=black!55,rounded corners,align=center,text width=10.3cm,inner sep=5pt,font=\small},
+ every path/.style={thick}]
+\node[box,fill=blue!6] (a) {Accepted defender $D_t$: evaluate attack strength--success curve};
+\node[box,below=of a,fill=blue!6] (b) {Select weakest evaluated budget attaining $A_t\ge0.80$};
+\node[box,below=of b,fill=orange!9] (c) {Generate labelled training attacks; mix clean, current and replay examples};
+\node[box,below=of c,fill=orange!9] (d) {Train candidate defender; evaluate original clean data and fresh attacks};
+\node[box,below=of d,fill=green!7] (e) {Accept if both clean-data guards hold; otherwise rollback and apply stopping rule};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);
+\draw[->] (e.west)--++(-0.4,0)|-node[pos=0.25,left,font=\scriptsize,align=center]{next\\round} (a.west);
+\end{tikzpicture}
+\caption{Adversarial Gym framework. Attack strength and preservation of the original task are controlled separately. Final evaluation uses a fixed attack protocol rather than each round's changing training budget. The coach supplies successful attacked images with their original true labels.}
+\label{fig:loop}
+\end{figure}
+
+\subsection{Fresh Evaluation and Checkpoint Selection}
+Training on an old attack may repair that example without increasing resistance to newly optimized attacks. Every accepted defender is therefore reattacked on the same validation images, using a fixed reporting grid $\mathcal E_{\mathrm{eval}}$. The clean image is included among each image's evaluation candidates. Let $R_t(\epsilon)$ be full-validation balanced robust accuracy: an image counts as robustly correct only if it is clean-correct and remains correct against all evaluated feasible candidates at that budget. Define a fixed summary
+\begin{equation}\label{eq:robustscore}
+R_t=\frac{1}{|\mathcal E_{\mathrm{eval}}|}\sum_{\epsilon\in\mathcal E_{\mathrm{eval}}}R_t(\epsilon).
+\end{equation}
+All rounds share this grid and equal evaluation effort. The whole curve accompanies the mean. The provisional medical grid is $\{0.5,1,2,4\}/255$; the controller can search up to $8/255$ independently of these reporting points.
+
+Conditional ASR is useful inside the attack controller, but its eligible denominator can change when $D_t$ changes. It is therefore not the primary measure of defender progress across rounds. Full-cohort $C_t$ and $R_t$ use fixed denominators. A fixed baseline-correct subset can supply a secondary comparison, clearly separating new attack-induced flips from errors already present on clean inputs.
+
+Select the accepted checkpoint maximizing $R_t$ subject to Eq.~\eqref{eq:guards}, breaking ties by higher clean validation BA and then earlier round. The finite pilot targets five accepted sessions within ten update attempts, stopping on repeated clean-guard violation or unavailable feedback. A longer-run extension could stop after three accepted rounds without a $0.005$ improvement in $R_t$; that optional plateau criterion is not used here. Return the best admissible checkpoint, not automatically the final candidate. An empirical stopping decision is not evidence of equilibrium.
+
+\begin{algorithm}[t]
+\caption{Trade-off controlled Adversarial Gym with an 80\% attack target}
+\label{alg:gym}
+\begin{algorithmic}[1]
+\Require Initial defender $D_0$; fitting set $T$; control panel $P$; validation $V$
+\State Record $T_0,C_0,R_0$; initialize $H$ and seed the checkpoint archive with $D_0$
+\For{each round within the fixed resource limit}
+\State Freeze $D_t$ and within-round eligible control images
+\State Evaluate/refine strength--success candidates; choose Eq.~\eqref{eq:controller}
+\If{target unattained within the allowed search}
+\State Stop with an explicit target-unattained outcome
+\EndIf
+\State Generate successful fitting-set attacks $B_t$ with original labels
+\If{$B_t$ lacks successful feedback from either class}
+\State Stop with a no-feedback outcome
+\EndIf
+\State Save model/optimizer state; update using Eq.~\eqref{eq:trainloss}
+\State Evaluate unchanged clean $T,V$ and fresh validation attacks
+\If{either original-data guard fails}
+\State Roll back; retry once with the declared reduced update
+\State Re-evaluate unchanged clean $T,V$ and fresh validation attacks
+\If{either guard still fails}
+\State Roll back and stop
+\EndIf
+\EndIf
+\State Accept defender; append feedback to cumulative history and checkpoint archive
+\State Apply the declared stopping and resource rules
+\EndFor
+\State \Return Best accepted checkpoint satisfying both preservation guards
+\end{algorithmic}
+\end{algorithm}
+\FloatBarrier
+
+\input{sections/gym_sessions}
+\FloatBarrier
+
+\section{Preliminary Pneumonia Evidence}\label{sec:evidence}
+\subsection{Existing Frozen-Defender Measurements}
+The companion study trained a compact CNN and ResNet-18 on PneumoniaMNIST+ at $128\times128$ resolution~\cite{Yang2023MedMNIST,He2016}. The official data contain 4,708 training, 524 validation and 624 test images. Eight exact training--validation image duplicates were excluded before checkpoint selection, leaving 516 validation images. No exact train--test or validation--test overlap was found, but three within-test duplicates remain. Patient identifiers are unavailable, so pixel auditing does not establish patient independence.
+
+Both models were trained from scratch for ten epochs with seed 42, AdamW, class-weighted binary cross-entropy and a fixed zero-logit threshold. Their test accuracies were 87.66\% and 88.30\%; balanced accuracies were 83.97\% and 84.66\%. These are exploratory research classifiers, with uncalibrated sigmoid scores and a substantial validation--test generalization gap.
+
+The fixed common clean-correct test cohort contains 534 images: 149 normal and 385 pneumonia. The executed PGD protocol uses 20 steps, zero and uniform-random starts, step size $\epsilon/4$, and the best incorrect-class margin among all iterates and feasible lower-budget attacks. All perturbations operate on raw float32 inputs before normalization. On the coarse grid, both models first reach 80\% balanced ASR at $2/255$, but the CNN achieves 96.55\% while ResNet-18 achieves 81.70\%. Both are below target at $1/255$ (49.41\% and 31.00\%). Thus the CNN's coarse-grid operating point substantially overshoots the chosen challenge.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/just_strong_enough_budget.png}
+\caption{Applying the chosen 80\% target to existing measured test curves. Both models first pass at $2/255$ on the coarse grid. The shaded search interval motivates additional evaluations; interpolation alone cannot locate the threshold. This retrospective illustration is not a Gym training or generalization result.}
+\label{fig:threshold}
+\end{figure}
+
+\input{sections/threshold_refinement}
+
+\subsection{Explanation Artifacts Available for the Gym}
+Existing exact $4\times4$ regional SHAP explains successful $4/255$ attacks on the same pneumonia test image. The true-class logit changes by $-17.459$ for the CNN and $-24.260$ for ResNet-18; both flips survive 8-bit rounding. Enumerating all 65,536 perturbation coalitions per model verifies additive decomposition of those changes. These attacks were generated before any Gym update and are explanatory references, not feedback training samples.
+
+For the Gym study, the planned sequence is clean image, successful attack against $D_t$, the same attack evaluated by $D_{t+1}$, and a freshly optimized attack against $D_{t+1}$. For fixed image $x$ and perturbation $\delta$, the regional game is $v_{t,\delta}(S)=\ell_{y,t}(x+\delta\odot M_S)$, with true-class log-odds $\ell_{y,t}=(2y-1)z_t$. Its SHAP values sum to the attacked-minus-clean logit change~\cite{Lundberg2017}. Recompute both endpoints for each defender. Model changes can alter logit scale, so raw cross-round attribution magnitude alone is not a robustness score. Report predictions, margins, partition and reference alongside the maps. Regional allocations describe model responses, not anatomical causation.
+
+\section{Remaining Comparisons and Data Separation}
+\subsection{Replication and Baselines}
+The next main experiment should repeat the one-seed pilot over at least three prespecified seeds and implement the comparisons in Table~\ref{tab:baselines}. Preserve the pilot's grouped fitting/control separation, fitting-only normalization, and validation-only guards and selection. Test images and their attacks must never enter training, replay or controller selection.
+
+This protocol differs from the existing preliminary checkpoints, which were trained on all official training images. Those checkpoints support the retrospective threshold illustration, not a claim that the proposed control panel was held out during their fitting. Existing test results have already informed exploratory design; a new independent holdout is needed for a strong final generalization assessment. Report that provenance rather than describing the current benchmark as never inspected.
+
+\begin{table}[t]
+\caption{Planned comparisons. Match starting checkpoints, training updates and attack-search expenditure where applicable; report all costs separately.}
+\label{tab:baselines}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Method & Question addressed\\
+\midrule
+Continued clean training & Are gains due merely to extra optimization?\\
+Fixed-budget PGD training & Does adaptive strength help beyond a standard adversarial baseline?\\
+MMA / friendly training & Does cohort trade-off control add value beyond established boundary-oriented methods?\\
+Gym, fixed strength & Contribution of the 80\% controller with replay and clean guards held fixed.\\
+Gym, no replay & Is historical robustness forgotten?\\
+Gym, no preservation guards & What clean-performance loss does explicit control prevent?\\
+Full Gym & Replication of combined trade-off selection, replay and original-data controls.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Primary outcomes are fixed-grid robust BA, clean BA, selected attack budget, target overshoot, rejected updates, and compute/sample efficiency. Report class-specific results, seed variation, gradient evaluations, defender queries, replay size, and training time. Compare complete trajectories rather than only the most favorable round. A secondary sensitivity analysis varies the challenge target (for example 60\%, 80\%, 90\%) and clean tolerances using development data; 80\% remains the primary user-selected target.
+
+Final robustness evaluation should strengthen or complement the training attack, with binary-compatible losses and checks for attack failure~\cite{Croce2020}. The curriculum may deliberately choose just-sufficient attacks for learning, but evaluation must still search for strong attacks. Norm and pixel-range checks, frozen evaluation mode, and float/8-bit comparisons remain mandatory. No human detectability claim follows from a small norm.
+
+\subsection{From Adaptive Attacks to Co-evolution}
+PGD regenerated against successive defenders implements iterative adversarial training. A later extension can retain a population of learned attack policies $a=(\phi,\epsilon)$, with $x'_a=\clip(x+\epsilon\tanh G_\phi(x))$, evolving against updated defenders. Its objectives remain strength minimization and success maximization; the 80\% controller chooses training exposure from its archive. Historical opponent archives permit testing forgetting and cycling.
+
+Multiobjective min--max games and co-evolution with postponed preferences~\cite{Avigad2013,Eisenstadt2015} motivate retaining diverse strategies. However, attack strength and clean defender error are not opposite payoffs, so this system is generally non-zero-sum~\cite{Eisenstadt2022,Regev2026}. Neither a conditional Pareto front nor a stopped Gym run proves equilibrium or convergence. The first Gym experiment should establish controlled adaptation before claiming full population co-evolution.
+
+\section{Discussion and Conclusion}
+Adversarial Gym separates two decisions: how much adversarial challenge to provide, and how much original-task deterioration to tolerate. The 80\% rule makes the first decision explicit through a strength--success curve. Fixed original-data guards and best-feasible-checkpoint selection make the second explicit. The hypothesis is that just-sufficient attacks provide useful training pressure while preserving the original task; it must be tested against adaptive-strength and boundary-oriented prior methods.
+
+The iterative pilot demonstrates a measured robustness--preservation trade-off for the CNN: two accepted sessions improve fresh test robustness while retaining original fitting BA within the declared limit. Rejected CNN and ResNet updates show why a larger robustness gain alone is insufficient. These one-seed observations support feasibility under the stated PGD protocol; comparisons with continued clean training, fixed-budget adversarial training, MMA and friendly training remain necessary to establish the contribution of the controller. At large budgets the CNN remains highly vulnerable.
+
+\paragraph{Author-review note.} This report, source code and analyses were prepared with AI assistance. Affiliation details, scientific interpretation, implementation and final disclosure require author review. Preliminary evidence and proposed experiments are identified separately throughout.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainurl}
+\bibliography{technical-report-references}
+\end{document}
