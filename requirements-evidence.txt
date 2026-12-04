@@ -1,4 +1,4 @@
-# CPU inspection and figure regeneration; Python3.12 was used.
+# CPU inspection, evidence checks and figure regeneration (Python 3.12 was used).
 numpy==1.26.4
 scipy==1.17.1
 scikit-learn==1.9.1
