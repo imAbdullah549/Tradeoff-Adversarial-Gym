@@ -10,7 +10,7 @@ paper = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--data', type=Path, default=paper/'results/refinement')
 parser.add_argument('--coarse', type=Path, default=paper/'results/refinement/original_pareto_fronts.csv')
-parser.add_argument('--out', type=Path, default=paper/'paper/figures')
+parser.add_argument('--out', type=Path, default=paper/'figures/pilot')
 args = parser.parse_args(); data, out = args.data, args.out
 out.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10,

@@ -17,13 +17,13 @@ def main():
     p.add_argument('--seed', type=int, default=42)
     a = p.parse_args()
     root = a.root.resolve()
-    smart = root / 'EVOLEARN-Smart-Adversarial-Gym'
-    original = root / 'EVOLEARN-Adversarial-Gym'
+    smart = root / 'Smart-Adversarial-Gym'
+    original = root / 'Adversarial-Gym'
     base = smart / 'results/baseline_seed42'
     checkpoint = base / 'checkpoints/compact_cnn_D0.pt'
     split_file = base / 'split.json'
     data_file = original / '.reproduction/data/pneumoniamnist_128.npz'
-    companion = root / 'EVOLEARN-Explaining-Adversarial-Attacks/code/run_study.py'
+    companion = root / 'Shared-Classifier-Models/code/run_study.py'
     for file in (checkpoint, split_file, data_file, companion):
         if not file.is_file():
             raise FileNotFoundError(file)

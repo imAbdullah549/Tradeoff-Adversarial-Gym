@@ -37,13 +37,13 @@ def sha256_file(path: Path) -> str:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--root', type=Path, required=True, help='AICCO repository folder')
+    p.add_argument('--root', type=Path, required=True, help='Adversarial-Gym-Research repository folder')
     p.add_argument('--out', type=Path, required=True, help='Fresh, dedicated baseline results folder')
     a = p.parse_args()
     root = a.root.resolve()
     out = a.out.resolve()
-    original = root / 'EVOLEARN-Adversarial-Gym'
-    companion = root / 'EVOLEARN-Explaining-Adversarial-Attacks' / 'code' / 'run_study.py'
+    original = root / 'Adversarial-Gym'
+    companion = root / 'Shared-Classifier-Models' / 'code' / 'run_study.py'
     gym_file = original / 'code' / 'run_gym.py'
     dataset = original / '.reproduction' / 'data' / 'pneumoniamnist_128.npz'
     for required in (companion, gym_file, dataset):

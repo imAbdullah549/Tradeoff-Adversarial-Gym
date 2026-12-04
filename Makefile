@@ -4,7 +4,7 @@
 PYTHON ?= python
 OUT    ?= .reproduction
 
-.PHONY: help install verify verify-experiments verify-matrix matrix-figures smoke equivalence figures paper manifest clean
+.PHONY: help install verify verify-experiments verify-matrix matrix-figures smoke equivalence figures manifest clean
 
 help:
 	@echo "make install   - install the pinned CPU stack (requirements-evidence.txt)"
@@ -15,9 +15,8 @@ help:
 	@echo "make smoke     - end-to-end CPU test of the multi-seed pipeline on synthetic data (~15 min)"
 	@echo "make equivalence - CPU proof that runner/gym.py reproduces the archived scripts (~1-2 h)"
 	@echo "make figures   - regenerate figures from results/ into $(OUT)/figures"
-	@echo "make paper     - build paper/main.pdf with latexmk"
 	@echo "make manifest  - re-hash committed files into MANIFEST.json, then verify"
-	@echo "make clean     - remove LaTeX build files and $(OUT)/"
+	@echo "make clean     - remove generated $(OUT)/ outputs"
 
 install:
 	$(PYTHON) -m pip install -r requirements-evidence.txt
@@ -47,13 +46,9 @@ figures:
 	$(PYTHON) code/plot_gym.py --study results --out $(OUT)/figures
 	$(PYTHON) code/plot_refinement.py --data results/refinement --coarse results/refinement/original_pareto_fronts.csv --out $(OUT)/figures
 
-paper:
-	latexmk -pdf -interaction=nonstopmode -halt-on-error -cd paper/main.tex
-
 manifest:
 	$(PYTHON) code/make_manifest.py
 	$(PYTHON) code/verify_evidence.py
 
 clean:
-	-latexmk -C -cd paper/main.tex
 	rm -rf $(OUT)

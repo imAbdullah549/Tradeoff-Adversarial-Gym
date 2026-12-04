@@ -1,6 +1,6 @@
 # Multi-seed experiment runner
 
-Code for the controlled, multi-seed experiments of the paper. The archived single-seed scripts in [`../smart_gym/code`](../smart_gym/code) stay frozen as evidence for the runs in [`../experiments`](../experiments); new experiments use this runner.
+Code for the controlled, multi-seed experiments of the paper. The archived single-seed scripts in [`../smart_gym/code`](../smart_gym/code) preserve the recorded algorithms, with path-only changes documented in `docs/EXPORT_PROVENANCE.json`, as evidence for the runs in [`../experiments`](../experiments); new experiments use this runner.
 
 | File | What it does |
 |---|---|
@@ -41,10 +41,9 @@ At seed 42 every random stream of `gym.py` equals the archived scripts'. [`../te
 
 Use a GPU Jupyter session (or a terminal on a GPU node) with enough time requested; about 4–5 hours for the full matrix. The steps:
 
-**1. Get the code** (first time). The repository is private, so create a read-only token on GitHub (Settings → Developer settings → Fine-grained tokens → only this repository, "Contents: Read-only", short expiry) and, in a Roihu terminal:
+**1. Get the code.** The reproducibility repository is public; no access token is needed to clone it. In a terminal:
 ```sh
-cd /scratch/project_2021781/adversarial-gym-research
-git clone https://github.com/imAbdullah549/EVOLEARN-Adversarial-Gym.git gym-repo   # paste the token when asked for a password
+git clone https://github.com/imAbdullah549/Tradeoff-Adversarial-Gym.git gym-repo
 cd gym-repo
 ```
 Later updates: `git pull`.
@@ -54,9 +53,10 @@ Later updates: `git pull`.
 pip install --user "autoattack @ git+https://github.com/fra31/auto-attack.git@a39220048b3c9f2cca9a4d3a54604793c68eca7e"
 ```
 
-**3. Data.** Reuse the verified file from earlier runs:
+**3. Data.** Download the checksum-verified dataset, or verify an existing copy:
 ```sh
-DATA=<your-project-dir>/EVOLEARN-Adversarial-Gym/.reproduction/data/pneumoniamnist_128.npz
+python code/download_data.py --out .reproduction/data/pneumoniamnist_128.npz
+DATA=.reproduction/data/pneumoniamnist_128.npz
 ```
 
 **4. Two-minute smoke test** (checks that everything works on the GPU; results are meaningless and go to a throw-away folder):

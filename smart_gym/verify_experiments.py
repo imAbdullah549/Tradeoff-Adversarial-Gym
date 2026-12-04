@@ -59,6 +59,12 @@ def code_hashes():
         b'ap.add_argument("--original-study",type=Path,default=Path(__file__).resolve().parent)',
         b'ap.add_argument("--original-study",type=Path,required=True)')
     out[hashlib.sha256(text).hexdigest()] = "code/run_gym.py (as executed: --original-study required)"
+    export = json.loads((REPO / "docs" / "EXPORT_PROVENANCE.json").read_text())
+    for item in export["files"]:
+        if item["path"].startswith("smart_gym/code/"):
+            if sha(REPO / item["path"]) != item["export_sha256"]:
+                raise ValueError("Exported source checksum mismatch: " + item["path"])
+            out[item["original_sha256"]] = item["path"] + " (documented path-only export)"
     return out
 
 

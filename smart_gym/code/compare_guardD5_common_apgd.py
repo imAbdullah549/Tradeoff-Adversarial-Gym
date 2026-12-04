@@ -14,10 +14,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path('/scratch/project_2021781/adversarial-gym-research/AICCO')
-SMART = ROOT / 'EVOLEARN-Smart-Adversarial-Gym'
-ORIGINAL = ROOT / 'EVOLEARN-Adversarial-Gym'
-COMPANION = ROOT / 'EVOLEARN-Explaining-Adversarial-Attacks' / 'code'
+ROOT = Path('/scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research')
+SMART = ROOT / 'Smart-Adversarial-Gym'
+ORIGINAL = ROOT / 'Adversarial-Gym'
+COMPANION = ROOT / 'Shared-Classifier-Models' / 'code'
 DATAFILE = ORIGINAL / '.reproduction/data/pneumoniamnist_128.npz'
 OUT = SMART / 'results/common_apgd_original_smart_guardD5_seed42'
 

@@ -1,8 +1,8 @@
 CHECKPOINT INVENTORY
-  FOUND original compact_cnn  D1  /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/original_gym_reproduction_seed42/checkpoints/compact_cnn_D1.pt
-  FOUND smart    compact_cnn  D1  /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/smart_gym_compact_seed42_full/checkpoints/compact_cnn_D1.pt
-  FOUND original resnet18     D0  /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/original_gym_reproduction_seed42/checkpoints/resnet18_D0.pt
-  FOUND smart    resnet18     D0  /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/smart_gym_resnet18_seed42_full/checkpoints/resnet18_D0.pt
+  FOUND original compact_cnn  D1  /scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research/Smart-Adversarial-Gym/results/original_gym_reproduction_seed42/checkpoints/compact_cnn_D1.pt
+  FOUND smart    compact_cnn  D1  /scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research/Smart-Adversarial-Gym/results/smart_gym_compact_seed42_full/checkpoints/compact_cnn_D1.pt
+  FOUND original resnet18     D0  /scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research/Smart-Adversarial-Gym/results/original_gym_reproduction_seed42/checkpoints/resnet18_D0.pt
+  FOUND smart    resnet18     D0  /scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research/Smart-Adversarial-Gym/results/smart_gym_resnet18_seed42_full/checkpoints/resnet18_D0.pt
 
 EVALUATING original compact_cnn D1
   eps=0/255 clean_or_robust_BA=0.8654 ASR=0.0000
@@ -28,4 +28,4 @@ EVALUATING smart resnet18 D0
   eps=2/255 clean_or_robust_BA=0.1316 ASR=0.8640
   eps=4/255 clean_or_robust_BA=0.0000 ASR=1.0000
 
-SUCCESS: /scratch/project_2021781/adversarial-gym-research/AICCO/EVOLEARN-Smart-Adversarial-Gym/results/shared_apgd_comparison_seed42/shared_apgd_test_curves.csv
+SUCCESS: /scratch/project_2021781/adversarial-gym-research/Adversarial-Gym-Research/Smart-Adversarial-Gym/results/shared_apgd_comparison_seed42/shared_apgd_test_curves.csv

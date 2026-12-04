@@ -1,6 +1,6 @@
 ---
 name: tradeoff-adversarial-gym
-description: Maintain, reproduce, or extend the Trade-off Controlled Adversarial Gym. Use for true-label adversarial coaching, repeated defender updates, attack-strength control, clean-performance guards, session curves, and the Gym manuscript. Frozen-defender SHAP belongs to the companion explanation project.
+description: Maintain, reproduce, or extend the Trade-off Controlled Adversarial Gym implementation and its recorded experiments. Use for true-label adversarial coaching, repeated defender updates, attack-strength control, clean-performance guards and session curves.
 ---
 
 # Trade-off Controlled Adversarial Gym
@@ -11,7 +11,7 @@ Run all commands from the repository root (the parent of this `docs/` folder). T
 
 Start with [README.md](../README.md) and the relevant section of [REPRODUCIBILITY.md](REPRODUCIBILITY.md). For protocol reproduction, consult [results/protocol.json](../results/protocol.json) and [results/split.json](../results/split.json). Use [results/sessions.csv](../results/sessions.csv), [results/attempts.csv](../results/attempts.csv), and [results/feedback_provenance.csv](../results/feedback_provenance.csv) for session claims, including failures.
 
-The manuscript starts at [paper/main.tex](../paper/main.tex); [paper/sections/gym_sessions.tex](../paper/sections/gym_sessions.tex) contains the executed pilot. Use the A4, 12-point `article` Technical Report (Draft) format and the shared [paper/report_style.tex](../paper/report_style.tex) title-page, contents and typography commands. Preserve the established title and author order, Abdullah Wasim, Bekir Afsar, Michael Emmerich, unless the user changes them. [paper/Adversarial-Gym.pdf](../paper/Adversarial-Gym.pdf) is the reviewed snapshot; a local build produces `main.pdf`.
+This is a public reproducibility repository. Keep manuscript PDFs, LaTeX sources, bibliographies and publisher templates outside it. Generated pilot plots and the session table belong in `figures/pilot/`; multi-seed plots belong in `experiments/multiseed_v1/figures/`.
 
 ## Keep coaching labels and source images correct
 
@@ -49,20 +49,20 @@ python code/plot_refinement.py --data results/refinement --coarse results/refine
 
 For full runs, follow the exact download, dependency, runner and full-verifier commands in the reproducibility guide. Always pass fresh output and scratch directories. The shared model/PGD implementation is [code/run_study.py](../code/run_study.py), a byte-identical copy of the shared script from the earlier frozen-defender study; preserve cross-paper API compatibility when editing it. Full verifiers require regenerated checkpoints and raw feedback tensors absent from the compact package.
 
-Keep [results/refinement](../results/refinement) separate: it is a retrospective test sweep against older frozen defenders trained on a different partition. The borrowed medical SHAP figure is also pre-Gym evidence. Cross-round SHAP, repeated-seed method comparisons and full population co-evolution remain extensions, not measured outcomes of this pilot. The medical results do not establish clinical validity, patient independence or certified robustness.
+Keep [results/refinement](../results/refinement) separate: it is a retrospective test sweep against older frozen defenders trained on a different partition. Cross-round SHAP, repeated-seed method comparisons and full population co-evolution remain extensions, not measured outcomes of this pilot. The medical results do not establish clinical validity, patient independence or certified robustness.
 
 ## Finish a change
 
-- Validate the changed computation or manuscript. Compile with the documented standard `article`/`plainurl` BibTeX setup and the report-style packages `geometry`, `fancyhdr`, `setspace`, `caption`, `titlesec` and `lmodern`. Preserve linked DOI/URL references and their table-of-contents entry. Inspect A4 pages, 12-point body text, the draft title page, contents and float layout before replacing the reviewed PDF. Report actual execution and distinguish saved-data checks from independent training or inference.
-- Keep manuscript assets in `paper/` (sections in `paper/sections/`, figures and the generated session table in `paper/figures/`) and keep committed paths of the original pilot at most three directories below the repository root (`experiments/` keeps the exact folder structure the Roihu runs produced). Write generated runs to ignored `.reproduction/` or an external directory; preserve the recorded `results/` snapshot.
+- Validate changed code and documentation. Run the evidence checks and inspect regenerated plots. Report saved-data checks separately from training or inference reruns. Never publish a manuscript in this repository.
+- Keep generated plots and tables in `figures/pilot/`. Preserve the experiment directory structure. Write new runs to ignored `.reproduction/` or an external directory.
 - After reviewing intentional package changes, run `python code/make_manifest.py`, then `python code/verify_evidence.py`. The manifest helper normalizes text to LF. Inspect its file list so local data cannot accidentally enter the package.
 - Historical execution hashes and full-artifact audits describe the original run. If scientific code changes, revise the helper's hard-coded provenance claims that the implementation is unchanged or only newline-normalized; preserve the historical identities. Current [MANIFEST.json](../MANIFEST.json) describes the actual packaged files.
 - Editing this checkout does not automatically synchronize Overleaf. Keep any requested GitHub or Overleaf update scoped to the current task.
 
 ## CSC Roihu extensions (`smart_gym/`, `experiments/`)
 
-- `smart_gym/code/` holds the scripts exactly as executed; each run's `protocol.json` hash must keep matching them. Do not edit these files. Put any change in a new, separately named script and record its hash in the new run's protocol.
-- `experiments/<run>/` is recorded evidence, kept byte-for-byte (`.gitattributes` disables line-ending conversion). Never overwrite it. A new experiment gets a new folder and a new registry row in `experiments/README.md`.
+- `smart_gym/code/` preserves the scientific algorithms of the archived runs. Path-only export changes are listed in `docs/EXPORT_PROVENANCE.json`, with original and current hashes. Do not silently alter algorithms or rewrite original protocol hashes.
+- `experiments/<run>/` contains recorded evidence, with documented path-only metadata exports (`.gitattributes` disables line-ending conversion). Never overwrite it. A new experiment gets a new folder and a new registry row in `experiments/README.md`.
 - Large artifacts (checkpoints, feedback tensors) go in the GitHub Release, with SHA-256 checksums in `experiments/ARTIFACTS_SHA256.txt`.
 - Keep the method labels separate: Original Gym (unchanged reference), Smart Gym, Guard-Aware Smart Gym. Validation robustness is measured with different attacks across these methods, so compare them only on a common test.
 - After changes, run `python smart_gym/verify_experiments.py`, `python code/make_manifest.py` and `python code/verify_evidence.py`.

@@ -14,7 +14,7 @@ from matplotlib.lines import Line2D
 
 PAPER = Path(__file__).resolve().parents[1]
 STUDY = PAPER / 'results'
-REPORT = PAPER / 'paper' / 'figures'
+REPORT = PAPER / 'figures' / 'pilot'
 GRID = [.5, 1., 2., 4.]
 MODELS = [('compact_cnn', 'Compact CNN'), ('resnet18', 'ResNet-18')]
 

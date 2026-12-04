@@ -180,7 +180,7 @@ Across platforms it is **not** bit-reproducible. The original pilot run (RTX 306
 
 ## Provenance notes
 
-- **Code is byte-identical to what ran.** All scripts in [`smart_gym/code`](../smart_gym/code) are exact copies from Roihu. The evaluators still contain their absolute `/scratch/project_2021781/...` paths; `reproduce_common_eval.py` redirects them without editing the files.
+- **Scientific code is preserved.** Legacy directory labels in archived paths and help text have been replaced with neutral names. `docs/EXPORT_PROVENANCE.json` records original and exported hashes; protocol hashes remain the original execution identities. The portable evaluator redirects archived paths to the current checkout.
 - **Edits made in the notebook before runs**, all reproduced exactly by the committed files:
   - `compare_guardD5_common_apgd.py` had its Original D1 path corrected in place before T02 ran.
   - `run_gym_guard_aware_resnet_session1.py` was generated from `run_gym_guard_aware.py` by four text replacements (`session >= 2` → `session >= 1` plus metadata).
